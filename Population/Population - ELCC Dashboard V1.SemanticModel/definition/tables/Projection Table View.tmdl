@@ -1,0 +1,13 @@
+table 'Projection Table View'
+	lineageTag: 3d9803d1-2e95-48d1-af50-d7a9127866ec
+
+	column 'Table view'
+		dataType: string
+		lineageTag: b2857b4c-e1a2-45ce-89f5-ab7839bfdbf5
+		summarizeBy: none
+		sourceColumn: [Table view]
+
+	partition 'Projection Table View' = calculated
+		mode: import
+		source = DATATABLE ( "Table view", STRING, { { "Count" }, { "Share of Canada" } } )
+

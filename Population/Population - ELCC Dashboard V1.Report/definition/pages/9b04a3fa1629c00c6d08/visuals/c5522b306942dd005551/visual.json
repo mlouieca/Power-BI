@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "c5522b306942dd005551",
   "position": {
     "x": 0,
@@ -61,11 +61,11 @@
                       "Entity": "Pop_Projected"
                     }
                   },
-                  "Property": "Pop Age 0-12 (Projected)"
+                  "Property": "Pop Age 0-12 (Table View)"
                 }
               },
-              "queryRef": "Pop_Projected.Pop Age 6-12 (Projected)",
-              "nativeQueryRef": "Pop Age 0-12 (Projected)"
+              "queryRef": "Pop_Projected.Pop Age 0-12 (Table View)",
+              "nativeQueryRef": "Pop Age 0-12 (Table View)"
             }
           ]
         }
@@ -103,6 +103,28 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Projected children aged 0 to 12 by region'"
                 }
               }
             }
@@ -239,6 +261,34 @@
           ]
         },
         "howCreated": "User"
+      },
+      {
+        "name": "8f7a469e4445254cd2d1",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Date"
+              }
+            },
+            "Property": "Year"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "d1f6fc97d25ef6854c82",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Pop_Projected"
+              }
+            },
+            "Property": "Pop Age 0-12 (Table View)"
+          }
+        },
+        "type": "Advanced"
       }
     ]
   }

@@ -21,6 +21,14 @@ table Pop_Projected
 		formatString: 0
 		lineageTag: dfa6b819-6972-405b-82d3-01265642b671
 
+	measure 'Pop Age 0-5 (Projected Share of Canada)' =
+			VAR CanadaPopulation =
+			    CALCULATE ( [Pop Age 0-5 (Projected)], Pop_Projected[GEO] = "Canada" )
+			RETURN
+			    DIVIDE ( [Pop Age 0-5 (Projected)], CanadaPopulation )
+		formatString: 0.0%
+		lineageTag: d29f78e3-c893-4699-84b6-aeecec5fff0a
+
 	measure 'Pop Age 0-5 (Projected, M1)' = ```
 			
 			CALCULATE (
@@ -57,6 +65,34 @@ table Pop_Projected
 			```
 		formatString: 0
 		lineageTag: 24bfefab-75d2-4263-9bbc-ad14ed0a3e6c
+
+	measure 'Pop Age 0-12 (Projected Share of Canada)' =
+			VAR CanadaPopulation =
+			    CALCULATE ( [Pop Age 0-12 (Projected)], Pop_Projected[GEO] = "Canada" )
+			RETURN
+			    DIVIDE ( [Pop Age 0-12 (Projected)], CanadaPopulation )
+		formatString: 0.0%
+		lineageTag: db7d1308-4b2f-451d-84fb-6c7dc5e996cd
+
+	measure 'Pop Age 0-5 (Table View)' =
+			IF (
+			    SELECTEDVALUE ( 'Projection Table View'[Table view] ) = "Share of Canada",
+			    [Pop Age 0-5 (Projected Share of Canada)],
+			    [Pop Age 0-5 (Projected)]
+			)
+		lineageTag: 7a588b6b-e89f-4fe8-b6fc-53fa4946ab91
+
+		formatStringDefinition = IF ( SELECTEDVALUE ( 'Projection Table View'[Table view] ) = "Share of Canada", "0.0%", "#,0" )
+
+	measure 'Pop Age 0-12 (Table View)' =
+			IF (
+			    SELECTEDVALUE ( 'Projection Table View'[Table view] ) = "Share of Canada",
+			    [Pop Age 0-12 (Projected Share of Canada)],
+			    [Pop Age 0-12 (Projected)]
+			)
+		lineageTag: 99942c62-6f56-484d-8ad2-98b853cbd535
+
+		formatStringDefinition = IF ( SELECTEDVALUE ( 'Projection Table View'[Table view] ) = "Share of Canada", "0.0%", "#,0" )
 
 	column REF_DATE
 		dataType: int64
