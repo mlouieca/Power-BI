@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
   "name": "ab3c41628474e6e640ba",
   "position": {
-    "x": 760,
-    "y": 0,
+    "x": 24,
+    "y": 174,
     "z": 0,
     "height": 384,
     "width": 520,
-    "tabOrder": 0
+    "tabOrder": 2
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -75,10 +75,18 @@
         {
           "properties": {
             "fontFamily": {
-              "expr": { "Literal": { "Value": "'Arial'" } }
+              "expr": {
+                "Literal": {
+                  "Value": "'Arial'"
+                }
+              }
             },
             "fontSize": {
-              "expr": { "Literal": { "Value": "11D" } }
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
             },
             "showAxisTitle": {
               "expr": {
@@ -94,10 +102,18 @@
         {
           "properties": {
             "fontFamily": {
-              "expr": { "Literal": { "Value": "'Arial'" } }
+              "expr": {
+                "Literal": {
+                  "Value": "'Arial'"
+                }
+              }
             },
             "fontSize": {
-              "expr": { "Literal": { "Value": "11D" } }
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
             },
             "gridlineShow": {
               "expr": {

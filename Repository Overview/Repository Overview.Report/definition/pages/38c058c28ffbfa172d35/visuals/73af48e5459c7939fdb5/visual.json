@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
   "name": "73af48e5459c7939fdb5",
   "position": {
-    "x": 10,
-    "y": 540,
+    "x": 24,
+    "y": 505,
     "z": 1,
-    "height": 180,
-    "width": 1260,
-    "tabOrder": 1
+    "height": 189,
+    "width": 516,
+    "tabOrder": 2
   },
   "visual": {
     "visualType": "tableEx",
@@ -96,6 +96,68 @@
               "expr": {
                 "Literal": {
                   "Value": "'Pulled live from Statistics Canada''s release calendar feed — scheduled updates enabled'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D9E2EC'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }

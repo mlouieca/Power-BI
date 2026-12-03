@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
   "name": "72949dc375c6089d795e",
   "position": {
-    "x": 0,
-    "y": 104,
+    "x": 556,
+    "y": 174,
     "z": 1000,
     "height": 280,
     "width": 560,
-    "tabOrder": 1000
+    "tabOrder": 3
   },
   "visual": {
     "visualType": "lineChart",
@@ -110,10 +110,18 @@
         {
           "properties": {
             "fontFamily": {
-              "expr": { "Literal": { "Value": "'Arial'" } }
+              "expr": {
+                "Literal": {
+                  "Value": "'Arial'"
+                }
+              }
             },
             "fontSize": {
-              "expr": { "Literal": { "Value": "11D" } }
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
             },
             "show": {
               "expr": {
@@ -129,10 +137,18 @@
         {
           "properties": {
             "fontFamily": {
-              "expr": { "Literal": { "Value": "'Arial'" } }
+              "expr": {
+                "Literal": {
+                  "Value": "'Arial'"
+                }
+              }
             },
             "fontSize": {
-              "expr": { "Literal": { "Value": "11D" } }
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
             },
             "showAxisTitle": {
               "expr": {
@@ -155,10 +171,18 @@
         {
           "properties": {
             "fontFamily": {
-              "expr": { "Literal": { "Value": "'Arial'" } }
+              "expr": {
+                "Literal": {
+                  "Value": "'Arial'"
+                }
+              }
             },
             "fontSize": {
-              "expr": { "Literal": { "Value": "11D" } }
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
             },
             "gridlineShow": {
               "expr": {

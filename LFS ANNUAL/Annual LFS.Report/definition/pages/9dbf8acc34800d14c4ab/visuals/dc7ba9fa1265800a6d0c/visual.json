@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
   "name": "dc7ba9fa1265800a6d0c",
   "position": {
-    "x": 0,
-    "y": 136,
+    "x": 24,
+    "y": 306,
     "z": 0,
-    "height": 360,
-    "width": 744,
-    "tabOrder": 0
+    "height": 392,
+    "width": 610,
+    "tabOrder": 3
   },
   "visual": {
     "visualType": "areaChart",
@@ -106,6 +106,68 @@
               "expr": {
                 "Literal": {
                   "Value": "'Motherhood gap (pp) - LFPR women with no kids<18 vs. mothers with young children'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D9E2EC'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }
