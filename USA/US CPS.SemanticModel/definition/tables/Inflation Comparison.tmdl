@@ -105,9 +105,8 @@ table 'Inflation Comparison'
 				            each _ + 10
 				        ),
 				    GetBlsSeriesRange =
-				        (SeriesID as text, SeriesLabel as text, ChunkStartYear as number) as table =>
+				        (SeriesID as text, SeriesLabel as text, ChunkStartYear as number, ChunkEndYear as number) as table =>
 				        let
-				            ChunkEndYear = List.Min({ChunkStartYear + 9, EndYear}),
 				            Response =
 				                Json.Document(
 				                    Web.Contents(
@@ -168,7 +167,7 @@ table 'Inflation Comparison'
 				            Table.Combine(
 				                List.Transform(
 				                    BlsChunkStarts,
-				                    each GetBlsSeriesRange(SeriesID, SeriesLabel, _)
+				                    each GetBlsSeriesRange(SeriesID, SeriesLabel, _, List.Min({_ + 9, EndYear}))
 				                )
 				            ),
 				    BlsTables =
@@ -227,9 +226,24 @@ table 'Inflation Comparison'
 				            {"ReferenceMonth", "Country", "Series"},
 				            {{"Value", each List.Max(List.RemoveNulls([Value])), type nullable number}}
 				        ),
+				    RebaseSeries =
+				        (Rows as table) as table =>
+				        let
+				            BaseMonths = Table.SelectRows(Rows, each Date.Year([ReferenceMonth]) = 2019),
+				            BaseValues = List.RemoveNulls(BaseMonths[Value]),
+				            BaseAverage =
+				                if List.Count(BaseValues) = 12 and List.Min(BaseValues) > 0 then
+				                    List.Average(BaseValues)
+				                else
+				                    error ("Incomplete 2019 CPI baseline for " & Rows{0}[Country] & " / " & Rows{0}[Series])
+				        in
+				            Table.TransformColumns(Rows, {{"Value", each 100 * _ / BaseAverage, type number}}),
+				    SeriesGroups = Table.Group(Grouped, {"Country", "Series"}, {{"Rows", each RebaseSeries(_)}}),
+				    Rebased = Table.ExpandTableColumn(SeriesGroups, "Rows", {"ReferenceMonth", "Value"}),
+				    TypedIndices = Table.TransformColumnTypes(Rebased, {{"ReferenceMonth", type date}, {"Value", type number}}),
 				    Sorted =
 				        Table.Sort(
-				            Grouped,
+				            TypedIndices,
 				            {
 				                {"ReferenceMonth", Order.Ascending},
 				                {"Country", Order.Ascending},
