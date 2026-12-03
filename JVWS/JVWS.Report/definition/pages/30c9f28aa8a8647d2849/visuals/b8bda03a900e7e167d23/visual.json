@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
   "name": "b8bda03a900e7e167d23",
   "position": {
-    "x": 0,
-    "y": 0,
+    "x": 24,
+    "y": 66,
     "z": 0,
-    "height": 719.684724177936,
-    "width": 946.03717775002872,
-    "tabOrder": 0
+    "height": 632,
+    "width": 1232,
+    "tabOrder": 1
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -106,6 +106,68 @@
               "expr": {
                 "Literal": {
                   "Value": "'Top Job Vacancies by 5-digit NOC'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D9E2EC'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }

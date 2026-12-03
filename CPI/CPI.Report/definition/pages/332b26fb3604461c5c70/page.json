@@ -3,6 +3,32 @@
   "name": "332b26fb3604461c5c70",
   "displayName": "Annual CPI Export 4",
   "displayOption": "FitToPage",
-  "height": 720,
-  "width": 1280
+  "height": 804,
+  "width": 1280,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F4F7FA'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
 }

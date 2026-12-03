@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
   "name": "315ffb2b56a00d1c5268",
   "position": {
-    "x": 576,
-    "y": 0,
+    "x": 646,
+    "y": 66,
     "z": 1000,
-    "height": 456,
-    "width": 704.00000000000011,
-    "tabOrder": 1000
+    "height": 632,
+    "width": 610,
+    "tabOrder": 2
   },
   "visual": {
     "visualType": "pieChart",
@@ -78,6 +78,68 @@
               "expr": {
                 "Literal": {
                   "Value": "'NOC 42202 Employment Regional Breakdown (3MA)'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D9E2EC'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }

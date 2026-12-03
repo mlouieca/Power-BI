@@ -3,6 +3,32 @@
   "name": "851ecf5c9095e5b2d4cb",
   "displayName": "Annual LFS Export 2",
   "displayOption": "FitToPage",
-  "height": 720,
-  "width": 1280
+  "height": 732,
+  "width": 1280,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F4F7FA'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
 }
