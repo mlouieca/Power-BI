@@ -95,6 +95,19 @@
             "width": 234
           },
           "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1136,
+            "y": 404
+          },
+          "nodeIndex": "Projection Table View",
+          "nodeLineageTag": "3d9803d1-2e95-48d1-af50-d7a9127866ec",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "All tables",

@@ -21,6 +21,7 @@ ref table LocalDateTable_03047ece-c07b-49d5-8da1-846a819151e0
 ref table Date
 ref table Pop_Projected
 ref table Proj_Components
+ref table 'Projection Table View'
 
 ref cultureInfo en-CA
 
