@@ -1,0 +1,13 @@
+table 'Monthly peer'
+	lineageTag: 4dcd8513-4ecc-5a7d-8d9b-7e98e2ab8c76
+
+	column 'Reference'
+		lineageTag: 0ced43c0-f1d3-5882-a2e3-3e141ff6b90b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Reference]
+
+	partition 'Monthly peer' = calculated
+		mode: import
+		source =
+			DISTINCT ( SELECTCOLUMNS ( VALUES ( 'ECE Monthly'[Province] ), "Reference", 'ECE Monthly'[Province] ) )

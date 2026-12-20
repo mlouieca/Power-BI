@@ -1,0 +1,13 @@
+table 'Annual location'
+	lineageTag: 2a61f748-109d-5d5e-b48f-5dd16f07fd27
+
+	column 'Region'
+		lineageTag: 8519bc52-6cd3-5ef7-98ce-9c9b3b5ea032
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Region]
+
+	partition 'Annual location' = calculated
+		mode: import
+		source =
+			DISTINCT ( SELECTCOLUMNS ( VALUES ( 'CPI Annual'[GEO] ), "Region", 'CPI Annual'[GEO] ) )

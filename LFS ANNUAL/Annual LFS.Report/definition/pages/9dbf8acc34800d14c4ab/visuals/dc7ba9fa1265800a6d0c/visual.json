@@ -3,11 +3,11 @@
   "name": "dc7ba9fa1265800a6d0c",
   "position": {
     "x": 24,
-    "y": 306,
-    "z": 0,
-    "height": 392,
+    "y": 276,
+    "z": 6000,
+    "height": 422,
     "width": 610,
-    "tabOrder": 3
+    "tabOrder": 6
   },
   "visual": {
     "visualType": "areaChart",
@@ -46,7 +46,8 @@
                 }
               },
               "queryRef": "LFS_FamilyStructure_14100396_Annual.Annual Motherhood Gap (pp)",
-              "nativeQueryRef": "Annual Motherhood Gap (pp)"
+              "nativeQueryRef": "Annual Motherhood Gap (pp)",
+              "displayName": "Women without children under 18 minus mothers (pp)"
             }
           ]
         }
@@ -55,19 +56,18 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "LFS_FamilyStructure_14100396_Annual"
+                    "Entity": "YearTable"
                   }
                 },
-                "Property": "Annual Motherhood Gap (pp)"
+                "Property": "Year"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": true
+        ]
       }
     },
     "objects": {
@@ -96,6 +96,26 @@
             }
           }
         }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#00776F'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "LFS_FamilyStructure_14100396_Annual.Annual Motherhood Gap (pp)"
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -105,7 +125,39 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Motherhood gap (pp) - LFPR women with no kids<18 vs. mothers with young children'"
+                  "Value": "'Participation gap by family group in Canada (pp)'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#152F48'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
@@ -127,7 +179,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D9E2EC'"
+                      "Value": "'#D2DEE9'"
                     }
                   }
                 }
@@ -136,7 +188,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "6D"
+                  "Value": "7D"
                 }
               }
             }

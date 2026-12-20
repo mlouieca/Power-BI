@@ -1,9 +1,9 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "705d4137cd26c2a4a449",
-  "displayName": "Monthly SEPH  Employment",
+  "displayName": "Monthly SEPH Employment",
   "displayOption": "FitToPage",
-  "height": 720,
+  "height": 758,
   "width": 1280,
   "objects": {
     "background": [
@@ -14,7 +14,7 @@
               "color": {
                 "expr": {
                   "Literal": {
-                    "Value": "'#F4F7FA'"
+                    "Value": "'#EDF3F8'"
                   }
                 }
               }

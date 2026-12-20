@@ -1,0 +1,13 @@
+table 'Annual chart'
+	lineageTag: 18438817-bccb-5af5-b5f6-2b9dea7aeb6a
+
+	column 'View'
+		lineageTag: d7eded54-92a9-5e47-bbb6-695e8cb6ce34
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [View]
+
+	partition 'Annual chart' = calculated
+		mode: import
+		source =
+			DATATABLE ( "View", STRING, { { "Growth (%)" }, { "Level" }, { "Rebased to 100" }, { "YoY (%)" } } )

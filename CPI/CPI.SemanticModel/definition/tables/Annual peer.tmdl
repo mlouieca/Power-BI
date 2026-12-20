@@ -1,0 +1,13 @@
+table 'Annual peer'
+	lineageTag: d3543082-9032-5a24-a199-464c9e2ca40e
+
+	column 'Reference'
+		lineageTag: f1348deb-12b2-5d55-b559-e35ebe80de8e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Reference]
+
+	partition 'Annual peer' = calculated
+		mode: import
+		source =
+			DISTINCT ( SELECTCOLUMNS ( VALUES ( 'CPI Annual'[Products and product groups] ), "Reference", 'CPI Annual'[Products and product groups] ) )

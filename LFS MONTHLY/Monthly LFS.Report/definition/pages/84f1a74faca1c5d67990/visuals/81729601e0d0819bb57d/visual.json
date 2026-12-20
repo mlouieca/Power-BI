@@ -46,7 +46,8 @@
                 }
               },
               "queryRef": "LFS_FamilyStructure_14100397.GEO",
-              "nativeQueryRef": "GEO"
+              "nativeQueryRef": "GEO",
+              "displayName": "Region"
             }
           ]
         },
@@ -64,7 +65,8 @@
                 }
               },
               "queryRef": "LFS_FamilyStructure_14100397.Base Value",
-              "nativeQueryRef": "Base Value"
+              "nativeQueryRef": "Base Value",
+              "displayName": "Selected estimate"
             }
           ]
         }
@@ -159,7 +161,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#163553'"
+                      "Value": "'#152F48'"
                     }
                   }
                 }
@@ -190,7 +192,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D9E2EC'"
+                      "Value": "'#D2DEE9'"
                     }
                   }
                 }
@@ -199,7 +201,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "6D"
+                  "Value": "7D"
                 }
               }
             }
@@ -271,114 +273,6 @@
             }
           ]
         }
-      },
-      {
-        "name": "a5bdcaf9705939a0ab5d",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "LFS_FamilyStructure_14100397"
-              }
-            },
-            "Property": "Family age composition"
-          }
-        },
-        "type": "Categorical",
-        "filter": {
-          "Version": 2,
-          "From": [
-            {
-              "Name": "l",
-              "Entity": "LFS_FamilyStructure_14100397",
-              "Type": 0
-            }
-          ],
-          "Where": [
-            {
-              "Condition": {
-                "In": {
-                  "Expressions": [
-                    {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Source": "l"
-                          }
-                        },
-                        "Property": "Family age composition"
-                      }
-                    }
-                  ],
-                  "Values": [
-                    [
-                      {
-                        "Literal": {
-                          "Value": "'Youngest child 0 to 5 years'"
-                        }
-                      }
-                    ]
-                  ]
-                }
-              }
-            }
-          ]
-        },
-        "howCreated": "User"
-      },
-      {
-        "name": "5549f5d0ddd33968c510",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "LFS_FamilyStructure_14100397"
-              }
-            },
-            "Property": "Family type"
-          }
-        },
-        "type": "Categorical",
-        "filter": {
-          "Version": 2,
-          "From": [
-            {
-              "Name": "l",
-              "Entity": "LFS_FamilyStructure_14100397",
-              "Type": 0
-            }
-          ],
-          "Where": [
-            {
-              "Condition": {
-                "In": {
-                  "Expressions": [
-                    {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Source": "l"
-                          }
-                        },
-                        "Property": "Family type"
-                      }
-                    }
-                  ],
-                  "Values": [
-                    [
-                      {
-                        "Literal": {
-                          "Value": "'Total, all reference persons and their spouses'"
-                        }
-                      }
-                    ]
-                  ]
-                }
-              }
-            }
-          ]
-        },
-        "howCreated": "User"
       },
       {
         "name": "0829a265e05eb1030cd7",

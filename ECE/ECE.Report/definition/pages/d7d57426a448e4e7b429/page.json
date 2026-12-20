@@ -3,7 +3,7 @@
   "name": "d7d57426a448e4e7b429",
   "displayName": "Annual ECE Scatterplot",
   "displayOption": "FitToPage",
-  "height": 720,
+  "height": 758,
   "width": 1280,
   "objects": {
     "background": [
@@ -14,7 +14,7 @@
               "color": {
                 "expr": {
                   "Literal": {
-                    "Value": "'#F4F7FA'"
+                    "Value": "'#EDF3F8'"
                   }
                 }
               }

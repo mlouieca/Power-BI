@@ -3,11 +3,11 @@
   "name": "5c6d429724a93a1ed033",
   "position": {
     "x": 24,
-    "y": 290,
-    "z": 0,
-    "height": 408,
+    "y": 278,
+    "z": 6000,
+    "height": 420,
     "width": 1232,
-    "tabOrder": 3
+    "tabOrder": 6
   },
   "visual": {
     "visualType": "lineChart",
@@ -46,7 +46,8 @@
                 }
               },
               "queryRef": "Fertility_Annual.Fertility Value",
-              "nativeQueryRef": "Fertility Value"
+              "nativeQueryRef": "Fertility Value",
+              "displayName": "Births per woman"
             }
           ]
         }
@@ -96,6 +97,26 @@
             }
           }
         }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#00776F'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Fertility_Annual.Fertility Value"
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -106,6 +127,31 @@
               "expr": {
                 "Literal": {
                   "Value": "'Total fertility rate, Canada'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#152F48'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
                 }
               }
             }
@@ -127,7 +173,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D9E2EC'"
+                      "Value": "'#D2DEE9'"
                     }
                   }
                 }
@@ -136,7 +182,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "6D"
+                  "Value": "7D"
                 }
               }
             }

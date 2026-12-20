@@ -1,0 +1,13 @@
+table 'Quarterly location'
+	lineageTag: e936cb44-ea9e-5b4a-9357-4e7289ddee7e
+
+	column 'Region'
+		lineageTag: 222cb5da-ea11-5211-aac9-b01062fd53c2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Region]
+
+	partition 'Quarterly location' = calculated
+		mode: import
+		source =
+			DISTINCT ( SELECTCOLUMNS ( VALUES ( 'JVWS'[GEO] ), "Region", 'JVWS'[GEO] ) )

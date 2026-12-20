@@ -46,7 +46,8 @@
                 }
               },
               "queryRef": "LFS_FamilyStructure_14100396_Annual.GEO",
-              "nativeQueryRef": "GEO"
+              "nativeQueryRef": "GEO",
+              "displayName": "Region"
             }
           ]
         },
@@ -64,7 +65,8 @@
                 }
               },
               "queryRef": "LFS_FamilyStructure_14100396_Annual.Base Value (Annual)",
-              "nativeQueryRef": "Base Value (Annual)"
+              "nativeQueryRef": "Base Value (Annual)",
+              "displayName": "Selected estimate"
             }
           ]
         }
@@ -167,7 +169,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#163553'"
+                      "Value": "'#152F48'"
                     }
                   }
                 }
@@ -198,7 +200,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D9E2EC'"
+                      "Value": "'#D2DEE9'"
                     }
                   }
                 }
@@ -207,7 +209,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "6D"
+                  "Value": "7D"
                 }
               }
             }
@@ -247,63 +249,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "cf405d898850646ca149",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "LFS_FamilyStructure_14100396_Annual"
-              }
-            },
-            "Property": "Family type"
-          }
-        },
-        "type": "Categorical",
-        "filter": {
-          "Version": 2,
-          "From": [
-            {
-              "Name": "l",
-              "Entity": "LFS_FamilyStructure_14100396_Annual",
-              "Type": 0
-            }
-          ],
-          "Where": [
-            {
-              "Condition": {
-                "In": {
-                  "Expressions": [
-                    {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Source": "l"
-                          }
-                        },
-                        "Property": "Family type"
-                      }
-                    }
-                  ],
-                  "Values": [
-                    [
-                      {
-                        "Literal": {
-                          "Value": "'Total, all reference persons and their spouses'"
-                        }
-                      }
-                    ]
-                  ]
-                }
-              }
-            }
-          ]
-        },
-        "howCreated": "User"
-      }
-    ]
   }
 }

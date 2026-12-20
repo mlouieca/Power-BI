@@ -4,10 +4,10 @@
   "position": {
     "x": 646,
     "y": 388,
-    "z": 8000,
+    "z": 13000,
     "height": 310,
     "width": 610,
-    "tabOrder": 8
+    "tabOrder": 13
   },
   "visual": {
     "visualType": "lineChart",
@@ -46,7 +46,8 @@
                 }
               },
               "queryRef": "LFS_GenderWageGap_14100062.Female Hourly Wage",
-              "nativeQueryRef": "Female Hourly Wage"
+              "nativeQueryRef": "Female Hourly Wage",
+              "displayName": "Women"
             },
             {
               "field": {
@@ -60,7 +61,8 @@
                 }
               },
               "queryRef": "LFS_GenderWageGap_14100062.Male Hourly Wage",
-              "nativeQueryRef": "Male Hourly Wage"
+              "nativeQueryRef": "Male Hourly Wage",
+              "displayName": "Men"
             }
           ]
         }
@@ -101,7 +103,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D9E2EC'"
+                      "Value": "'#D2DEE9'"
                     }
                   }
                 }
@@ -110,7 +112,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "6D"
+                  "Value": "7D"
                 }
               }
             }
@@ -177,7 +179,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#163553'"
+                      "Value": "'#152F48'"
                     }
                   }
                 }

@@ -1,0 +1,13 @@
+table 'Annual peer'
+	lineageTag: f059d693-31c7-5b55-9af4-0df08c4c626f
+
+	column 'Reference'
+		lineageTag: ef9494ef-e36a-5b8a-ac9d-cf7f75050c8a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Reference]
+
+	partition 'Annual peer' = calculated
+		mode: import
+		source =
+			DISTINCT ( SELECTCOLUMNS ( VALUES ( 'LFS_FamilyStructure_14100396_Annual'[Family age composition] ), "Reference", 'LFS_FamilyStructure_14100396_Annual'[Family age composition] ) )

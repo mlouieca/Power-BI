@@ -1,0 +1,13 @@
+table 'Monthly coverage'
+	lineageTag: 781813f9-8625-584f-9058-925a4a9676af
+
+	column 'Place'
+		lineageTag: 8f0f812d-415b-59ba-92bb-7ffae578a16f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Place]
+
+	partition 'Monthly coverage' = calculated
+		mode: import
+		source =
+			SELECTCOLUMNS ( 'Monthly location', "Place", 'Monthly location'[Region] )

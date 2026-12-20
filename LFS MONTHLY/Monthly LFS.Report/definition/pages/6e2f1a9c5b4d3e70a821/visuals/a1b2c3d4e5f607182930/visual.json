@@ -4,148 +4,79 @@
   "position": {
     "x": 24,
     "y": 256,
-    "z": 1000,
-    "height": 140,
-    "width": 1232,
+    "z": 7000,
+    "height": 148,
+    "width": 188,
     "tabOrder": 7
   },
   "visual": {
-    "visualType": "multiRowCard",
-    "query": {
-      "queryState": {
-        "Values": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "LFS_Headline_14100287"
-                    }
-                  },
-                  "Property": "Latest Headline Date (Monthly)"
+    "visualType": "card",
+    "objects": {
+      "categoryLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
-              },
-              "queryRef": "LFS_Headline_14100287.Latest Headline Date (Monthly)",
-              "nativeQueryRef": "Latest Headline Date (Monthly)"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "LFS_Headline_14100287"
-                    }
-                  },
-                  "Property": "Overall Unemployment Rate (Monthly Latest)"
-                }
-              },
-              "queryRef": "LFS_Headline_14100287.Overall Unemployment Rate (Monthly Latest)",
-              "nativeQueryRef": "Overall Unemployment Rate (Monthly Latest)"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "LFS_Headline_14100287"
-                    }
-                  },
-                  "Property": "Overall Unemployment Rate YoY (Monthly pp)"
-                }
-              },
-              "queryRef": "LFS_Headline_14100287.Overall Unemployment Rate YoY (Monthly pp)",
-              "nativeQueryRef": "Overall Unemployment Rate YoY (Monthly pp)"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "LFS_Headline_14100287"
-                    }
-                  },
-                  "Property": "Youth Unemployment Rate (Monthly Latest)"
-                }
-              },
-              "queryRef": "LFS_Headline_14100287.Youth Unemployment Rate (Monthly Latest)",
-              "nativeQueryRef": "Youth Unemployment Rate (Monthly Latest)"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "LFS_Headline_14100287"
-                    }
-                  },
-                  "Property": "Youth Unemployment Rate YoY (Monthly pp)"
-                }
-              },
-              "queryRef": "LFS_Headline_14100287.Youth Unemployment Rate YoY (Monthly pp)",
-              "nativeQueryRef": "Youth Unemployment Rate YoY (Monthly pp)"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "LFS_Headline_14100287"
-                    }
-                  },
-                  "Property": "Participation Rate (Monthly Latest)"
-                }
-              },
-              "queryRef": "LFS_Headline_14100287.Participation Rate (Monthly Latest)",
-              "nativeQueryRef": "Participation Rate (Monthly Latest)"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "LFS_Headline_14100287"
-                    }
-                  },
-                  "Property": "Participation Rate YoY (Monthly pp)"
-                }
-              },
-              "queryRef": "LFS_Headline_14100287.Participation Rate YoY (Monthly pp)",
-              "nativeQueryRef": "Participation Rate YoY (Monthly pp)"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "LFS_Headline_14100287"
-                    }
-                  },
-                  "Property": "Employment Rate (Monthly Latest)"
-                }
-              },
-              "queryRef": "LFS_Headline_14100287.Employment Rate (Monthly Latest)",
-              "nativeQueryRef": "Employment Rate (Monthly Latest)"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "LFS_Headline_14100287"
-                    }
-                  },
-                  "Property": "Employment Rate YoY (Monthly pp)"
-                }
-              },
-              "queryRef": "LFS_Headline_14100287.Employment Rate YoY (Monthly pp)",
-              "nativeQueryRef": "Employment Rate YoY (Monthly pp)"
+              }
             }
-          ]
+          }
         }
-      }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "19D"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#385AC1'"
+                    }
+                  }
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "wordWrap": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
-    "drillFilterOtherVisuals": true,
     "visualContainerObjects": {
       "border": [
         {
@@ -162,7 +93,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D9E2EC'"
+                      "Value": "'#D2DEE9'"
                     }
                   }
                 }
@@ -171,7 +102,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "6D"
+                  "Value": "7D"
                 }
               }
             }
@@ -208,7 +139,110 @@
             }
           }
         }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'LATEST MONTH'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#152F48'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            }
+          }
+        }
       ]
+    },
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Refresh log"
+                    }
+                  },
+                  "Property": "Detail Latest Headline Date (Monthly)"
+                }
+              },
+              "queryRef": "Refresh log.Detail Latest Headline Date (Monthly)",
+              "nativeQueryRef": "Detail Latest Headline Date (Monthly)",
+              "displayName": "Latest month"
+            }
+          ]
+        }
+      }
     }
   }
 }

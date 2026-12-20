@@ -3,11 +3,11 @@
   "name": "123456789abcdef01234",
   "position": {
     "x": 24,
-    "y": 408,
-    "z": 8000,
-    "height": 290,
+    "y": 416,
+    "z": 16000,
+    "height": 282,
     "width": 1232,
-    "tabOrder": 8
+    "tabOrder": 16
   },
   "visual": {
     "visualType": "lineChart",
@@ -46,7 +46,8 @@
                 }
               },
               "queryRef": "LFS_Headline_14100287.Selected Headline Value (Monthly)",
-              "nativeQueryRef": "Selected Headline Value (Monthly)"
+              "nativeQueryRef": "Selected Headline Value (Monthly)",
+              "displayName": "Monthly estimate"
             },
             {
               "field": {
@@ -60,7 +61,8 @@
                 }
               },
               "queryRef": "LFS_Headline_14100287.Selected Headline Value 3MMA (Monthly)",
-              "nativeQueryRef": "Selected Headline Value 3MMA (Monthly)"
+              "nativeQueryRef": "Selected Headline Value 3MMA (Monthly)",
+              "displayName": "Three-month average"
             }
           ]
         }
@@ -101,7 +103,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D9E2EC'"
+                      "Value": "'#D2DEE9'"
                     }
                   }
                 }
@@ -110,7 +112,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "6D"
+                  "Value": "7D"
                 }
               }
             }
@@ -177,7 +179,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#163553'"
+                      "Value": "'#152F48'"
                     }
                   }
                 }

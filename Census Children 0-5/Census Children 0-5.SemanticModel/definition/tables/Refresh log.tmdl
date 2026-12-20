@@ -17,6 +17,119 @@ table 'Refresh log'
 			RETURN Detail & "     |     " & IF ( ISBLANK ( Stamp ), "Refresh required", "Model refreshed   " & FORMAT ( Stamp, "dd MMM yyyy  HH:mm" ) & " UTC" )
 		lineageTag: c04d3129-d7dd-49f6-bc97-ab97902f57f2
 
+	measure 'Analyst refresh' =
+			VAR dt = MAX ( 'Refresh log'[Captured UTC] )
+			RETURN IF ( ISBLANK ( dt ), "Refresh to load current data", "Refreshed    " & FORMAT ( dt, "dd MMM yyyy   HH:mm" ) & " UTC" )
+		displayFolder: Analysis\Analyst
+		lineageTag: 785c47e3-24ca-5023-8732-f2bd9c019779
+
+	measure 'Analyst location' =
+			SELECTEDVALUE ( Province[Province Name], SELECTEDVALUE ( 'Census selection'[Area] ) )
+		displayFolder: Analysis\Analyst
+		lineageTag: b7e5d504-b12b-5119-a1b8-3be3008482c3
+
+	measure 'Analyst topic' =
+			SELECTEDVALUE ( Indicator[Indicator Short Name] )
+		displayFolder: Analysis\Analyst
+		lineageTag: 62d987f9-099f-5624-a90c-f031a2f28d53
+
+	measure 'Analyst context' =
+			IF ( ISBLANK ( [Analyst topic] ) || ISBLANK ( [Analyst location] ), "Select one region and one indicator", [Analyst location] & "     /     " & [Analyst topic] )
+		displayFolder: Analysis\Analyst
+		lineageTag: b40e369c-5788-55f0-8f38-319a82fbaf1d
+
+	measure 'Analyst definition' =
+			SELECTEDVALUE ( Indicator[Indicator Description], "Select one indicator" )
+		displayFolder: Analysis\Analyst
+		lineageTag: cf48112f-81c6-5870-92c3-5535a3a1c919
+
+	measure 'Analyst edition' =
+			"2021 CENSUS"
+		displayFolder: Analysis\Analyst
+		lineageTag: 196f91a5-ffd7-5e41-8d0c-259fd18bde13
+
+	measure 'Analyst base' =
+			VAR focusArea = [Analyst location]
+			RETURN IF ( NOT ISBLANK ( focusArea ) && HASONEVALUE ( Indicator[Indicator] ), CALCULATE ( [Province Children 0 to 5], REMOVEFILTERS ( Province ), Province[Province Name] = focusArea ) )
+		formatString: #,##0
+		displayFolder: Analysis\Analyst
+		lineageTag: 20cf0e66-9cfe-5c9b-9b81-cf16caec1478
+
+	measure 'Analyst count' =
+			VAR focusArea = [Analyst location]
+			RETURN IF ( NOT ISBLANK ( focusArea ) && HASONEVALUE ( Indicator[Indicator] ), CALCULATE ( [Province Indicator Children], REMOVEFILTERS ( Province ), Province[Province Name] = focusArea ) )
+		formatString: #,##0
+		displayFolder: Analysis\Analyst
+		lineageTag: e65a8914-9a9a-5c9b-b2a1-7304acbe5795
+
+	measure 'Analyst rate' =
+			VAR focusArea = [Analyst location]
+			RETURN IF ( NOT ISBLANK ( focusArea ) && HASONEVALUE ( Indicator[Indicator] ), CALCULATE ( [Province Indicator Rate], REMOVEFILTERS ( Province ), Province[Province Name] = focusArea ) )
+		formatString: 0.00%
+		displayFolder: Analysis\Analyst
+		lineageTag: e7eaebf2-081b-580b-9da1-13c95844a41d
+
+	measure 'Analyst national' =
+			IF ( HASONEVALUE ( Indicator[Indicator] ), CALCULATE ( [Canada Indicator Rate], REMOVEFILTERS ( Province ) ) )
+		formatString: 0.00%
+		displayFolder: Analysis\Analyst
+		lineageTag: 51737471-b668-5340-a402-58456cafa32b
+
+	measure 'Analyst gap' =
+			VAR localShare = [Analyst rate]
+			VAR countryShare = [Analyst national]
+			RETURN IF ( NOT ISBLANK ( localShare ) && NOT ISBLANK ( countryShare ), ROUND ( 100 * ( localShare - countryShare ), 2 ) )
+		formatString: +0.00" pp";-0.00" pp";0.00" pp"
+		displayFolder: Analysis\Analyst
+		lineageTag: d5c02f6c-aa96-593e-bd69-9c3d7535af70
+
+	measure 'Analyst distribution' =
+			VAR allAreas = CALCULATETABLE (
+			    ADDCOLUMNS ( VALUES ( Province[Province Name] ), "AreaShare", [Province Indicator Rate] ),
+			    REMOVEFILTERS ( Province ) )
+			VAR validAreas = FILTER ( allAreas, Province[Province Name] <> "Canada" && NOT ISBLANK ( [AreaShare] ) )
+			VAR lowestShare = MINX ( validAreas, [AreaShare] )
+			VAR highestShare = MAXX ( validAreas, [AreaShare] )
+			VAR lowAreas = CONCATENATEX ( FILTER ( validAreas, [AreaShare] = lowestShare ), Province[Province Name], ", ", Province[Province Name], ASC )
+			VAR highAreas = CONCATENATEX ( FILTER ( validAreas, [AreaShare] = highestShare ), Province[Province Name], ", ", Province[Province Name], ASC )
+			RETURN IF ( HASONEVALUE ( Indicator[Indicator] ) && COUNTROWS ( validAreas ) >= 2 && highestShare > lowestShare,
+			    "Across " & COUNTROWS ( validAreas ) & " reporting provinces and territories, the share ranged from " & FORMAT ( lowestShare, "0.00%" ) & " in " & lowAreas & " to " & FORMAT ( highestShare, "0.00%" ) & " in " & highAreas & "." )
+		displayFolder: Analysis\Analyst
+		lineageTag: dda6721c-1348-5072-9fa8-1f0ac315dfa1
+
+	measure 'Analyst briefing' =
+			VAR focusArea = [Analyst location]
+			VAR topicName = SELECTEDVALUE ( Indicator[Indicator] )
+			VAR predicate = SWITCH ( topicName,
+			    "Below LIM", "lived below the after-tax low-income measure (LIM-AT)",
+			    "Indigenous Identity", "had an Indigenous identity",
+			    "Parent(s) Less Than High School", "lived in families where neither parent or the lone parent had completed high school",
+			    "Immigrant Parent(s)", "lived with an immigrant parent or parents",
+			    "Lone Parent", "lived in a one-parent family",
+			    "met the selected criterion (" & topicName & ")" )
+			VAR localShare = [Analyst rate]
+			VAR countryShare = [Analyst national]
+			VAR ppGap = [Analyst gap]
+			VAR br = UNICHAR ( 10 ) & UNICHAR ( 10 )
+			VAR compareText = IF ( focusArea <> "Canada" && NOT ISBLANK ( ppGap ),
+			    IF ( ppGap = 0, " This matched the national share of ",
+			        " That was " & FORMAT ( ABS ( ppGap ), "0.00" ) & IF ( ABS ( ppGap ) = 1, " percentage point ", " percentage points " ) & IF ( ppGap < 0, "below", "above" ) & " the national share of " )
+			    & FORMAT ( countryShare, "0.00%" ) & "." )
+			RETURN SWITCH ( TRUE (),
+			    ISBLANK ( focusArea ) || ISBLANK ( topicName ), "Select one region and one indicator to prepare a briefing.",
+			    ISBLANK ( localShare ), "No reportable share is available for " & topicName & " in " & focusArea & ". Missing or suppressed counts are excluded.",
+			    "The 2021 Census counted " & FORMAT ( [Analyst base], "#,##0" ) & " children aged 0 to 5 living off reserve in census families in " & focusArea & ". Of these, " & FORMAT ( [Analyst count], "#,##0" ) & " (" & FORMAT ( localShare, "0.00%" ) & ") " & predicate & "." & compareText &
+			    br & [Analyst distribution] &
+			    IF ( topicName = "Below LIM", br & "Use caution when comparing low income across regions, particularly in the territories." ) &
+			    br & "Source: Statistics Canada, 2021 Census custom tabulation. Shares use rounded counts. Indicators may overlap." )
+		displayFolder: Analysis\Analyst
+		lineageTag: f440e8cb-f45c-562d-95d5-77f4f15b93ca
+
+	measure 'Analyst display count' =
+			IF ( ISBLANK ( [Analyst count] ), "-", FORMAT ( [Analyst count], "#,0" ) )
+		displayFolder: Analysis\Analyst
+		lineageTag: d477b68b-5cc4-5048-b55a-5fba8939742a
+
 	column 'Captured UTC'
 		dataType: dateTime
 		isHidden

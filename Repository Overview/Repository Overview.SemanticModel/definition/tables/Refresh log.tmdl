@@ -7,6 +7,96 @@ table 'Refresh log'
 			RETURN Detail & "     |     " & IF ( ISBLANK ( Stamp ), "Refresh required", "Model refreshed   " & FORMAT ( Stamp, "dd MMM yyyy  HH:mm" ) & " UTC" )
 		lineageTag: 742e37c3-374e-4a4a-8149-13ce9b594f67
 
+	measure 'Analyst refresh' =
+			VAR dt = MAX ( 'Refresh log'[Captured UTC] )
+			RETURN IF ( ISBLANK ( dt ), "Refresh to load current data", "Refreshed    " & FORMAT ( dt, "dd MMM yyyy   HH:mm" ) & " UTC" )
+		displayFolder: Analysis\Analyst
+		lineageTag: 686697f1-f20b-51c0-9737-cf3c94e48338
+
+	measure 'Analyst today' =
+			"AS OF    " & UPPER ( FORMAT ( TODAY (), "dd MMM yyyy" ) )
+		displayFolder: Analysis\Analyst
+		lineageTag: 7ee8bd80-844c-5b7c-a0fe-7c7f25d4605c
+
+	measure 'Analyst next date' =
+			MINX ( FILTER ( ALL ( 'Release Schedule' ), 'Release Schedule'[NextReleaseDate] >= TODAY () ), INT ( 'Release Schedule'[NextReleaseDate] ) )
+		formatString: dd mmm yyyy
+		displayFolder: Analysis\Analyst
+		lineageTag: 5127c2a8-9f56-5e5a-b8d4-45896018b5bb
+
+	measure 'Analyst next label' =
+			IF ( ISBLANK ( [Analyst next date] ), "Check schedule", FORMAT ( [Analyst next date], "ddd, dd MMM yyyy" ) )
+		displayFolder: Analysis\Analyst
+		lineageTag: 64fa4db8-7fbf-5e16-a4e1-924f6bde72a8
+
+	measure 'Analyst lead' =
+			VAR upcomingStamp = [Analyst next date]
+			VAR releases = FILTER ( ALL ( 'Release Schedule' ), INT ( 'Release Schedule'[NextReleaseDate] ) = upcomingStamp )
+			RETURN IF ( ISBLANK ( upcomingStamp ), "Refresh schedule", CONCATENATEX ( releases, SWITCH ( 'Release Schedule'[Survey], "Labour Force Survey", "LFS", "Consumer Price Index", "CPI", "Payroll employment, earnings and hours, and job vacancies", "Payroll and vacancies", 'Release Schedule'[Survey] ), "  /  ", 'Release Schedule'[Survey], ASC ) )
+		displayFolder: Analysis\Analyst
+		lineageTag: c695aacb-9a61-5eee-a474-a0b33511d967
+
+	measure 'Analyst countdown' =
+			VAR upcomingStamp = [Analyst next date]
+			VAR daysLeft = upcomingStamp - INT ( TODAY () )
+			RETURN SWITCH ( TRUE (), ISBLANK ( upcomingStamp ), "No upcoming date", daysLeft = 0, "Today", daysLeft = 1, "Tomorrow", FORMAT ( daysLeft, "0" ) & " days" )
+		displayFolder: Analysis\Analyst
+		lineageTag: c2e2cf4e-f96a-50dd-ac0a-68001b09dd62
+
+	measure 'Analyst coverage' =
+			COUNTROWS ( FILTER ( ALL ( 'Release Schedule' ), 'Release Schedule'[NextReleaseDate] >= TODAY () ) ) + 0
+		formatString: 0
+		displayFolder: Analysis\Analyst
+		lineageTag: bdb4d6d2-e553-57b7-a77e-1319d898c835
+
+	measure 'Analyst coverage label' =
+			FORMAT ( [Analyst coverage], "0" ) & " of 3"
+		displayFolder: Analysis\Analyst
+		lineageTag: 8172312a-28b6-5a1a-9933-52a6573917d4
+
+	measure 'Analyst calendar status' =
+			SWITCH ( [Analyst coverage], 0, "No upcoming dates loaded. Refresh the calendar.", 3, "Next scheduled release for each tracked survey", "Some dates are missing or past. Refresh the calendar." )
+		displayFolder: Analysis\Analyst
+		lineageTag: dccfda84-8a2a-5ba8-887b-1e6983ae63dd
+
+	measure 'Analyst status' =
+			VAR releaseDay = SELECTEDVALUE ( 'Release Schedule'[NextReleaseDate] )
+			VAR daysLeft = INT ( releaseDay ) - INT ( TODAY () )
+			RETURN SWITCH ( TRUE (), NOT ISINSCOPE ( 'Release Schedule'[Survey] ), BLANK (), ISBLANK ( releaseDay ), "Date unavailable", daysLeft < 0, "Past date - refresh", daysLeft = 0, "Due today", daysLeft = 1, "Due tomorrow", "In " & FORMAT ( daysLeft, "0" ) & " days" )
+		displayFolder: Analysis\Analyst
+		lineageTag: 10617e2e-0923-5876-a591-7bb938ab5b6c
+
+	measure 'Analyst agenda' =
+			VAR br = UNICHAR ( 10 ) & UNICHAR ( 10 )
+			VAR nextSurveys = FILTER ( ALL ( 'Release Schedule' ), 'Release Schedule'[NextReleaseDate] >= TODAY () )
+			VAR intro = "Statistics Canada release schedule as of " & FORMAT ( TODAY (), "dd MMM yyyy" ) & "."
+			VAR releaseList = CONCATENATEX ( nextSurveys,
+			    FORMAT ( 'Release Schedule'[NextReleaseDate], "ddd, dd MMM yyyy" ) & "  /  " &
+			    'Release Schedule'[Survey] & IF ( LEN ( 'Release Schedule'[ReferencePeriod] ) > 0, " (" & 'Release Schedule'[ReferencePeriod] & ")" ),
+			    br, 'Release Schedule'[NextReleaseDate], ASC, 'Release Schedule'[Survey], ASC )
+			RETURN IF ( [Analyst coverage] = 0, "No upcoming releases are loaded. Refresh this report and check the Statistics Canada calendar.",
+			    intro & br & releaseList & br &
+			    IF ( [Analyst coverage] < 3, "The schedule is incomplete. Recheck missing dates before sharing.", "Dates are scheduled. Check the published reference periods before reporting new figures." ) )
+		displayFolder: Analysis\Analyst
+		lineageTag: 44af832f-c46c-55dd-9f36-6ee7fbc2c1a6
+
+	measure 'Analyst checks' =
+			VAR br = UNICHAR ( 10 ) & UNICHAR ( 10 )
+			VAR upcomingStamp = [Analyst next date]
+			VAR forReview = FILTER ( 'Release Schedule', ISFILTERED ( 'Release Schedule'[Survey] ) || ( NOT ISBLANK ( upcomingStamp ) && INT ( 'Release Schedule'[NextReleaseDate] ) = upcomingStamp ) )
+			RETURN IF ( ISEMPTY ( forReview ), "Refresh the calendar, then select a release to see which series to check.",
+			    CONCATENATEX ( forReview,
+			        'Release Schedule'[Survey] & br &
+			        SWITCH ( 'Release Schedule'[Survey],
+			            "Labour Force Survey", "Check the family composition table for the new month. Compare participation among women aged 25 to 54 whose youngest child is aged 0 to 5 with the same month a year earlier.",
+			            "Consumer Price Index", "Check child care services and all-items CPI for the same month and geography. Verify the index levels before citing the year-over-year changes.",
+			            "Payroll employment, earnings and hours, and job vacancies", "Check payroll employment and earnings in child day-care services. Verify the quarter separately before citing occupation-level vacancy data.",
+			            "Check the source reference period for this release." ),
+			        br, 'Release Schedule'[Survey], ASC ) & br &
+			    "Refresh the relevant report separately. If its latest period still lags the release, check the source table before sharing." )
+		displayFolder: Analysis\Analyst
+		lineageTag: d5e2032b-abd1-578d-b945-7bd1b7331491
+
 	column 'Captured UTC'
 		dataType: dateTime
 		isHidden

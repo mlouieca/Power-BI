@@ -1,0 +1,21 @@
+table 'Annual observations'
+	lineageTag: de07ee0f-d867-5b4b-a3e2-e77e264690f0
+
+	column 'Point'
+		formatString: yyyy
+		lineageTag: 189bccf3-f1cb-583a-b1ab-585ad780e213
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Point]
+
+	column 'Period'
+		lineageTag: f0acfa31-b43f-585c-b154-e1fa1e815c4c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Period]
+
+	partition 'Annual observations' = calculated
+		mode: import
+		source =
+			VAR timePoints = ( DISTINCT ( SELECTCOLUMNS ( FILTER ( VALUES ( 'SEPH Employment'[Date] ), NOT ISBLANK ( 'SEPH Employment'[Date] ) ), "Point", 'SEPH Employment'[Date] ) ) )
+			RETURN ADDCOLUMNS ( timePoints, "Period", FORMAT ( [Point], "yyyy" ) )

@@ -1,0 +1,21 @@
+table 'Annual observations'
+	lineageTag: a0ef79fa-18bb-5ab8-a194-228f8dae61d7
+
+	column 'Point'
+		formatString: yyyy
+		lineageTag: 61d30eea-da11-50bc-a3ad-eae82bf6af6f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Point]
+
+	column 'Period'
+		lineageTag: b8eada14-deae-58c3-bb7c-a86060e93223
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Period]
+
+	partition 'Annual observations' = calculated
+		mode: import
+		source =
+			VAR timePoints = ( DISTINCT ( SELECTCOLUMNS ( FILTER ( VALUES ( 'CPI Annual'[REF_DATE] ), NOT ISBLANK ( 'CPI Annual'[REF_DATE] ) ), "Point", 'CPI Annual'[REF_DATE] ) ) )
+			RETURN ADDCOLUMNS ( timePoints, "Period", FORMAT ( [Point], "yyyy" ) )

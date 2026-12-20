@@ -28,7 +28,8 @@
               },
               "queryRef": "LFS_FamilyStructure_14100396_Annual.GEO",
               "nativeQueryRef": "GEO",
-              "active": true
+              "active": true,
+              "displayName": "Region"
             }
           ]
         },
@@ -46,7 +47,8 @@
                 }
               },
               "queryRef": "LFS_FamilyStructure_14100396_Annual.Annual PR Mothers (Latest Year, by Province)",
-              "nativeQueryRef": "Annual PR Mothers (Latest Year, by Province)"
+              "nativeQueryRef": "Annual PR Mothers (Latest Year, by Province)",
+              "displayName": "Participation rate (%)"
             }
           ]
         }
@@ -118,7 +120,39 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Labour force participation by region'"
+                  "Value": "'Latest participation rate (%)'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#152F48'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
@@ -140,7 +174,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D9E2EC'"
+                      "Value": "'#D2DEE9'"
                     }
                   }
                 }
@@ -149,7 +183,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "6D"
+                  "Value": "7D"
                 }
               }
             }

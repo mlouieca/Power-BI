@@ -3,7 +3,7 @@
   "name": "d6f0a8b2c4e64a7d91f3",
   "displayName": "Labour Force Gaps",
   "displayOption": "FitToPage",
-  "height": 720,
+  "height": 758,
   "width": 1280,
   "filterConfig": {
     "filters": [
@@ -180,7 +180,7 @@
               "color": {
                 "expr": {
                   "Literal": {
-                    "Value": "'#F4F7FA'"
+                    "Value": "'#EDF3F8'"
                   }
                 }
               }

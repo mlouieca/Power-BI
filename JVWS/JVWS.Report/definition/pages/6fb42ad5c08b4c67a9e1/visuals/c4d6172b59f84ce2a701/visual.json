@@ -3,11 +3,11 @@
   "name": "c4d6172b59f84ce2a701",
   "position": {
     "x": 646,
-    "y": 326,
-    "z": 3000,
-    "height": 372,
+    "y": 278,
+    "z": 7000,
+    "height": 420,
     "width": 610,
-    "tabOrder": 4
+    "tabOrder": 7
   },
   "visual": {
     "visualType": "lineChart",
@@ -46,7 +46,8 @@
                 }
               },
               "queryRef": "LFS Labour Force Occupation.Unemployed Persons (NOC 422)",
-              "nativeQueryRef": "Unemployed Persons (NOC 422)"
+              "nativeQueryRef": "Unemployed Persons (NOC 422)",
+              "displayName": "Unemployed · NOC 422"
             },
             {
               "field": {
@@ -60,7 +61,8 @@
                 }
               },
               "queryRef": "LFS Labour Force Occupation.ECE Job Vacancies for Ratio",
-              "nativeQueryRef": "ECE Job Vacancies for Ratio"
+              "nativeQueryRef": "ECE Job Vacancies for Ratio",
+              "displayName": "Vacancies · NOC 42202"
             }
           ]
         }
@@ -122,6 +124,31 @@
                   "Value": "'Unemployed persons (LFS NOC 422) and ECE vacancies'"
                 }
               }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#152F48'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
             }
           }
         }
@@ -141,7 +168,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D9E2EC'"
+                      "Value": "'#D2DEE9'"
                     }
                   }
                 }
@@ -150,7 +177,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "6D"
+                  "Value": "7D"
                 }
               }
             }

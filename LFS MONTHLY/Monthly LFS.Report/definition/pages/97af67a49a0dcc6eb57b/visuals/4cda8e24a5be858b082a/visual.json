@@ -4,7 +4,7 @@
   "position": {
     "x": 24,
     "y": 66,
-    "z": 4000,
+    "z": 1000,
     "height": 96,
     "width": 553,
     "tabOrder": 1
@@ -28,7 +28,8 @@
               },
               "queryRef": "Metric Selector.Metric Selector",
               "nativeQueryRef": "Metric Selector",
-              "active": true
+              "active": true,
+              "displayName": "Indicator"
             }
           ]
         }
@@ -144,6 +145,44 @@
             }
           }
         }
+      ],
+      "header": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Indicator'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#47647D'"
+                    }
+                  }
+                }
+              }
+            },
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "drillFilterOtherVisuals": true,
@@ -163,7 +202,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D9E2EC'"
+                      "Value": "'#D2DEE9'"
                     }
                   }
                 }
@@ -172,7 +211,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "6D"
+                  "Value": "7D"
                 }
               }
             }

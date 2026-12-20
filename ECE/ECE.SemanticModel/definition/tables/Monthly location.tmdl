@@ -1,0 +1,13 @@
+table 'Monthly location'
+	lineageTag: 569b5ff5-3105-58d4-914e-3b165cca97d9
+
+	column 'Region'
+		lineageTag: c5da504e-1746-5c5d-becf-750e975f6244
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Region]
+
+	partition 'Monthly location' = calculated
+		mode: import
+		source =
+			DISTINCT ( SELECTCOLUMNS ( VALUES ( 'ECE Monthly'[Province] ), "Region", 'ECE Monthly'[Province] ) )

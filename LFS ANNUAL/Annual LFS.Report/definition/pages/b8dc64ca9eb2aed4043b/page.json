@@ -3,7 +3,7 @@
   "name": "b8dc64ca9eb2aed4043b",
   "displayName": "Annual LFS by Region",
   "displayOption": "FitToPage",
-  "height": 720,
+  "height": 758,
   "width": 1280,
   "objects": {
     "background": [
@@ -14,7 +14,7 @@
               "color": {
                 "expr": {
                   "Literal": {
-                    "Value": "'#F4F7FA'"
+                    "Value": "'#EDF3F8'"
                   }
                 }
               }
@@ -30,5 +30,42 @@
         }
       }
     ]
-  }
+  },
+  "visualInteractions": [
+    {
+      "source": "df046830a9e995bc9d10",
+      "target": "608bc8f52b05bb7c5f74",
+      "type": "NoFilter"
+    },
+    {
+      "source": "01fa3ec8aa70b478bba6",
+      "target": "608bc8f52b05bb7c5f74",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ff895a89d35307537637",
+      "target": "608bc8f52b05bb7c5f74",
+      "type": "NoFilter"
+    },
+    {
+      "source": "4ee87eb3d821fc8df47f",
+      "target": "608bc8f52b05bb7c5f74",
+      "type": "NoFilter"
+    },
+    {
+      "source": "76e0d4f699d819dc0dd1",
+      "target": "608bc8f52b05bb7c5f74",
+      "type": "NoFilter"
+    },
+    {
+      "source": "4ed6fb057fa46b4ec378",
+      "target": "608bc8f52b05bb7c5f74",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bdee029644c7714a191c",
+      "target": "608bc8f52b05bb7c5f74",
+      "type": "NoFilter"
+    }
+  ]
 }

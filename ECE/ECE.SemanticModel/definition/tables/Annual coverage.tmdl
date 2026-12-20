@@ -1,0 +1,13 @@
+table 'Annual coverage'
+	lineageTag: 4dd29906-aad9-5d4a-9771-69459a792a4f
+
+	column 'Place'
+		lineageTag: 22b6ae0a-674c-559a-88a9-3a2840061f95
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Place]
+
+	partition 'Annual coverage' = calculated
+		mode: import
+		source =
+			SELECTCOLUMNS ( 'Annual location', "Place", 'Annual location'[Region] )

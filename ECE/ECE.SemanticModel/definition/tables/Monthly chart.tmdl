@@ -1,0 +1,13 @@
+table 'Monthly chart'
+	lineageTag: 1ae06009-555d-5fa0-907e-d70813287db3
+
+	column 'View'
+		lineageTag: 270777dc-b83d-5f76-a124-9bbca0491a5c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [View]
+
+	partition 'Monthly chart' = calculated
+		mode: import
+		source =
+			DATATABLE ( "View", STRING, { { "Growth (%)" }, { "Level" }, { "Rebased to 100" }, { "YoY (%)" } } )

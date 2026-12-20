@@ -3,11 +3,11 @@
   "name": "d167c41070b84a8fa6e0",
   "position": {
     "x": 854,
-    "y": 326,
-    "z": 4000,
-    "height": 372,
+    "y": 278,
+    "z": 6000,
+    "height": 420,
     "width": 402,
-    "tabOrder": 5
+    "tabOrder": 6
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -62,6 +62,31 @@
                   "Value": "'Full-time or part-time vacant ECE positions'"
                 }
               }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#152F48'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
             }
           }
         }
@@ -81,7 +106,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D9E2EC'"
+                      "Value": "'#D2DEE9'"
                     }
                   }
                 }
@@ -90,7 +115,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "6D"
+                  "Value": "7D"
                 }
               }
             }

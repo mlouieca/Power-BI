@@ -3,11 +3,11 @@
   "name": "fb8ba403ac2a40050827",
   "position": {
     "x": 24,
-    "y": 298,
-    "z": 0,
-    "height": 400,
+    "y": 276,
+    "z": 6000,
+    "height": 422,
     "width": 1232,
-    "tabOrder": 3
+    "tabOrder": 6
   },
   "visual": {
     "visualType": "lineChart",
@@ -46,7 +46,8 @@
                 }
               },
               "queryRef": "LFS_FamilyStructure_14100396_Annual.Annual PR - Mothers (Canada)",
-              "nativeQueryRef": "Annual PR - Mothers (Canada)"
+              "nativeQueryRef": "Annual PR - Mothers (Canada)",
+              "displayName": "Mothers · Canada"
             },
             {
               "field": {
@@ -60,7 +61,8 @@
                 }
               },
               "queryRef": "LFS_FamilyStructure_14100396_Annual.Annual PR - Mothers (Quebec)",
-              "nativeQueryRef": "Annual PR - Mothers (Quebec)"
+              "nativeQueryRef": "Annual PR - Mothers (Quebec)",
+              "displayName": "Mothers · Quebec"
             },
             {
               "field": {
@@ -74,7 +76,8 @@
                 }
               },
               "queryRef": "LFS_FamilyStructure_14100396_Annual.Annual PR - No Kids <18 (Canada)",
-              "nativeQueryRef": "Annual PR - No Kids <18 (Canada)"
+              "nativeQueryRef": "Annual PR - No Kids <18 (Canada)",
+              "displayName": "Women without children under 18 · Canada"
             }
           ]
         }
@@ -83,19 +86,18 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "LFS_FamilyStructure_14100396_Annual"
+                    "Entity": "YearTable"
                   }
                 },
-                "Property": "Annual PR - Mothers (Canada)"
+                "Property": "Year"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": true
+        ]
       }
     },
     "objects": {
@@ -124,6 +126,100 @@
             }
           }
         }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#00776F'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "LFS_FamilyStructure_14100396_Annual.Annual PR - Mothers (Canada)"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#AD5B16'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "LFS_FamilyStructure_14100396_Annual.Annual PR - Mothers (Quebec)"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#385AC1'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "LFS_FamilyStructure_14100396_Annual.Annual PR - No Kids <18 (Canada)"
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#152F48'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -133,7 +229,39 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Labour force participation rates for core-aged mothers of young children'"
+                  "Value": "'Labour force participation by family group and region (%)'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#152F48'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
@@ -155,7 +283,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D9E2EC'"
+                      "Value": "'#D2DEE9'"
                     }
                   }
                 }
@@ -164,7 +292,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "6D"
+                  "Value": "7D"
                 }
               }
             }

@@ -3,11 +3,11 @@
   "name": "93837992dd846ed788c3",
   "position": {
     "x": 24,
-    "y": 314,
-    "z": 0,
-    "height": 384,
+    "y": 278,
+    "z": 8000,
+    "height": 420,
     "width": 1232,
-    "tabOrder": 5
+    "tabOrder": 8
   },
   "visual": {
     "visualType": "lineChart",
@@ -46,7 +46,8 @@
                 }
               },
               "queryRef": "Pop_Annual_AgeGender.Population (Annual Age/Gender)",
-              "nativeQueryRef": "Population (Annual Age/Gender)"
+              "nativeQueryRef": "Population (Annual Age/Gender)",
+              "displayName": "Population"
             }
           ]
         }
@@ -96,6 +97,26 @@
             }
           }
         }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#00776F'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Pop_Annual_AgeGender.Population (Annual Age/Gender)"
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -105,7 +126,39 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Annual Population'"
+                  "Value": "'Population on July 1'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#152F48'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
@@ -127,7 +180,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D9E2EC'"
+                      "Value": "'#D2DEE9'"
                     }
                   }
                 }
@@ -136,7 +189,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "6D"
+                  "Value": "7D"
                 }
               }
             }

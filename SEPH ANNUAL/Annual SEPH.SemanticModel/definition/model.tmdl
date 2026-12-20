@@ -21,6 +21,13 @@ ref table 'Compare start'
 ref table 'Compare end'
 ref table 'Compare metric'
 ref table Geography
+ref table 'Annual observations'
+ref table 'Annual from'
+ref table 'Annual until'
+ref table 'Annual location'
+ref table 'Annual coverage'
+ref table 'Annual chart'
+ref table 'Review rows'
 
 ref cultureInfo en-US
 

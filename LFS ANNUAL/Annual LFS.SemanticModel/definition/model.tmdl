@@ -22,6 +22,14 @@ ref table 'Compare start'
 ref table 'Compare end'
 ref table 'Compare metric'
 ref table LFS_GenderWageGap_14100062
+ref table 'Annual observations'
+ref table 'Annual from'
+ref table 'Annual until'
+ref table 'Annual location'
+ref table 'Annual peer'
+ref table 'Annual coverage'
+ref table 'Annual chart'
+ref table 'Review rows'
 
 ref cultureInfo en-CA
 

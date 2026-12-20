@@ -3,7 +3,7 @@
   "name": "e3f5a1c9d7424b06a8f1",
   "displayName": "Monthly and 3MMA ECE YoY",
   "displayOption": "FitToPage",
-  "height": 720,
+  "height": 758,
   "width": 1280,
   "objects": {
     "outspacePane": [
@@ -27,7 +27,7 @@
               "color": {
                 "expr": {
                   "Literal": {
-                    "Value": "'#F4F7FA'"
+                    "Value": "'#EDF3F8'"
                   }
                 }
               }

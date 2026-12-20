@@ -5,8 +5,8 @@
     "x": 24,
     "y": 572,
     "z": 1037,
-    "height": 72,
-    "width": 1120,
+    "height": 52,
+    "width": 1232,
     "tabOrder": 1037
   },
   "visual": {
@@ -19,14 +19,23 @@
               {
                 "textRuns": [
                   {
-                    "value": "Rural is not one thing: strong MIZ communities near metro areas look different from weak/no MIZ or territorial outside-CA communities.",
+                    "value": "Metropolitan influence    ",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "14pt",
-                      "color": "#1f2933"
+                      "fontSize": "12pt",
+                      "color": "#00776F"
+                    }
+                  },
+                  {
+                    "value": "Use the MIZ categories to compare rural communities by their economic links to nearby urban centres.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "12pt",
+                      "color": "#152F48"
                     }
                   }
-                ]
+                ],
+                "horizontalTextAlignment": "left"
               }
             ]
           }
@@ -40,7 +49,25 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#DDF3EF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }
@@ -56,6 +83,24 @@
                   "Value": "false"
                 }
               }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D2DEE9'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
             }
           }
         }
@@ -66,7 +111,7 @@
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "9D"
                 }
               }
             },
@@ -80,14 +125,14 @@
             "left": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "16D"
                 }
               }
             },
             "right": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "10D"
                 }
               }
             }

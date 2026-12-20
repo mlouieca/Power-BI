@@ -3,7 +3,7 @@
   "name": "8df868ff45b00d0c48cc",
   "displayName": "Annual Custom",
   "displayOption": "FitToPage",
-  "height": 720,
+  "height": 758,
   "width": 1280,
   "objects": {
     "background": [
@@ -14,7 +14,7 @@
               "color": {
                 "expr": {
                   "Literal": {
-                    "Value": "'#F4F7FA'"
+                    "Value": "'#EDF3F8'"
                   }
                 }
               }
@@ -30,5 +30,37 @@
         }
       }
     ]
-  }
+  },
+  "visualInteractions": [
+    {
+      "source": "bc0b0117ba44740c9e04",
+      "target": "eb5a708a2e47aa4615cc",
+      "type": "NoFilter"
+    },
+    {
+      "source": "568085b056a42dab30b4",
+      "target": "eb5a708a2e47aa4615cc",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f6ecdd0a98814a6882b4",
+      "target": "eb5a708a2e47aa4615cc",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dc73d6c0da893099e8cb",
+      "target": "eb5a708a2e47aa4615cc",
+      "type": "NoFilter"
+    },
+    {
+      "source": "2f3f8781b474d38e319e",
+      "target": "eb5a708a2e47aa4615cc",
+      "type": "NoFilter"
+    },
+    {
+      "source": "072ddec3c37610e87b0c",
+      "target": "eb5a708a2e47aa4615cc",
+      "type": "NoFilter"
+    }
+  ]
 }

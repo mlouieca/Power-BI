@@ -4,78 +4,79 @@
   "position": {
     "x": 24,
     "y": 256,
-    "z": 4500,
+    "z": 6000,
     "height": 104,
-    "width": 1232,
+    "width": 299,
     "tabOrder": 6
   },
   "visual": {
-    "visualType": "multiRowCard",
-    "query": {
-      "queryState": {
-        "Values": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "SEPH Weekly Earnings"
-                    }
-                  },
-                  "Property": "Child Care Weekly Earnings Relative Latest"
+    "visualType": "card",
+    "objects": {
+      "categoryLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
-              },
-              "queryRef": "SEPH Weekly Earnings.Child Care Weekly Earnings Relative Latest",
-              "nativeQueryRef": "Child Care Weekly Earnings Relative Latest"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "SEPH Weekly Earnings"
-                    }
-                  },
-                  "Property": "Child Care Weekly Earnings Gap Latest"
-                }
-              },
-              "queryRef": "SEPH Weekly Earnings.Child Care Weekly Earnings Gap Latest",
-              "nativeQueryRef": "Child Care Weekly Earnings Gap Latest"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "SEPH Weekly Earnings"
-                    }
-                  },
-                  "Property": "Child Care Weekly Earnings YoY % Latest"
-                }
-              },
-              "queryRef": "SEPH Weekly Earnings.Child Care Weekly Earnings YoY % Latest",
-              "nativeQueryRef": "Child Care Weekly Earnings YoY % Latest"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "SEPH Weekly Earnings"
-                    }
-                  },
-                  "Property": "All Industries Weekly Earnings YoY % Latest"
-                }
-              },
-              "queryRef": "SEPH Weekly Earnings.All Industries Weekly Earnings YoY % Latest",
-              "nativeQueryRef": "All Industries Weekly Earnings YoY % Latest"
+              }
             }
-          ]
+          }
         }
-      }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "23D"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#152F48'"
+                    }
+                  }
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "wordWrap": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
-    "drillFilterOtherVisuals": true,
     "visualContainerObjects": {
       "border": [
         {
@@ -92,7 +93,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D9E2EC'"
+                      "Value": "'#D2DEE9'"
                     }
                   }
                 }
@@ -101,7 +102,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "6D"
+                  "Value": "7D"
                 }
               }
             }
@@ -138,7 +139,110 @@
             }
           }
         }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'CHILD CARE / ALL-INDUSTRY PAY'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#152F48'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            }
+          }
+        }
       ]
+    },
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Refresh log"
+                    }
+                  },
+                  "Property": "Detail Child Care Weekly Earnings Relative Latest"
+                }
+              },
+              "queryRef": "Refresh log.Detail Child Care Weekly Earnings Relative Latest",
+              "nativeQueryRef": "Detail Child Care Weekly Earnings Relative Latest",
+              "displayName": "Child care / all-industry pay"
+            }
+          ]
+        }
+      }
     }
   }
 }

@@ -1,0 +1,13 @@
+table 'Quarterly coverage'
+	lineageTag: 4255e519-1c9d-561e-a81f-9779ae4aca32
+
+	column 'Place'
+		lineageTag: 8f87cfb8-6131-513a-9c68-71d742824828
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Place]
+
+	partition 'Quarterly coverage' = calculated
+		mode: import
+		source =
+			SELECTCOLUMNS ( 'Quarterly location', "Place", 'Quarterly location'[Region] )

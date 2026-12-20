@@ -1,0 +1,21 @@
+table 'Quarterly observations'
+	lineageTag: 1e4b9b24-2c9c-5426-83c4-cafc3f34f901
+
+	column 'Point'
+		formatString: MMM yyyy
+		lineageTag: 846c3f96-7b78-5f02-91eb-38a87422ada0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Point]
+
+	column 'Period'
+		lineageTag: 26736688-c32d-5446-a631-bb8862944ce5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Period]
+
+	partition 'Quarterly observations' = calculated
+		mode: import
+		source =
+			VAR timePoints = ( DISTINCT ( SELECTCOLUMNS ( FILTER ( VALUES ( 'Pop_Quarterly'[Date] ), NOT ISBLANK ( 'Pop_Quarterly'[Date] ) ), "Point", 'Pop_Quarterly'[Date] ) ) )
+			RETURN ADDCOLUMNS ( timePoints, "Period", FORMAT ( [Point], "yyyy" ) & " Q" & QUARTER ( [Point] ) )

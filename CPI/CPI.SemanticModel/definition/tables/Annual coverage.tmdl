@@ -1,0 +1,13 @@
+table 'Annual coverage'
+	lineageTag: 05e46f6d-9e74-567e-8a3f-9b433d470b31
+
+	column 'Component'
+		lineageTag: 18b57ba7-8fe8-542b-8d6c-f541a6080b4f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Component]
+
+	partition 'Annual coverage' = calculated
+		mode: import
+		source =
+			SELECTCOLUMNS ( 'Lab watch', "Component", 'Lab watch'[Component] )

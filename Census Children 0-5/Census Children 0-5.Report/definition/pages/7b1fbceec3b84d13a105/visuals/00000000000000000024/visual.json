@@ -6,7 +6,7 @@
     "y": 512,
     "z": 1036,
     "height": 44,
-    "width": 1080,
+    "width": 1232,
     "tabOrder": 1036
   },
   "visual": {
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Percentages are calculated from non-suppressed CSD rows; small geographies may be affected by suppression and rounding.",
+                    "value": "Rates use reported community data. Suppression and rounding can affect estimates for small communities.",
                     "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
+                      "fontFamily": "Segoe UI",
                       "fontSize": "12pt",
-                      "color": "#6B7280"
+                      "color": "#47647D"
                     }
                   }
                 ],

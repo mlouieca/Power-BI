@@ -1,0 +1,22 @@
+table 'Annual observations'
+	lineageTag: 7947f16b-ec88-50ca-9a81-89d60484aa00
+
+	column 'Point'
+		formatString: yyyy
+		lineageTag: 2d0e5150-26f6-511f-be30-b6a946dd8582
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Point]
+
+	column 'Period'
+		lineageTag: 0831ef37-2a0c-597e-a373-e45b6383e3ed
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Period]
+
+	partition 'Annual observations' = calculated
+		mode: import
+		source =
+			VAR timePoints = ( VAR monthsSeen = INTERSECT ( CALCULATETABLE ( VALUES ( 'Labour Force Comparison'[ReferenceMonth] ), 'Labour Force Comparison'[Country] = "Canada" ), CALCULATETABLE ( VALUES ( 'Labour Force Comparison'[ReferenceMonth] ), 'Labour Force Comparison'[Country] = "United States" ) )
+			RETURN FILTER ( DISTINCT ( SELECTCOLUMNS ( INTERSECT ( CALCULATETABLE ( VALUES ( 'Labour Force Comparison'[ReferenceMonth] ), 'Labour Force Comparison'[Country] = "Canada" ), CALCULATETABLE ( VALUES ( 'Labour Force Comparison'[ReferenceMonth] ), 'Labour Force Comparison'[Country] = "United States" ) ), "Point", DATE ( YEAR ( 'Labour Force Comparison'[ReferenceMonth] ), 1, 1 ) ) ), VAR yr = YEAR ( [Point] ) RETURN COUNTROWS ( FILTER ( monthsSeen, YEAR ( 'Labour Force Comparison'[ReferenceMonth] ) = yr ) ) = 12 ) )
+			RETURN ADDCOLUMNS ( timePoints, "Period", FORMAT ( [Point], "yyyy" ) )

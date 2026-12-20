@@ -1,0 +1,13 @@
+table 'Monthly peer'
+	lineageTag: 8f10fb6c-6048-55f2-85b2-0170b37c1c42
+
+	column 'Reference'
+		lineageTag: 74e5f4a3-d4dd-5154-8022-b439fb803520
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Reference]
+
+	partition 'Monthly peer' = calculated
+		mode: import
+		source =
+			DISTINCT ( SELECTCOLUMNS ( VALUES ( 'Labour Force Comparison'[Country] ), "Reference", 'Labour Force Comparison'[Country] ) )

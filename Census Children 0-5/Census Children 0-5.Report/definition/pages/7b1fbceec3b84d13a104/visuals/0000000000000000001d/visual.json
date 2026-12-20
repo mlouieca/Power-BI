@@ -2,80 +2,113 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
   "name": "0000000000000000001d",
   "position": {
-    "x": 728,
+    "x": 512,
     "y": 96,
-    "z": 1029,
-    "height": 112,
-    "width": 528,
-    "tabOrder": 1029
+    "z": 4000,
+    "height": 90,
+    "width": 177,
+    "tabOrder": 4
   },
   "visual": {
-    "visualType": "cardVisual",
-    "query": {
-      "queryState": {
-        "Data": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "CSD"
-                    }
-                  },
-                  "Property": "CSD Children 0 to 5"
+    "visualType": "card",
+    "objects": {
+      "categoryLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
-              },
-              "queryRef": "CSD.CSD Children 0 to 5",
-              "nativeQueryRef": "CSD Children 0 to 5"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "CSD"
-                    }
-                  },
-                  "Property": "Number of CSDs"
-                }
-              },
-              "queryRef": "CSD.Number of CSDs",
-              "nativeQueryRef": "Number of CSDs"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "CSD"
-                    }
-                  },
-                  "Property": "Reportable CSD Indicator Rows"
-                }
-              },
-              "queryRef": "CSD.Reportable CSD Indicator Rows",
-              "nativeQueryRef": "Reportable CSD Indicator Rows"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "CSD"
-                    }
-                  },
-                  "Property": "Suppressed CSD Indicator Rows"
-                }
-              },
-              "queryRef": "CSD.Suppressed CSD Indicator Rows",
-              "nativeQueryRef": "Suppressed CSD Indicator Rows"
+              }
             }
-          ]
+          }
         }
-      }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "18D"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#152F48'"
+                    }
+                  }
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "wordWrap": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D2DEE9'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "7D"
+                }
+              }
+            }
+          }
+        }
+      ],
       "background": [
         {
           "properties": {
@@ -107,28 +140,31 @@
           }
         }
       ],
-      "border": [
+      "padding": [
         {
           "properties": {
-            "show": {
+            "top": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "4D"
                 }
               }
             },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#D9E2EC'"
-                    }
-                  }
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             },
-            "radius": {
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "right": {
               "expr": {
                 "Literal": {
                   "Value": "6D"
@@ -138,40 +174,75 @@
           }
         }
       ],
-      "padding": [
+      "title": [
         {
           "properties": {
-            "top": {
+            "text": {
               "expr": {
                 "Literal": {
-                  "Value": "6D"
+                  "Value": "'CHILDREN AGED 0–5'"
                 }
               }
             },
-            "bottom": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "6D"
+                  "Value": "true"
                 }
               }
             },
-            "left": {
+            "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "10D"
                 }
               }
             },
-            "right": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#152F48'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "'Segoe UI Semibold'"
                 }
               }
             }
           }
         }
       ]
+    },
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CSD"
+                    }
+                  },
+                  "Property": "CSD Children 0 to 5"
+                }
+              },
+              "queryRef": "CSD.CSD Children 0 to 5",
+              "nativeQueryRef": "CSD Children 0 to 5",
+              "displayName": "Children aged 0–5"
+            }
+          ]
+        }
+      }
     }
   }
 }

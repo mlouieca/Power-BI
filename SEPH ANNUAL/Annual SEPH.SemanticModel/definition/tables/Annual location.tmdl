@@ -1,0 +1,13 @@
+table 'Annual location'
+	lineageTag: fb3610dd-f75c-50d6-9a6e-9fb09711b56b
+
+	column 'Region'
+		lineageTag: 9bfd4e6a-96a1-5a98-9b13-7aac1ede6fa9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Region]
+
+	partition 'Annual location' = calculated
+		mode: import
+		source =
+			DISTINCT ( SELECTCOLUMNS ( VALUES ( 'Geography'[GEO] ), "Region", 'Geography'[GEO] ) )

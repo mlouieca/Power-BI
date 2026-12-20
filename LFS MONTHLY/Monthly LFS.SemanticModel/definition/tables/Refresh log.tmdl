@@ -7,6 +7,580 @@ table 'Refresh log'
 			RETURN Detail & "     |     " & IF ( ISBLANK ( Stamp ), "Refresh required", "Model refreshed   " & FORMAT ( Stamp, "dd MMM yyyy  HH:mm" ) & " UTC" )
 		lineageTag: 382e75b6-ad26-4602-9bbb-a8ad5da0067e
 
+	measure 'Analyst refresh' =
+			VAR dt = MAX ( 'Refresh log'[Captured UTC] )
+			RETURN IF ( ISBLANK ( dt ), "Refresh to load current data", "Refreshed    " & FORMAT ( dt, "dd MMM yyyy   HH:mm" ) & " UTC" )
+		displayFolder: Analysis\Analyst
+		lineageTag: 86f88782-6452-5337-a666-4c1373f65407
+
+	measure 'Monthly first' =
+			VAR choice = SELECTEDVALUE ( 'Monthly from'[Period] )
+			VAR d = [Monthly last]
+			RETURN SWITCH ( choice, "Last 1 yr", EDATE ( d, -12 ), "Last 3 yrs", EDATE ( d, -36 ), "Last 5 yrs", EDATE ( d, -60 ), "Last 10 yrs", EDATE ( d, -120 ), SELECTEDVALUE ( 'Monthly from'[Point] ) )
+		displayFolder: Analysis\Monthly
+		lineageTag: 6e6181e2-99ad-5138-a1ea-f20195f59d65
+
+	measure 'Monthly last' =
+			SELECTEDVALUE ( 'Monthly until'[Point] )
+		displayFolder: Analysis\Monthly
+		lineageTag: 1357eb31-06b6-537b-ac83-8a0e47cd8951
+
+	measure 'Monthly valid' =
+			NOT ISBLANK ( [Monthly first] ) && NOT ISBLANK ( [Monthly last] ) && [Monthly last] > [Monthly first]
+		displayFolder: Analysis\Monthly
+		lineageTag: fa95dfe9-4538-5e6e-8c7a-51335a8aa8ff
+
+	measure 'Monthly place' =
+			SELECTEDVALUE ( 'Monthly coverage'[Place], SELECTEDVALUE ( 'Monthly location'[Region] ) )
+		displayFolder: Analysis\Monthly
+		lineageTag: 5e541227-f236-512d-a6d5-d96c2a9829f5
+
+	measure 'Monthly reference' =
+			SELECTEDVALUE ( 'Monthly peer'[Reference] )
+		displayFolder: Analysis\Monthly
+		lineageTag: 1e7e7bda-f23b-511c-bf1d-961462115be7
+
+	measure 'Monthly indicator' =
+			SELECTEDVALUE ( 'Compare metric'[Indicator] )
+		displayFolder: Analysis\Monthly
+		lineageTag: 70aa1377-409d-5c33-9c3d-6f5d6f6bc9ce
+
+	measure 'Monthly context' =
+			[Monthly place] & "   /   " & [Monthly indicator] & "   /   " & "Reference persons and spouses" & "   /   " & SELECTEDVALUE ( 'LFS_FamilyStructure_14100397'[Gender] ) & "   /   " & SELECTEDVALUE ( 'LFS_FamilyStructure_14100397'[Age] ) & "   /   " & SELECTEDVALUE ( 'LFS_FamilyStructure_14100397'[Family age composition] )
+		displayFolder: Analysis\Monthly
+		lineageTag: b48d67b8-ed59-5194-96f4-0a0dba868023
+
+	measure 'Monthly heading' =
+			"Monthly    /    " & [Monthly place] & "    /    " & [Monthly indicator]
+		displayFolder: Analysis\Monthly
+		lineageTag: 379b11c0-015a-5c78-bd44-533f4b674cd7
+
+	measure 'Monthly as of' =
+			IF ( [Monthly valid], "END     " & FORMAT ( [Monthly last], "yyyy-MM" ), IF ( ISBLANK ( [Monthly last] ), "Refresh data", "Check range" ) )
+		displayFolder: Analysis\Monthly
+		lineageTag: 5ad87859-11e7-5118-abd9-fa29e0ec1506
+
+	measure 'Monthly period' =
+			IF ( [Monthly valid], FORMAT ( [Monthly first], "yyyy-MM" ) & "   –   " & FORMAT ( [Monthly last], "yyyy-MM" ), "Select an earlier start" )
+		displayFolder: Analysis\Monthly
+		lineageTag: 89cb1c19-febc-5b7b-96d8-c58d3820ece4
+
+	measure 'Monthly coverage hint' =
+			"Use the slicers to carry your selection into Briefing."
+		displayFolder: Analysis\Monthly
+		lineageTag: 0e6e3354-3d51-5c9b-8be9-cb769b9fbf75
+
+	measure 'Monthly label' =
+			"Benchmark     /     " & [Monthly reference]
+		displayFolder: Analysis\Monthly
+		lineageTag: 28b4cef4-848a-5f34-9db0-6daa2089c1dd
+
+	measure 'Monthly focus' =
+			VAR obs = SELECTEDVALUE ( 'Monthly observations'[Point] )
+			VAR currentItem = [Monthly indicator]
+			VAR whereName = [Monthly place]
+			VAR peerName = [Monthly reference]
+			RETURN IF ( NOT ISBLANK ( obs ) && NOT ISBLANK ( whereName ), CALCULATE ( [Comparison value], 'LFS_FamilyStructure_14100397'[GEO] = whereName, 'LFS_FamilyStructure_14100397'[REF_DATE] = obs ) )
+		formatString: 0.0"%"
+		displayFolder: Analysis\Monthly
+		lineageTag: d891e3eb-82b1-546b-8600-6ec72b877e82
+
+	measure 'Monthly focus start' =
+			VAR d = [Monthly first]
+			RETURN IF ( [Monthly valid], CALCULATE ( [Monthly focus], REMOVEFILTERS ( 'Monthly observations' ), 'Monthly observations'[Point] = d ) )
+		formatString: 0.0"%"
+		displayFolder: Analysis\Monthly
+		lineageTag: 68f8c2cd-9fdc-5b1c-a6cf-7a488c3183c6
+
+	measure 'Monthly focus end' =
+			VAR d = [Monthly last]
+			RETURN IF ( [Monthly valid], CALCULATE ( [Monthly focus], REMOVEFILTERS ( 'Monthly observations' ), 'Monthly observations'[Point] = d ) )
+		formatString: 0.0"%"
+		displayFolder: Analysis\Monthly
+		lineageTag: ab642072-e9cf-537c-a2bb-b4b25060cd5c
+
+	measure 'Monthly focus prior' =
+			VAR d = EDATE ( [Monthly last], -1 )
+			RETURN IF ( [Monthly valid], CALCULATE ( [Monthly focus], REMOVEFILTERS ( 'Monthly observations' ), 'Monthly observations'[Point] = d ) )
+		formatString: 0.0"%"
+		displayFolder: Analysis\Monthly
+		lineageTag: 309aeb51-606d-5262-afdd-89c4f53fdee9
+
+	measure 'Monthly focus year' =
+			VAR d = EDATE ( [Monthly last], -12 )
+			RETURN IF ( [Monthly valid], CALCULATE ( [Monthly focus], REMOVEFILTERS ( 'Monthly observations' ), 'Monthly observations'[Point] = d ) )
+		formatString: 0.0"%"
+		displayFolder: Analysis\Monthly
+		lineageTag: 50ff38a9-5aa3-5d78-9a7f-88ef02b3a3e3
+
+	measure 'Monthly focus change' =
+			VAR a = [Monthly focus end]
+			VAR b = [Monthly focus start]
+			RETURN IF ( NOT ISBLANK ( a ) && NOT ISBLANK ( b ), a - b )
+		formatString: +0.00" pp";-0.00" pp";0.00" pp"
+		displayFolder: Analysis\Monthly
+		lineageTag: 5b8380c8-cd6e-5abb-8490-c92353793c43
+
+	measure 'Monthly focus recent' =
+			VAR a = [Monthly focus end]
+			VAR b = [Monthly focus prior]
+			RETURN IF ( NOT ISBLANK ( a ) && NOT ISBLANK ( b ), a - b )
+		formatString: +0.00" pp";-0.00" pp";0.00" pp"
+		displayFolder: Analysis\Monthly
+		lineageTag: be4c6a6f-09e7-5041-bb2a-514df6ee7cfb
+
+	measure 'Monthly focus yoy' =
+			VAR a = [Monthly focus end]
+			VAR b = [Monthly focus year]
+			RETURN IF ( NOT ISBLANK ( a ) && NOT ISBLANK ( b ), a - b )
+		formatString: +0.00" pp";-0.00" pp";0.00" pp"
+		displayFolder: Analysis\Monthly
+		lineageTag: 2cc81c09-d4f6-516a-a37c-25ef99b8d4d2
+
+	measure 'Monthly focus path' =
+			VAR obs = SELECTEDVALUE ( 'Monthly observations'[Point] )
+			VAR plotMode = SELECTEDVALUE ( 'Monthly chart'[View], "Rate (%)" )
+			RETURN IF ( [Monthly valid] && obs >= [Monthly first] && obs <= [Monthly last],
+			    VAR a = [Monthly focus]
+			    VAR b = [Monthly focus start]
+			    RETURN SWITCH ( plotMode,
+			        "YoY (pp)", [Monthly focus annual movement],
+			        "Rate (%)", a,
+			        "Rebased to 100", DIVIDE ( 100 * a, b ),
+			        IF ( NOT ISBLANK ( a ) && NOT ISBLANK ( b ), a - b ) ) )
+		formatString: #,0.00
+		displayFolder: Analysis\Monthly
+		lineageTag: c0e4c8df-37a1-5179-a52c-cf1b2f75aac4
+
+	measure 'Monthly focus annual movement' =
+			VAR obs = SELECTEDVALUE ( 'Monthly observations'[Point] )
+			VAR d = EDATE ( obs, -12 )
+			VAR a = [Monthly focus]
+			VAR b = CALCULATE ( [Monthly focus], REMOVEFILTERS ( 'Monthly observations' ), 'Monthly observations'[Point] = d )
+			RETURN IF ( [Monthly valid] && obs >= [Monthly first] && obs <= [Monthly last], IF ( NOT ISBLANK ( a ) && NOT ISBLANK ( b ), a - b ) )
+		formatString: +0.00" pp";-0.00" pp";0.00" pp"
+		displayFolder: Analysis\Monthly
+		lineageTag: 58dcc401-0125-5149-a65c-6bee388b5f7e
+
+	measure 'Monthly comparison' =
+			VAR obs = SELECTEDVALUE ( 'Monthly observations'[Point] )
+			VAR currentItem = [Monthly indicator]
+			VAR whereName = [Monthly place]
+			VAR peerName = [Monthly reference]
+			RETURN IF ( NOT ISBLANK ( obs ) && NOT ISBLANK ( whereName ), CALCULATE ( CALCULATE ( [Comparison value], 'LFS_FamilyStructure_14100397'[Family age composition] = peerName ), 'LFS_FamilyStructure_14100397'[GEO] = whereName, 'LFS_FamilyStructure_14100397'[REF_DATE] = obs ) )
+		formatString: 0.0"%"
+		displayFolder: Analysis\Monthly
+		lineageTag: fcc85940-31ef-5744-bc22-249e8df57928
+
+	measure 'Monthly comparison start' =
+			VAR d = [Monthly first]
+			RETURN IF ( [Monthly valid], CALCULATE ( [Monthly comparison], REMOVEFILTERS ( 'Monthly observations' ), 'Monthly observations'[Point] = d ) )
+		formatString: 0.0"%"
+		displayFolder: Analysis\Monthly
+		lineageTag: 4fa8c263-0af2-5a71-b63e-b84b7cd61cc8
+
+	measure 'Monthly comparison end' =
+			VAR d = [Monthly last]
+			RETURN IF ( [Monthly valid], CALCULATE ( [Monthly comparison], REMOVEFILTERS ( 'Monthly observations' ), 'Monthly observations'[Point] = d ) )
+		formatString: 0.0"%"
+		displayFolder: Analysis\Monthly
+		lineageTag: 748356e1-4a11-566c-98ae-a589205c32d1
+
+	measure 'Monthly comparison prior' =
+			VAR d = EDATE ( [Monthly last], -1 )
+			RETURN IF ( [Monthly valid], CALCULATE ( [Monthly comparison], REMOVEFILTERS ( 'Monthly observations' ), 'Monthly observations'[Point] = d ) )
+		formatString: 0.0"%"
+		displayFolder: Analysis\Monthly
+		lineageTag: 689fa125-29d1-5fae-a4c7-734456a824ee
+
+	measure 'Monthly comparison year' =
+			VAR d = EDATE ( [Monthly last], -12 )
+			RETURN IF ( [Monthly valid], CALCULATE ( [Monthly comparison], REMOVEFILTERS ( 'Monthly observations' ), 'Monthly observations'[Point] = d ) )
+		formatString: 0.0"%"
+		displayFolder: Analysis\Monthly
+		lineageTag: 70789ca3-0bd0-5fd1-bedf-a91b9122a972
+
+	measure 'Monthly comparison change' =
+			VAR a = [Monthly comparison end]
+			VAR b = [Monthly comparison start]
+			RETURN IF ( NOT ISBLANK ( a ) && NOT ISBLANK ( b ), a - b )
+		formatString: +0.00" pp";-0.00" pp";0.00" pp"
+		displayFolder: Analysis\Monthly
+		lineageTag: 4108464e-737b-588e-a67a-23998ed0dc0d
+
+	measure 'Monthly comparison recent' =
+			VAR a = [Monthly comparison end]
+			VAR b = [Monthly comparison prior]
+			RETURN IF ( NOT ISBLANK ( a ) && NOT ISBLANK ( b ), a - b )
+		formatString: +0.00" pp";-0.00" pp";0.00" pp"
+		displayFolder: Analysis\Monthly
+		lineageTag: 2a7021e0-fc90-5ce9-b3d5-d882f6d0ef0a
+
+	measure 'Monthly comparison yoy' =
+			VAR a = [Monthly comparison end]
+			VAR b = [Monthly comparison year]
+			RETURN IF ( NOT ISBLANK ( a ) && NOT ISBLANK ( b ), a - b )
+		formatString: +0.00" pp";-0.00" pp";0.00" pp"
+		displayFolder: Analysis\Monthly
+		lineageTag: a4cb62a4-b6ba-5dbe-a9ea-3a27c312b13d
+
+	measure 'Monthly comparison path' =
+			VAR obs = SELECTEDVALUE ( 'Monthly observations'[Point] )
+			VAR plotMode = SELECTEDVALUE ( 'Monthly chart'[View], "Rate (%)" )
+			RETURN IF ( [Monthly valid] && obs >= [Monthly first] && obs <= [Monthly last],
+			    VAR a = [Monthly comparison]
+			    VAR b = [Monthly comparison start]
+			    RETURN SWITCH ( plotMode,
+			        "YoY (pp)", [Monthly comparison annual movement],
+			        "Rate (%)", a,
+			        "Rebased to 100", DIVIDE ( 100 * a, b ),
+			        IF ( NOT ISBLANK ( a ) && NOT ISBLANK ( b ), a - b ) ) )
+		formatString: #,0.00
+		displayFolder: Analysis\Monthly
+		lineageTag: 41e87fa0-67db-599a-91f4-76e3ddf3137a
+
+	measure 'Monthly comparison annual movement' =
+			VAR obs = SELECTEDVALUE ( 'Monthly observations'[Point] )
+			VAR d = EDATE ( obs, -12 )
+			VAR a = [Monthly comparison]
+			VAR b = CALCULATE ( [Monthly comparison], REMOVEFILTERS ( 'Monthly observations' ), 'Monthly observations'[Point] = d )
+			RETURN IF ( [Monthly valid] && obs >= [Monthly first] && obs <= [Monthly last], IF ( NOT ISBLANK ( a ) && NOT ISBLANK ( b ), a - b ) )
+		formatString: +0.00" pp";-0.00" pp";0.00" pp"
+		displayFolder: Analysis\Monthly
+		lineageTag: 9bfd5559-14c7-5669-97bd-ca93c62f72a4
+
+	measure 'Monthly gap' =
+			VAR a = [Monthly focus end]
+			VAR b = [Monthly comparison end]
+			RETURN IF ( NOT ISBLANK ( a ) && NOT ISBLANK ( b ), a - b )
+		formatString: +0.00" pp";-0.00" pp";0.00" pp"
+		displayFolder: Analysis\Monthly
+		lineageTag: 93676ba4-9f1e-5b28-a33c-957c61b454e1
+
+	measure 'Monthly review start' =
+			SWITCH ( SELECTEDVALUE ( 'Review rows'[Series] ), "1   Selected", [Monthly focus start], "2   Benchmark", [Monthly comparison start] )
+		formatString: 0.0"%"
+		displayFolder: Analysis\Monthly
+		lineageTag: ccb22bd2-280d-5c97-a056-2da3b5be2be3
+
+	measure 'Monthly review end' =
+			SWITCH ( SELECTEDVALUE ( 'Review rows'[Series] ), "1   Selected", [Monthly focus end], "2   Benchmark", [Monthly comparison end] )
+		formatString: 0.0"%"
+		displayFolder: Analysis\Monthly
+		lineageTag: d80fb3e2-0203-5575-851a-4520f98ec9a0
+
+	measure 'Monthly review change' =
+			SWITCH ( SELECTEDVALUE ( 'Review rows'[Series] ), "1   Selected", [Monthly focus change], "2   Benchmark", [Monthly comparison change] )
+		formatString: +0.00" pp";-0.00" pp";0.00" pp"
+		displayFolder: Analysis\Monthly
+		lineageTag: e2e9f29e-9323-5e09-b41b-8644e6a7a364
+
+	measure 'Monthly readout' =
+			IF ( NOT ISBLANK ( [Monthly focus end] ), FORMAT ( [Monthly focus end], "0.00" ) & "%", "—" )
+		displayFolder: Analysis\Monthly
+		lineageTag: 631c12dd-e914-5508-93e4-affdfd60295d
+
+	measure 'Monthly summary' =
+			VAR a = [Monthly focus end]
+			VAR b = [Monthly focus start]
+			VAR changeValue = [Monthly focus change]
+			VAR y = [Monthly focus yoy]
+			VAR indicatorText = "the " & LOWER ( [Monthly indicator] )
+			RETURN SWITCH ( TRUE (),
+			    ISBLANK ( [Monthly last] ), "Refresh the model to load observations, then select an end period.",
+			    NOT [Monthly valid], "Select a start period before the end period.",
+			    ISBLANK ( a ), "No reportable end value for this selection. Try another period or geography.",
+			    ISBLANK ( b ), "The start value is missing or suppressed. Choose another start period.",
+			    "From " & FORMAT ( [Monthly first], "MMMM yyyy" ) & " to " & FORMAT ( [Monthly last], "MMMM yyyy" ) & ", " & indicatorText & " " &
+			    IF ( ISBLANK ( changeValue ), "moved", IF ( ROUND ( changeValue, 8 ) = 0, "was unchanged", IF ( changeValue < 0, "fell ", "rose " ) & FORMAT ( ABS ( changeValue ), "0.00" ) & IF ( ROUND ( ABS ( changeValue ), 2 ) = 1, " percentage point", " percentage points" ) ) ) & " from " & FORMAT ( b, "0.00" ) & "%" & " to " & FORMAT ( a, "0.00" ) & "%" & "." &
+			    IF ( NOT ISBLANK ( y ) && DATEDIFF ( [Monthly first], [Monthly last], MONTH ) <> 12, " Compared with a year earlier, it " & IF ( ROUND ( y, 8 ) = 0, "was unchanged", IF ( y < 0, "fell ", "rose " ) & FORMAT ( ABS ( y ), "0.00" ) & IF ( ROUND ( ABS ( y ), 2 ) = 1, " percentage point", " percentage points" ) ) & "." ) )
+		displayFolder: Analysis\Monthly
+		lineageTag: 1df962a4-5c38-56b3-9d25-7f8a9a8f3fdb
+
+	measure 'Monthly gap trend' =
+			VAR startLevel = [Monthly focus start]
+			VAR peerStart = [Monthly comparison start]
+			VAR startGap = startLevel - peerStart
+			VAR endGap = [Monthly gap]
+			VAR shiftAmount = ROUND ( ABS ( endGap ) - ABS ( startGap ), 2 )
+			RETURN IF ( NOT ISBLANK ( startLevel ) && NOT ISBLANK ( peerStart ) && NOT ISBLANK ( endGap ) && shiftAmount <> 0,
+			    " The gap " & IF ( shiftAmount < 0, "narrowed", "widened" ) & " by " & FORMAT ( ABS ( shiftAmount ), "0.00" ) & IF ( ABS ( shiftAmount ) = 1, " percentage point.", " percentage points." ) )
+		displayFolder: Analysis\Monthly
+		lineageTag: d2ff0089-1abc-535e-b117-7d4ff0f8f483
+
+	measure 'Monthly distribution' =
+			VAR d1 = [Monthly first]
+			VAR d2 = [Monthly last]
+			VAR seriesData = ADDCOLUMNS ( FILTER ( ALL ( 'Monthly observations' ), 'Monthly observations'[Point] >= d1 && 'Monthly observations'[Point] <= d2 ), "Reading", [Monthly focus] )
+			VAR obsCount = COUNTX ( seriesData, [Reading] )
+			VAR lowValue = MINX ( seriesData, [Reading] )
+			VAR highValue = MAXX ( seriesData, [Reading] )
+			VAR lowDate = MINX ( FILTER ( seriesData, NOT ISBLANK ( [Reading] ) && [Reading] = lowValue ), 'Monthly observations'[Point] )
+			VAR highDate = MINX ( FILTER ( seriesData, [Reading] = highValue ), 'Monthly observations'[Point] )
+			VAR expectedN = 1 + DIVIDE ( DATEDIFF ( d1, d2, MONTH ), 1 )
+			RETURN IF ( [Monthly valid] && obsCount > 1,
+			    IF ( lowValue = highValue, "All reported observations were equal.",
+			        "The highest reported value was " & FORMAT ( highValue, "0.00" ) & "%" & " (" & FORMAT ( highDate, "yyyy-MM" ) & ") and the lowest was " & FORMAT ( lowValue, "0.00" ) & "%" & " (" & FORMAT ( lowDate, "yyyy-MM" ) & ")." ) &
+			    IF ( obsCount < expectedN, " Only " & obsCount & " of " & expectedN & " periods have observations. Missing values are excluded." ) )
+		displayFolder: Analysis\Monthly
+		lineageTag: 97f895a8-ed8e-5a9b-abad-1e87dbd83895
+
+	measure 'Monthly largest move' =
+			VAR d1 = [Monthly first]
+			VAR d2 = [Monthly last]
+			VAR moves = ADDCOLUMNS ( FILTER ( ALL ( 'Monthly observations' ), 'Monthly observations'[Point] > d1 && 'Monthly observations'[Point] <= d2 ), "StepChange",
+			    VAR a = [Monthly focus]
+			    VAR prevDate = EDATE ( 'Monthly observations'[Point], -1 )
+			    VAR b = CALCULATE ( [Monthly focus], REMOVEFILTERS ( 'Monthly observations' ), 'Monthly observations'[Point] = prevDate )
+			    RETURN IF ( NOT ISBLANK ( a ) && NOT ISBLANK ( b ), a - b ) )
+			VAR extreme = MAXX ( moves, ABS ( [StepChange] ) )
+			VAR firstHit = MINX ( FILTER ( moves, ABS ( [StepChange] ) = extreme ), 'Monthly observations'[Point] )
+			VAR v = MAXX ( FILTER ( moves, 'Monthly observations'[Point] = firstHit ), [StepChange] )
+			RETURN IF ( [Monthly valid] && extreme > 0 && COUNTX ( moves, [StepChange] ) > 1, "The largest monthly move occurred in " & FORMAT ( firstHit, "yyyy-MM" ) & ", when the series " & IF ( ROUND ( v, 8 ) = 0, "was unchanged", IF ( v < 0, "fell ", "rose " ) & FORMAT ( ABS ( v ), "0.00" ) & IF ( ROUND ( ABS ( v ), 2 ) = 1, " percentage point", " percentage points" ) ) & "." )
+		displayFolder: Analysis\Monthly
+		lineageTag: 1836cb87-cc94-5d76-ac90-ef6d67da6555
+
+	measure 'Monthly benchmark text' =
+			VAR peerValue = [Monthly comparison end]
+			VAR ch = [Monthly comparison change]
+			VAR gapValue = [Monthly gap]
+			RETURN IF ( ISBLANK ( peerValue ), "The benchmark is unavailable for the end period.",
+			    "The benchmark (" & [Monthly reference] & ") ended at " & FORMAT ( peerValue, "0.00" ) & "%" & IF ( NOT ISBLANK ( ch ), " and " & IF ( ROUND ( ch, 8 ) = 0, "was unchanged", IF ( ch < 0, "fell ", "rose " ) & FORMAT ( ABS ( ch ), "0.00" ) & IF ( ROUND ( ABS ( ch ), 2 ) = 1, " percentage point", " percentage points" ) ) & " over the full period", "" ) & "." &
+			    IF ( NOT ISBLANK ( gapValue ), " The end-period rate was " & IF ( ROUND ( gapValue, 2 ) = 0, "the same for both.", FORMAT ( ABS ( gapValue ), "0.00" ) & " percentage points " & IF ( gapValue < 0, "below", "above" ) & " the benchmark." ) ) )
+		displayFolder: Analysis\Monthly
+		lineageTag: 665cadf3-ff3c-5221-8be6-cccdc04eaeb0
+
+	measure 'Monthly note' =
+			VAR br = UNICHAR ( 10 ) & UNICHAR ( 10 )
+			RETURN [Monthly context] & br & [Monthly summary] &
+			IF ( [Monthly valid] && NOT ISBLANK ( [Monthly focus end] ) && NOT ISBLANK ( [Monthly focus start] ),
+			    br & [Monthly benchmark text] & [Monthly gap trend] & br & [Monthly distribution] & " " & [Monthly largest move] ) &
+			br & "Source: Statistics Canada   /   14-10-0397-01   /   Monthly estimates, unadjusted   •   Reference persons and spouses."
+		displayFolder: Analysis\Monthly
+		lineageTag: d55dc938-4201-58ab-855f-4fdcc2cf9aff
+
+	measure 'Analyst selected dates' =
+			VAR firstSelectedDate = MIN ( DateTable[Date] )
+			VAR lastSelectedDate = MAX ( DateTable[Date] )
+			RETURN IF ( NOT ISBLANK ( firstSelectedDate ), FORMAT ( firstSelectedDate, "MMM yyyy" ) & "   -   " & FORMAT ( lastSelectedDate, "MMM yyyy" ), "No dates selected" )
+		displayFolder: Analysis\Analyst
+		lineageTag: a18a7912-76aa-5cd9-b614-d3470a64ce83
+
+	measure 'Detail Latest Headline Date (Monthly)' =
+			[Latest Headline Date (Monthly)]
+		formatString: MMM yyyy
+		displayFolder: Analysis\Detail
+		lineageTag: 422b7139-6c3e-57a7-8b4b-929e0137d553
+
+	measure 'Detail Overall Unemployment Rate (Monthly Latest)' =
+			[Overall Unemployment Rate (Monthly Latest)]
+		formatString: 0.0"%"
+		displayFolder: Analysis\Detail
+		lineageTag: cb09da77-52e4-5e4b-962f-082093a2642b
+
+	measure 'Detail Overall Unemployment Rate YoY (Monthly pp)' =
+			[Overall Unemployment Rate YoY (Monthly pp)]
+		formatString: +0.0" pp";-0.0" pp";0.0" pp"
+		displayFolder: Analysis\Detail
+		lineageTag: 3bfc7384-30e0-538d-90f0-ee711c6b2baf
+
+	measure 'Detail Youth Unemployment Rate (Monthly Latest)' =
+			[Youth Unemployment Rate (Monthly Latest)]
+		formatString: 0.0"%"
+		displayFolder: Analysis\Detail
+		lineageTag: 70008115-c320-5c95-aa3d-3aeb58276e18
+
+	measure 'Detail Youth Unemployment Rate YoY (Monthly pp)' =
+			[Youth Unemployment Rate YoY (Monthly pp)]
+		formatString: +0.0" pp";-0.0" pp";0.0" pp"
+		displayFolder: Analysis\Detail
+		lineageTag: a1faaf95-9df5-5ced-babe-26063fb0eea2
+
+	measure 'Detail Participation Rate (Monthly Latest)' =
+			[Participation Rate (Monthly Latest)]
+		formatString: 0.0"%"
+		displayFolder: Analysis\Detail
+		lineageTag: 23231618-d018-5fde-aaf9-04faa9314495
+
+	measure 'Detail Participation Rate YoY (Monthly pp)' =
+			[Participation Rate YoY (Monthly pp)]
+		formatString: +0.0" pp";-0.0" pp";0.0" pp"
+		displayFolder: Analysis\Detail
+		lineageTag: 2a9e7ecc-c1c7-5c45-a6e7-f0cfcfdcb74a
+
+	measure 'Detail Employment Rate (Monthly Latest)' =
+			[Employment Rate (Monthly Latest)]
+		formatString: 0.0"%"
+		displayFolder: Analysis\Detail
+		lineageTag: 5054e448-8b75-5b04-8d6e-13d7b511bf81
+
+	measure 'Detail Employment Rate YoY (Monthly pp)' =
+			[Employment Rate YoY (Monthly pp)]
+		formatString: +0.0" pp";-0.0" pp";0.0" pp"
+		displayFolder: Analysis\Detail
+		lineageTag: 269d0b39-6498-55c0-acd2-94ba1c651480
+
+	measure 'Detail Unemployment Rate (Latest)' =
+			[Unemployment Rate (Latest)]
+		formatString: 0.0"%"
+		displayFolder: Analysis\Detail
+		lineageTag: 4e2c1ec3-9620-53f0-87a3-96c6e8cd1a3c
+
+	measure 'Detail Unemployment Rate YoY (pp)' =
+			[Unemployment Rate YoY (pp)]
+		formatString: +0.0" pp";-0.0" pp";0.0" pp"
+		displayFolder: Analysis\Detail
+		lineageTag: 94108a10-4a0d-5f60-b81f-15a8953ef854
+
+	measure 'Detail Unemployment Rate vs Same Month 2019 (pp)' =
+			[Unemployment Rate vs Same Month 2019 (pp)]
+		formatString: +0.0" pp";-0.0" pp";0.0" pp"
+		displayFolder: Analysis\Detail
+		lineageTag: 632beae6-8a7e-5adf-94a7-c74cf713a99b
+
+	measure 'Detail Participation Rate (Latest)' =
+			[Participation Rate (Latest)]
+		formatString: 0.0"%"
+		displayFolder: Analysis\Detail
+		lineageTag: 1437b512-8d20-5c43-a669-cda0342f8d6e
+
+	measure 'Detail Participation Rate YoY (pp)' =
+			[Participation Rate YoY (pp)]
+		formatString: +0.0" pp";-0.0" pp";0.0" pp"
+		displayFolder: Analysis\Detail
+		lineageTag: b9bf4fc2-c924-569c-af9e-a655a95e40d5
+
+	measure 'Detail Participation Rate vs Same Month 2019 (pp)' =
+			[Participation Rate vs Same Month 2019 (pp)]
+		formatString: +0.0" pp";-0.0" pp";0.0" pp"
+		displayFolder: Analysis\Detail
+		lineageTag: 1537ad3b-b1cb-5321-b7f7-f4f9d2224a24
+
+	measure 'Detail Latest Date' =
+			[Latest Date]
+		formatString: MMM yyyy
+		displayFolder: Analysis\Detail
+		lineageTag: 0823b910-b201-5bf2-b812-5b5b2f029968
+
+	measure 'Detail participation observation' =
+			[Base Value]
+		formatString: 0.00"%"
+		displayFolder: Analysis\Detail
+		lineageTag: d089bb9f-cb90-5f8f-925e-91ddeeff42fb
+
+	measure 'Detail participation period' =
+			MAXX ( FILTER ( VALUES ( DateTable[Date] ), NOT ISBLANK ( [Detail participation observation] ) ), DateTable[Date] )
+		formatString: MMM yyyy
+		displayFolder: Analysis\Detail
+		lineageTag: d45c86f8-e1a8-51bd-ab1c-f05c31c1d7a4
+
+	measure 'Detail participation at end' =
+			VAR periodEnd = [Detail participation period]
+			RETURN IF ( NOT ISBLANK ( periodEnd ), CALCULATE ( [Detail participation observation], REMOVEFILTERS ( DateTable ), DateTable[Date] = periodEnd ) )
+		formatString: 0.00"%"
+		displayFolder: Analysis\Detail
+		lineageTag: a5f45483-b4ff-5818-929d-ad06dd473bf4
+
+	measure 'Detail participation one year change' =
+			VAR periodEnd = [Detail participation period]
+			VAR endReading = [Detail participation at end]
+			VAR baseline = IF ( NOT ISBLANK ( periodEnd ), EDATE ( periodEnd, -12 ) )
+			VAR baseReading = IF ( NOT ISBLANK ( baseline ), CALCULATE ( [Detail participation observation], REMOVEFILTERS ( DateTable ), DateTable[Date] = baseline ) )
+			RETURN IF ( NOT ISBLANK ( endReading ) && NOT ISBLANK ( baseReading ), ROUND ( endReading - baseReading, 2 ) )
+		formatString: +0.00" pp";-0.00" pp";0.00" pp"
+		displayFolder: Analysis\Detail
+		lineageTag: 1b4c761e-5492-517a-9934-d83787cba06f
+
+	measure 'Detail participation difference from 2019' =
+			VAR periodEnd = [Detail participation period]
+			VAR endReading = [Detail participation at end]
+			VAR baseline = IF ( NOT ISBLANK ( periodEnd ), DATE ( 2019, MONTH ( periodEnd ), 1 ) )
+			VAR baseReading = IF ( NOT ISBLANK ( baseline ), CALCULATE ( [Detail participation observation], REMOVEFILTERS ( DateTable ), DateTable[Date] = baseline ) )
+			RETURN IF ( NOT ISBLANK ( endReading ) && NOT ISBLANK ( baseReading ), ROUND ( endReading - baseReading, 2 ) )
+		formatString: +0.00" pp";-0.00" pp";0.00" pp"
+		displayFolder: Analysis\Detail
+		lineageTag: ee389b4a-703d-508b-baea-13c8268bf538
+
+	measure 'Detail family gap observation' =
+			VAR withoutChildren = CALCULATE ( [Base Value], 'LFS_FamilyStructure_14100397'[Family age composition] = "Without children less than 18 years" )
+			VAR mothersRate = CALCULATE ( [Base Value], 'LFS_FamilyStructure_14100397'[Family age composition] = "Youngest child 0 to 5 years" )
+			RETURN IF ( NOT ISBLANK ( withoutChildren ) && NOT ISBLANK ( mothersRate ), withoutChildren - mothersRate )
+		formatString: 0.00" pp"
+		displayFolder: Analysis\Detail
+		lineageTag: 4dc18a3f-4732-511e-a3d2-ab3e22ddbf62
+
+	measure 'Detail family gap period' =
+			MAXX ( FILTER ( VALUES ( DateTable[Date] ), NOT ISBLANK ( [Detail family gap observation] ) ), DateTable[Date] )
+		formatString: MMM yyyy
+		displayFolder: Analysis\Detail
+		lineageTag: 105ec87c-c1ae-5480-a84d-c9db024a441a
+
+	measure 'Detail family gap at end' =
+			VAR periodEnd = [Detail family gap period]
+			RETURN IF ( NOT ISBLANK ( periodEnd ), CALCULATE ( [Detail family gap observation], REMOVEFILTERS ( DateTable ), DateTable[Date] = periodEnd ) )
+		formatString: 0.00" pp"
+		displayFolder: Analysis\Detail
+		lineageTag: fdb44ded-0263-5799-89a7-4bb13671d6d9
+
+	measure 'Detail family gap one year change' =
+			VAR periodEnd = [Detail family gap period]
+			VAR endReading = [Detail family gap at end]
+			VAR baseline = IF ( NOT ISBLANK ( periodEnd ), EDATE ( periodEnd, -12 ) )
+			VAR baseReading = IF ( NOT ISBLANK ( baseline ), CALCULATE ( [Detail family gap observation], REMOVEFILTERS ( DateTable ), DateTable[Date] = baseline ) )
+			RETURN IF ( NOT ISBLANK ( endReading ) && NOT ISBLANK ( baseReading ), ROUND ( endReading - baseReading, 2 ) )
+		formatString: +0.00" pp";-0.00" pp";0.00" pp"
+		displayFolder: Analysis\Detail
+		lineageTag: 34133673-caa7-51bf-8422-1b658ed13ec3
+
+	measure 'Detail family gap difference from 2019' =
+			VAR periodEnd = [Detail family gap period]
+			VAR endReading = [Detail family gap at end]
+			VAR baseline = IF ( NOT ISBLANK ( periodEnd ), DATE ( 2019, MONTH ( periodEnd ), 1 ) )
+			VAR baseReading = IF ( NOT ISBLANK ( baseline ), CALCULATE ( [Detail family gap observation], REMOVEFILTERS ( DateTable ), DateTable[Date] = baseline ) )
+			RETURN IF ( NOT ISBLANK ( endReading ) && NOT ISBLANK ( baseReading ), ROUND ( endReading - baseReading, 2 ) )
+		formatString: +0.00" pp";-0.00" pp";0.00" pp"
+		displayFolder: Analysis\Detail
+		lineageTag: b75ef735-9bfd-572a-bf4e-0c38ee361dcd
+
+	measure 'Detail unemployment observation' =
+			[Base Value]
+		formatString: 0.00"%"
+		displayFolder: Analysis\Detail
+		lineageTag: 93f0b9be-9631-5f9c-a16c-9ef7183fd34b
+
+	measure 'Detail unemployment period' =
+			MAXX ( FILTER ( VALUES ( DateTable[Date] ), NOT ISBLANK ( [Detail unemployment observation] ) ), DateTable[Date] )
+		formatString: MMM yyyy
+		displayFolder: Analysis\Detail
+		lineageTag: 19904054-a156-5ad8-b653-f8610cefd523
+
+	measure 'Detail unemployment at end' =
+			VAR periodEnd = [Detail unemployment period]
+			RETURN IF ( NOT ISBLANK ( periodEnd ), CALCULATE ( [Detail unemployment observation], REMOVEFILTERS ( DateTable ), DateTable[Date] = periodEnd ) )
+		formatString: 0.00"%"
+		displayFolder: Analysis\Detail
+		lineageTag: cd3613e9-d06b-5dad-b2e1-716f33819661
+
+	measure 'Detail unemployment one year change' =
+			VAR periodEnd = [Detail unemployment period]
+			VAR endReading = [Detail unemployment at end]
+			VAR baseline = IF ( NOT ISBLANK ( periodEnd ), EDATE ( periodEnd, -12 ) )
+			VAR baseReading = IF ( NOT ISBLANK ( baseline ), CALCULATE ( [Detail unemployment observation], REMOVEFILTERS ( DateTable ), DateTable[Date] = baseline ) )
+			RETURN IF ( NOT ISBLANK ( endReading ) && NOT ISBLANK ( baseReading ), ROUND ( endReading - baseReading, 2 ) )
+		formatString: +0.00" pp";-0.00" pp";0.00" pp"
+		displayFolder: Analysis\Detail
+		lineageTag: f3110f18-3b62-5327-a6c4-9b2f8112e34d
+
+	measure 'Detail unemployment difference from 2019' =
+			VAR periodEnd = [Detail unemployment period]
+			VAR endReading = [Detail unemployment at end]
+			VAR baseline = IF ( NOT ISBLANK ( periodEnd ), DATE ( 2019, MONTH ( periodEnd ), 1 ) )
+			VAR baseReading = IF ( NOT ISBLANK ( baseline ), CALCULATE ( [Detail unemployment observation], REMOVEFILTERS ( DateTable ), DateTable[Date] = baseline ) )
+			RETURN IF ( NOT ISBLANK ( endReading ) && NOT ISBLANK ( baseReading ), ROUND ( endReading - baseReading, 2 ) )
+		formatString: +0.00" pp";-0.00" pp";0.00" pp"
+		displayFolder: Analysis\Detail
+		lineageTag: c6163b17-ab90-5535-bd34-057b8f551c9d
+
 	column 'Captured UTC'
 		dataType: dateTime
 		isHidden

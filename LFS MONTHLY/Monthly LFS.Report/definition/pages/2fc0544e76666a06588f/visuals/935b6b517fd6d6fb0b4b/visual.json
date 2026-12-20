@@ -46,7 +46,8 @@
                 }
               },
               "queryRef": "LFS_FamilyStructure_14100397.Family age composition",
-              "nativeQueryRef": "Family age composition"
+              "nativeQueryRef": "Family age composition",
+              "displayName": "Family group"
             }
           ]
         },
@@ -64,7 +65,8 @@
                 }
               },
               "queryRef": "LFS_FamilyStructure_14100397.Base Value",
-              "nativeQueryRef": "Base Value"
+              "nativeQueryRef": "Base Value",
+              "displayName": "Selected estimate"
             }
           ]
         }
@@ -159,7 +161,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#163553'"
+                      "Value": "'#152F48'"
                     }
                   }
                 }
@@ -190,7 +192,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D9E2EC'"
+                      "Value": "'#D2DEE9'"
                     }
                   }
                 }
@@ -199,7 +201,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "6D"
+                  "Value": "7D"
                 }
               }
             }

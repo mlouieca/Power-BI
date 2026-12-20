@@ -3,11 +3,11 @@
   "name": "b908f40f3d0386916840",
   "position": {
     "x": 24,
-    "y": 314,
-    "z": 0,
-    "height": 384,
+    "y": 278,
+    "z": 7000,
+    "height": 420,
     "width": 1232,
-    "tabOrder": 4
+    "tabOrder": 7
   },
   "visual": {
     "visualType": "lineChart",
@@ -46,7 +46,8 @@
                 }
               },
               "queryRef": "Pop_Quarterly.Population (Quarterly)",
-              "nativeQueryRef": "Population (Quarterly)"
+              "nativeQueryRef": "Population (Quarterly)",
+              "displayName": "Population"
             }
           ]
         }
@@ -96,6 +97,26 @@
             }
           }
         }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#00776F'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Pop_Quarterly.Population (Quarterly)"
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -106,6 +127,31 @@
               "expr": {
                 "Literal": {
                   "Value": "'Quarterly population for the selected region'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#152F48'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
                 }
               }
             }
@@ -127,7 +173,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D9E2EC'"
+                      "Value": "'#D2DEE9'"
                     }
                   }
                 }
@@ -136,7 +182,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "6D"
+                  "Value": "7D"
                 }
               }
             }

@@ -1,0 +1,21 @@
+table 'Monthly observations'
+	lineageTag: 4ded4994-de06-52c1-84f2-567ec7a4d1a3
+
+	column 'Point'
+		formatString: MMM yyyy
+		lineageTag: 443368c6-0ae7-5b5f-83d5-f9d7cb4ed051
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Point]
+
+	column 'Period'
+		lineageTag: 97553bd9-1b37-5e8f-8efe-d4a7dbc13df9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Period]
+
+	partition 'Monthly observations' = calculated
+		mode: import
+		source =
+			VAR timePoints = ( DISTINCT ( SELECTCOLUMNS ( FILTER ( VALUES ( 'LFS_FamilyStructure_14100397'[REF_DATE] ), NOT ISBLANK ( 'LFS_FamilyStructure_14100397'[REF_DATE] ) ), "Point", 'LFS_FamilyStructure_14100397'[REF_DATE] ) ) )
+			RETURN ADDCOLUMNS ( timePoints, "Period", FORMAT ( [Point], "yyyy-MM" ) )

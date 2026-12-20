@@ -20,6 +20,7 @@ ref table 'Province Indicators'
 ref table 'CSD Indicators'
 ref table 'MIZ Summary'
 ref table Notes
+ref table 'Census selection'
 
 ref cultureInfo en-CA
 
