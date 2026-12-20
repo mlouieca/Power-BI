@@ -298,6 +298,978 @@ table CPI
 		displayFolder: Monthly comparison
 		lineageTag: 7850dd7b-5e3e-48dc-86ac-62218821c9b8
 
+	measure 'Lab area' = SELECTEDVALUE ( 'Lab location'[Location], "Canada" )
+		displayFolder: CPI Lab
+		lineageTag: ffaf33cd-cf3d-5046-8da8-b4d6a9dbf3c8
+
+	measure 'Lab focus' = SELECTEDVALUE ( 'Lab watch'[Component], SELECTEDVALUE ( 'Lab series'[Indicator], "Child care services" ) )
+		displayFolder: CPI Lab
+		lineageTag: 02ea7a3f-f72d-5512-868e-4b7cb445fea4
+
+	measure 'Lab peer' = SELECTEDVALUE ( 'Lab benchmark'[Benchmark], "All-items" )
+		displayFolder: CPI Lab
+		lineageTag: c81bd84d-653b-5305-9691-8853270fdcff
+
+	measure 'Lab latest' = CALCULATE ( MAX ( CPI[REF_DATE] ), REMOVEFILTERS ( CPI ) )
+		formatString: MMM yyyy
+		displayFolder: CPI Lab
+		lineageTag: 3e66e90f-b1ef-52cf-929b-fd43b8f6002c
+
+	measure 'Lab end' =
+			VAR k = SELECTEDVALUE ( 'CPI End Month'[MonthKey] )
+			RETURN IF ( ISBLANK ( k ), [Lab latest], DATE ( INT ( k / 100 ), MOD ( k, 100 ), 1 ) )
+		formatString: MMM yyyy
+		displayFolder: CPI Lab
+		lineageTag: 35078552-973d-5291-8c14-00ee78b79614
+
+	measure 'Lab start' =
+			VAR k = SELECTEDVALUE ( 'CPI Start Month'[MonthKey], 202103 )
+			VAR stopDate = [Lab end]
+			RETURN SWITCH ( SELECTEDVALUE ( 'Lab window'[Range] ),
+			    "1 year", EDATE ( stopDate, -12 ), "3 years", EDATE ( stopDate, -36 ), "5 years", EDATE ( stopDate, -60 ),
+			    "Since Jan 2019", DATE ( 2019, 1, 1 ), "Since Mar 2021", DATE ( 2021, 3, 1 ),
+			    DATE ( INT ( k / 100 ), MOD ( k, 100 ), 1 ) )
+		formatString: MMM yyyy
+		displayFolder: CPI Lab
+		lineageTag: e8f16d0f-1e78-5b61-b9da-efe4a7a47b24
+
+	measure 'Lab months' = DATEDIFF ( [Lab start], [Lab end], MONTH )
+		formatString: 0
+		displayFolder: CPI Lab
+		lineageTag: d3e2fdd5-2386-55f1-8ed5-ed79ed955108
+
+	measure 'Focus current' =
+			VAR loc = [Lab area]
+			VAR itemName = [Lab focus]
+			VAR dt = [Lab latest]
+			RETURN CALCULATE ( SELECTEDVALUE ( CPI[VALUE] ), REMOVEFILTERS ( CPI ), CPI[GEO] = loc, CPI[Products and product groups] = itemName, CPI[REF_DATE] = dt )
+		formatString: 0.0
+		displayFolder: CPI Lab
+		lineageTag: e6fb60a5-3351-56de-a520-d538df294107
+
+	measure 'Focus last month' =
+			VAR loc = [Lab area]
+			VAR itemName = [Lab focus]
+			VAR dt = EDATE ( [Lab latest], -1 )
+			RETURN CALCULATE ( SELECTEDVALUE ( CPI[VALUE] ), REMOVEFILTERS ( CPI ), CPI[GEO] = loc, CPI[Products and product groups] = itemName, CPI[REF_DATE] = dt )
+		formatString: 0.0
+		displayFolder: CPI Lab
+		lineageTag: 7a561d55-2839-5fd2-8005-0739a043d4a2
+
+	measure 'Focus last year' =
+			VAR loc = [Lab area]
+			VAR itemName = [Lab focus]
+			VAR dt = EDATE ( [Lab latest], -12 )
+			RETURN CALCULATE ( SELECTEDVALUE ( CPI[VALUE] ), REMOVEFILTERS ( CPI ), CPI[GEO] = loc, CPI[Products and product groups] = itemName, CPI[REF_DATE] = dt )
+		formatString: 0.0
+		displayFolder: CPI Lab
+		lineageTag: b64c7a50-4cc2-5de3-a046-dc3e384efbb3
+
+	measure 'Focus initial' =
+			VAR loc = [Lab area]
+			VAR itemName = [Lab focus]
+			VAR dt = [Lab start]
+			RETURN CALCULATE ( SELECTEDVALUE ( CPI[VALUE] ), REMOVEFILTERS ( CPI ), CPI[GEO] = loc, CPI[Products and product groups] = itemName, CPI[REF_DATE] = dt )
+		formatString: 0.0
+		displayFolder: CPI Lab
+		lineageTag: 3ba42432-110c-5efd-8970-3d3736f1cb3b
+
+	measure 'Focus final' =
+			VAR loc = [Lab area]
+			VAR itemName = [Lab focus]
+			VAR dt = [Lab end]
+			RETURN CALCULATE ( SELECTEDVALUE ( CPI[VALUE] ), REMOVEFILTERS ( CPI ), CPI[GEO] = loc, CPI[Products and product groups] = itemName, CPI[REF_DATE] = dt )
+		formatString: 0.0
+		displayFolder: CPI Lab
+		lineageTag: 999bfd59-6112-5bb8-92a8-cd28e7753a08
+
+	measure 'Focus YoY' =
+			VAR a = [Focus current]
+			VAR b = [Focus last year]
+			RETURN IF ( NOT ISBLANK ( a ) && b > 0, DIVIDE ( a - b, b ) )
+		formatString: +0.00%;−0.00%;0.00%
+		displayFolder: CPI Lab
+		lineageTag: 35aedee3-7b29-537b-b8b3-333b27e543bb
+
+	measure 'Focus MoM' =
+			VAR a = [Focus current]
+			VAR b = [Focus last month]
+			RETURN IF ( NOT ISBLANK ( a ) && b > 0, DIVIDE ( a - b, b ) )
+		formatString: +0.00%;−0.00%;0.00%
+		displayFolder: CPI Lab
+		lineageTag: 993da644-098a-5364-92ee-f96d7dbc26e9
+
+	measure 'Focus growth' =
+			VAR a = [Focus final]
+			VAR b = [Focus initial]
+			RETURN IF ( [Lab months] > 0, IF ( NOT ISBLANK ( a ) && b > 0, DIVIDE ( a - b, b ) ) )
+		formatString: +0.00%;−0.00%;0.00%
+		displayFolder: CPI Lab
+		lineageTag: 63e2eb70-7281-56fd-b679-1d84afb779e2
+
+	measure 'Focus annualized' =
+			VAR g = [Focus growth]
+			VAR span = [Lab months]
+			RETURN IF ( span > 0 && NOT ISBLANK ( g ), POWER ( 1 + g, 12 / span ) - 1 )
+		formatString: +0.00%;−0.00%;0.00%
+		displayFolder: CPI Lab
+		lineageTag: e22966be-1768-5dc1-b990-53515c0ed809
+
+	measure 'Focus path' =
+			VAR loc = [Lab area]
+			VAR itemName = [Lab focus]
+			VAR dt = SELECTEDVALUE ( CPI[REF_DATE] )
+			VAR startDate = [Lab start]
+			VAR stopDate = [Lab end]
+			VAR metric = SELECTEDVALUE ( 'Lab view'[View], "Cumulative %" )
+			RETURN IF ( NOT ISBLANK ( dt ) && dt >= startDate && dt <= stopDate && startDate < stopDate,
+			    VAR a = CALCULATE ( SELECTEDVALUE ( CPI[VALUE] ), REMOVEFILTERS ( CPI ), CPI[GEO] = loc, CPI[Products and product groups] = itemName, CPI[REF_DATE] = dt )
+			    VAR baseDate = SWITCH ( metric, "YoY %", EDATE ( dt, -12 ), "MoM %", EDATE ( dt, -1 ), startDate )
+			    VAR b = CALCULATE ( SELECTEDVALUE ( CPI[VALUE] ), REMOVEFILTERS ( CPI ), CPI[GEO] = loc, CPI[Products and product groups] = itemName, CPI[REF_DATE] = baseDate )
+			    RETURN IF ( NOT ISBLANK ( a ), SWITCH ( metric, "Index level", a, "Rebased to 100", DIVIDE ( a * 100, b ), IF ( NOT ISBLANK ( a ) && b > 0, DIVIDE ( a - b, b ) ) ) ) )
+		displayFolder: CPI Lab
+		lineageTag: b74670ba-0b13-511e-a456-c77421fdc71e
+
+		formatStringDefinition = IF ( SELECTEDVALUE ( 'Lab view'[View] ) IN { "Index level", "Rebased to 100" }, "0.0", "0.0%;-0.0%;0.0%" )
+
+	measure 'Peer current' =
+			VAR loc = [Lab area]
+			VAR itemName = [Lab peer]
+			VAR dt = [Lab latest]
+			RETURN CALCULATE ( SELECTEDVALUE ( CPI[VALUE] ), REMOVEFILTERS ( CPI ), CPI[GEO] = loc, CPI[Products and product groups] = itemName, CPI[REF_DATE] = dt )
+		formatString: 0.0
+		displayFolder: CPI Lab
+		lineageTag: 75f90150-38d6-58ea-b200-8f064f76e360
+
+	measure 'Peer last month' =
+			VAR loc = [Lab area]
+			VAR itemName = [Lab peer]
+			VAR dt = EDATE ( [Lab latest], -1 )
+			RETURN CALCULATE ( SELECTEDVALUE ( CPI[VALUE] ), REMOVEFILTERS ( CPI ), CPI[GEO] = loc, CPI[Products and product groups] = itemName, CPI[REF_DATE] = dt )
+		formatString: 0.0
+		displayFolder: CPI Lab
+		lineageTag: f52d58cf-d6d2-5e6d-abff-603ee942f0b8
+
+	measure 'Peer last year' =
+			VAR loc = [Lab area]
+			VAR itemName = [Lab peer]
+			VAR dt = EDATE ( [Lab latest], -12 )
+			RETURN CALCULATE ( SELECTEDVALUE ( CPI[VALUE] ), REMOVEFILTERS ( CPI ), CPI[GEO] = loc, CPI[Products and product groups] = itemName, CPI[REF_DATE] = dt )
+		formatString: 0.0
+		displayFolder: CPI Lab
+		lineageTag: a89a3d98-76fd-5b2b-be02-8717d9d8b21c
+
+	measure 'Peer initial' =
+			VAR loc = [Lab area]
+			VAR itemName = [Lab peer]
+			VAR dt = [Lab start]
+			RETURN CALCULATE ( SELECTEDVALUE ( CPI[VALUE] ), REMOVEFILTERS ( CPI ), CPI[GEO] = loc, CPI[Products and product groups] = itemName, CPI[REF_DATE] = dt )
+		formatString: 0.0
+		displayFolder: CPI Lab
+		lineageTag: 138d7831-7489-5cb9-ad19-42668438c27e
+
+	measure 'Peer final' =
+			VAR loc = [Lab area]
+			VAR itemName = [Lab peer]
+			VAR dt = [Lab end]
+			RETURN CALCULATE ( SELECTEDVALUE ( CPI[VALUE] ), REMOVEFILTERS ( CPI ), CPI[GEO] = loc, CPI[Products and product groups] = itemName, CPI[REF_DATE] = dt )
+		formatString: 0.0
+		displayFolder: CPI Lab
+		lineageTag: e7d29f37-5fe0-59ae-97ad-9330469dc340
+
+	measure 'Peer YoY' =
+			VAR a = [Peer current]
+			VAR b = [Peer last year]
+			RETURN IF ( NOT ISBLANK ( a ) && b > 0, DIVIDE ( a - b, b ) )
+		formatString: +0.00%;−0.00%;0.00%
+		displayFolder: CPI Lab
+		lineageTag: 679dc254-a686-50ba-8d3a-8c9203c8f541
+
+	measure 'Peer MoM' =
+			VAR a = [Peer current]
+			VAR b = [Peer last month]
+			RETURN IF ( NOT ISBLANK ( a ) && b > 0, DIVIDE ( a - b, b ) )
+		formatString: +0.00%;−0.00%;0.00%
+		displayFolder: CPI Lab
+		lineageTag: 1263ff16-5f54-5b5f-8ada-6610f52b0897
+
+	measure 'Peer growth' =
+			VAR a = [Peer final]
+			VAR b = [Peer initial]
+			RETURN IF ( [Lab months] > 0, IF ( NOT ISBLANK ( a ) && b > 0, DIVIDE ( a - b, b ) ) )
+		formatString: +0.00%;−0.00%;0.00%
+		displayFolder: CPI Lab
+		lineageTag: e30c5596-d9af-5eb8-a2bb-c690da3966de
+
+	measure 'Peer annualized' =
+			VAR g = [Peer growth]
+			VAR span = [Lab months]
+			RETURN IF ( span > 0 && NOT ISBLANK ( g ), POWER ( 1 + g, 12 / span ) - 1 )
+		formatString: +0.00%;−0.00%;0.00%
+		displayFolder: CPI Lab
+		lineageTag: d3affec4-2ae2-52d6-a995-f8da36b21e36
+
+	measure 'Peer path' =
+			VAR loc = [Lab area]
+			VAR itemName = [Lab peer]
+			VAR dt = SELECTEDVALUE ( CPI[REF_DATE] )
+			VAR startDate = [Lab start]
+			VAR stopDate = [Lab end]
+			VAR metric = SELECTEDVALUE ( 'Lab view'[View], "Cumulative %" )
+			RETURN IF ( NOT ISBLANK ( dt ) && dt >= startDate && dt <= stopDate && startDate < stopDate,
+			    VAR a = CALCULATE ( SELECTEDVALUE ( CPI[VALUE] ), REMOVEFILTERS ( CPI ), CPI[GEO] = loc, CPI[Products and product groups] = itemName, CPI[REF_DATE] = dt )
+			    VAR baseDate = SWITCH ( metric, "YoY %", EDATE ( dt, -12 ), "MoM %", EDATE ( dt, -1 ), startDate )
+			    VAR b = CALCULATE ( SELECTEDVALUE ( CPI[VALUE] ), REMOVEFILTERS ( CPI ), CPI[GEO] = loc, CPI[Products and product groups] = itemName, CPI[REF_DATE] = baseDate )
+			    RETURN IF ( NOT ISBLANK ( a ), SWITCH ( metric, "Index level", a, "Rebased to 100", DIVIDE ( a * 100, b ), IF ( NOT ISBLANK ( a ) && b > 0, DIVIDE ( a - b, b ) ) ) ) )
+		displayFolder: CPI Lab
+		lineageTag: 70b5f700-d3fc-5f49-9900-fe4fb5a761f8
+
+		formatStringDefinition = IF ( SELECTEDVALUE ( 'Lab view'[View] ) IN { "Index level", "Rebased to 100" }, "0.0", "0.0%;-0.0%;0.0%" )
+
+	measure 'Board current' =
+			VAR loc = [Lab area]
+			VAR itemName = SELECTEDVALUE ( 'Lab watch'[Component] )
+			VAR dt = [Lab latest]
+			RETURN CALCULATE ( SELECTEDVALUE ( CPI[VALUE] ), REMOVEFILTERS ( CPI ), CPI[GEO] = loc, CPI[Products and product groups] = itemName, CPI[REF_DATE] = dt )
+		formatString: 0.0
+		displayFolder: CPI Lab
+		lineageTag: ece555ce-8b3d-5145-b771-6392a88574a3
+
+	measure 'Board last month' =
+			VAR loc = [Lab area]
+			VAR itemName = SELECTEDVALUE ( 'Lab watch'[Component] )
+			VAR dt = EDATE ( [Lab latest], -1 )
+			RETURN CALCULATE ( SELECTEDVALUE ( CPI[VALUE] ), REMOVEFILTERS ( CPI ), CPI[GEO] = loc, CPI[Products and product groups] = itemName, CPI[REF_DATE] = dt )
+		formatString: 0.0
+		displayFolder: CPI Lab
+		lineageTag: 829fbfef-097c-5b05-9b4a-812461176e56
+
+	measure 'Board last year' =
+			VAR loc = [Lab area]
+			VAR itemName = SELECTEDVALUE ( 'Lab watch'[Component] )
+			VAR dt = EDATE ( [Lab latest], -12 )
+			RETURN CALCULATE ( SELECTEDVALUE ( CPI[VALUE] ), REMOVEFILTERS ( CPI ), CPI[GEO] = loc, CPI[Products and product groups] = itemName, CPI[REF_DATE] = dt )
+		formatString: 0.0
+		displayFolder: CPI Lab
+		lineageTag: e7400335-47f8-5f54-b224-afc71d53cba4
+
+	measure 'Board initial' =
+			VAR loc = [Lab area]
+			VAR itemName = SELECTEDVALUE ( 'Lab watch'[Component] )
+			VAR dt = [Lab start]
+			RETURN CALCULATE ( SELECTEDVALUE ( CPI[VALUE] ), REMOVEFILTERS ( CPI ), CPI[GEO] = loc, CPI[Products and product groups] = itemName, CPI[REF_DATE] = dt )
+		formatString: 0.0
+		displayFolder: CPI Lab
+		lineageTag: 75a60350-354d-52e3-8505-076ceb18bf1d
+
+	measure 'Board final' =
+			VAR loc = [Lab area]
+			VAR itemName = SELECTEDVALUE ( 'Lab watch'[Component] )
+			VAR dt = [Lab end]
+			RETURN CALCULATE ( SELECTEDVALUE ( CPI[VALUE] ), REMOVEFILTERS ( CPI ), CPI[GEO] = loc, CPI[Products and product groups] = itemName, CPI[REF_DATE] = dt )
+		formatString: 0.0
+		displayFolder: CPI Lab
+		lineageTag: f1313277-3bcc-5465-9d7e-45eb37c7630b
+
+	measure 'Board YoY' =
+			VAR a = [Board current]
+			VAR b = [Board last year]
+			RETURN IF ( NOT ISBLANK ( a ) && b > 0, DIVIDE ( a - b, b ) )
+		formatString: +0.00%;−0.00%;0.00%
+		displayFolder: CPI Lab
+		lineageTag: 2d48e7d4-09c2-5d66-aef3-65e99c844443
+
+	measure 'Board MoM' =
+			VAR a = [Board current]
+			VAR b = [Board last month]
+			RETURN IF ( NOT ISBLANK ( a ) && b > 0, DIVIDE ( a - b, b ) )
+		formatString: +0.00%;−0.00%;0.00%
+		displayFolder: CPI Lab
+		lineageTag: 7341ce80-81b7-5a3b-b110-b04bbc9099a2
+
+	measure 'Board growth' =
+			VAR a = [Board final]
+			VAR b = [Board initial]
+			RETURN IF ( [Lab months] > 0, IF ( NOT ISBLANK ( a ) && b > 0, DIVIDE ( a - b, b ) ) )
+		formatString: +0.00%;−0.00%;0.00%
+		displayFolder: CPI Lab
+		lineageTag: 2e86f17b-a5a8-574e-bf95-7d9f881a394f
+
+	measure 'Rank current' =
+			VAR loc = [Lab area]
+			VAR itemName = SELECTEDVALUE ( CPI[Products and product groups] )
+			VAR dt = [Lab latest]
+			RETURN CALCULATE ( SELECTEDVALUE ( CPI[VALUE] ), REMOVEFILTERS ( CPI ), CPI[GEO] = loc, CPI[Products and product groups] = itemName, CPI[REF_DATE] = dt )
+		formatString: 0.0
+		displayFolder: CPI Lab
+		lineageTag: 8be60f23-11a0-59d2-bcc1-9caa20be9bb4
+
+	measure 'Rank last month' =
+			VAR loc = [Lab area]
+			VAR itemName = SELECTEDVALUE ( CPI[Products and product groups] )
+			VAR dt = EDATE ( [Lab latest], -1 )
+			RETURN CALCULATE ( SELECTEDVALUE ( CPI[VALUE] ), REMOVEFILTERS ( CPI ), CPI[GEO] = loc, CPI[Products and product groups] = itemName, CPI[REF_DATE] = dt )
+		formatString: 0.0
+		displayFolder: CPI Lab
+		lineageTag: e735fd37-ba9b-517a-b062-f1c221dd62d4
+
+	measure 'Rank last year' =
+			VAR loc = [Lab area]
+			VAR itemName = SELECTEDVALUE ( CPI[Products and product groups] )
+			VAR dt = EDATE ( [Lab latest], -12 )
+			RETURN CALCULATE ( SELECTEDVALUE ( CPI[VALUE] ), REMOVEFILTERS ( CPI ), CPI[GEO] = loc, CPI[Products and product groups] = itemName, CPI[REF_DATE] = dt )
+		formatString: 0.0
+		displayFolder: CPI Lab
+		lineageTag: 9021b31c-7d16-59a6-8c5a-e8d21f4b9baf
+
+	measure 'Rank initial' =
+			VAR loc = [Lab area]
+			VAR itemName = SELECTEDVALUE ( CPI[Products and product groups] )
+			VAR dt = [Lab start]
+			RETURN CALCULATE ( SELECTEDVALUE ( CPI[VALUE] ), REMOVEFILTERS ( CPI ), CPI[GEO] = loc, CPI[Products and product groups] = itemName, CPI[REF_DATE] = dt )
+		formatString: 0.0
+		displayFolder: CPI Lab
+		lineageTag: b4ae2a93-e3be-5dfd-9b40-1ac4e6ed6695
+
+	measure 'Rank final' =
+			VAR loc = [Lab area]
+			VAR itemName = SELECTEDVALUE ( CPI[Products and product groups] )
+			VAR dt = [Lab end]
+			RETURN CALCULATE ( SELECTEDVALUE ( CPI[VALUE] ), REMOVEFILTERS ( CPI ), CPI[GEO] = loc, CPI[Products and product groups] = itemName, CPI[REF_DATE] = dt )
+		formatString: 0.0
+		displayFolder: CPI Lab
+		lineageTag: 75235b66-255f-5b0e-a33e-47177b3f4eba
+
+	measure 'Rank YoY' =
+			VAR a = [Rank current]
+			VAR b = [Rank last year]
+			RETURN IF ( NOT ISBLANK ( a ) && b > 0, DIVIDE ( a - b, b ) )
+		formatString: +0.00%;−0.00%;0.00%
+		displayFolder: CPI Lab
+		lineageTag: 6cd958cb-1c8b-53dc-b0c4-dcbe63810db3
+
+	measure 'Rank MoM' =
+			VAR a = [Rank current]
+			VAR b = [Rank last month]
+			RETURN IF ( NOT ISBLANK ( a ) && b > 0, DIVIDE ( a - b, b ) )
+		formatString: +0.00%;−0.00%;0.00%
+		displayFolder: CPI Lab
+		lineageTag: 1efc5a97-d551-58f8-96a7-a7db14113214
+
+	measure 'Rank growth' =
+			VAR a = [Rank final]
+			VAR b = [Rank initial]
+			RETURN IF ( [Lab months] > 0, IF ( NOT ISBLANK ( a ) && b > 0, DIVIDE ( a - b, b ) ) )
+		formatString: +0.00%;−0.00%;0.00%
+		displayFolder: CPI Lab
+		lineageTag: 81a0e318-1561-538a-9083-6dffd100d5d8
+
+	measure 'Lab trend' =
+			VAR itemName = SELECTEDVALUE ( 'Lab watch'[Component] )
+			VAR loc = [Lab area]
+			VAR dt = [Lab latest]
+			VAR seriesValues = ADDCOLUMNS ( GENERATESERIES ( 0, 11 ), "@idx", VAR d = EDATE ( dt, [Value] - 11 ) RETURN CALCULATE ( SELECTEDVALUE ( CPI[VALUE] ), REMOVEFILTERS ( CPI ), CPI[GEO] = loc, CPI[Products and product groups] = itemName, CPI[REF_DATE] = d ) )
+			VAR lowPoint = MINX ( seriesValues, [@idx] )
+			VAR highPoint = MAXX ( seriesValues, [@idx] )
+			RETURN CONCATENATEX ( seriesValues, IF ( ISBLANK ( [@idx] ), "·", UNICHAR ( 9601 + ROUND ( DIVIDE ( 7 * ( [@idx] - lowPoint ), highPoint - lowPoint, 0 ), 0 ) ) ), "", [Value], ASC )
+		displayFolder: CPI Lab
+		lineageTag: fc1367ba-f963-5879-8aed-02a2538355fd
+
+	measure 'Lab comparison name' = IF ( SELECTEDVALUE ( 'Lab rows'[Role] ) = "1   Indicator", [Lab focus], [Lab peer] )
+		displayFolder: CPI Lab
+		lineageTag: 77df9a31-4237-5cdd-99fc-412e07311138
+
+	measure 'Compare initial' = IF ( SELECTEDVALUE ( 'Lab rows'[Role] ) = "1   Indicator", [Focus initial], [Peer initial] )
+		formatString: 0.0
+		displayFolder: CPI Lab
+		lineageTag: 77de1d48-9c23-5b8e-90c7-3c72c63ee178
+
+	measure 'Compare final' = IF ( SELECTEDVALUE ( 'Lab rows'[Role] ) = "1   Indicator", [Focus final], [Peer final] )
+		formatString: 0.0
+		displayFolder: CPI Lab
+		lineageTag: fc99741c-2720-5069-9dec-d37b98be4144
+
+	measure 'Compare growth' = IF ( SELECTEDVALUE ( 'Lab rows'[Role] ) = "1   Indicator", [Focus growth], [Peer growth] )
+		formatString: +0.00%;−0.00%;0.00%
+		displayFolder: CPI Lab
+		lineageTag: b4781c96-9282-5b67-a209-3db63f7112ca
+
+	measure 'Compare annualized' = IF ( SELECTEDVALUE ( 'Lab rows'[Role] ) = "1   Indicator", [Focus annualized], [Peer annualized] )
+		formatString: +0.00%;−0.00%;0.00%
+		displayFolder: CPI Lab
+		lineageTag: 2fd53041-3cbe-566d-b088-ccaecf588b39
+
+	measure 'Lab growth gap' =
+			VAR a = [Focus growth]
+			VAR b = [Peer growth]
+			RETURN IF ( NOT ISBLANK ( a ) && NOT ISBLANK ( b ), 100 * ( a - b ) )
+		formatString: +0.00" pp";-0.00" pp";0.00" pp"
+		displayFolder: CPI Lab
+		lineageTag: ea86305d-522b-53ac-bc43-ce7771020f46
+
+	measure 'Lab YoY gap' =
+			VAR a = [Focus YoY]
+			VAR b = [Peer YoY]
+			RETURN IF ( NOT ISBLANK ( a ) && NOT ISBLANK ( b ), 100 * ( a - b ) )
+		formatString: +0.00" pp";-0.00" pp";0.00" pp"
+		displayFolder: CPI Lab
+		lineageTag: 894db390-606d-5d77-af25-1e435ca49ce5
+
+	measure 'Lab through' = "DATA THROUGH    " & UPPER ( FORMAT ( [Lab latest], "MMM yyyy" ) )
+		displayFolder: CPI Lab
+		lineageTag: 2bc09232-9e79-581e-b88f-674d6d18a504
+
+	measure 'Lab selection' = [Lab focus] & "     /     " & [Lab peer] & "      •      " & [Lab area]
+		displayFolder: CPI Lab
+		lineageTag: aaeb256d-95d1-5b78-ac57-aa1de4aa8d8f
+
+	measure 'Lab range label' = IF ( [Lab months] > 0, FORMAT ( [Lab start], "MMM yyyy" ) & "   –   " & FORMAT ( [Lab end], "MMM yyyy" ) & "     ·     " & [Lab months] & " months", "Choose an earlier start month" )
+		displayFolder: CPI Lab
+		lineageTag: b9fa6468-2b48-562c-a742-3ec28da604b9
+
+	measure 'Lab headline' =
+			VAR a = [Focus growth]
+			VAR b = [Peer growth]
+			VAR detail = "From " & FORMAT ( [Lab start], "MMMM yyyy" ) & " to " & FORMAT ( [Lab end], "MMMM yyyy" ) & " in " & [Lab area] & ", "
+			RETURN SWITCH ( TRUE (),
+			    [Lab months] <= 0, "Set the start before the end month.",
+			    ISBLANK ( a ), "No matching endpoints for " & [Lab focus] & " in " & [Lab area] & ". Try another date or location.",
+			    ISBLANK ( b ), "Benchmark data unavailable for one or both dates. Select a different benchmark.",
+			    detail & "the CPI for " & [Lab focus] & IF ( a = 0, " was unchanged", IF ( a < 0, " fell ", " rose " ) & FORMAT ( ABS ( a ), "0.0%" ) ) &
+			    IF ( [Lab focus] = [Lab peer], ".", ", while the CPI for " & [Lab peer] & IF ( b = 0, " was unchanged", IF ( b < 0, " fell ", " rose " ) & FORMAT ( ABS ( b ), "0.0%" ) ) & "." ) )
+		displayFolder: CPI Lab
+		lineageTag: 72c86e39-ec22-5a55-952f-70db971c5d6d
+
+	measure 'Lab gap text' = IF ( NOT ISBLANK ( [Lab growth gap] ), "Difference in total change      " & FORMAT ( [Lab growth gap], "+0.00;-0.00;0.00" ) & " pp", "No comparison available" )
+		displayFolder: CPI Lab
+		lineageTag: 60f4be02-860a-53e3-a05c-d51dfaf99954
+
+	measure 'Lab note' = IF ( [Lab area] = "Canada" && [Lab focus] = "Child care services" && [Lab peer] = "All-items", "v41691073   /   v41690973", "Monthly   •   Unadjusted" )
+		displayFolder: CPI Lab
+		lineageTag: 2be42990-1909-5980-b4d2-79221f02e9fc
+
+	measure 'Lab event' =
+			VAR dt = SELECTEDVALUE ( CPI[REF_DATE] )
+			RETURN IF ( [Lab focus] = "Child care services" && dt >= [Lab start] && dt <= [Lab end] && [Lab months] > 0, SWITCH ( dt, DATE ( 2021, 4, 1 ), "Federal budget announces Canada-wide child care plan",
+			 DATE ( 2021, 7, 1 ), "Canada and British Columbia announce child care agreement",
+			 DATE ( 2022, 3, 1 ), "Canada and Ontario announce child care agreement" ) )
+		displayFolder: CPI Lab
+		lineageTag: 62c530ec-6e78-596c-a242-b4882d4ea04a
+
+	measure 'Lab event point' = IF ( NOT ISBLANK ( [Lab event] ) && [Lab focus] = "Child care services", [Focus path] )
+		displayFolder: CPI Lab
+		lineageTag: 05dd100c-aa1f-5cd0-b88e-6aa31257d64b
+
+		formatStringDefinition = IF ( SELECTEDVALUE ( 'Lab view'[View] ) IN { "Index level", "Rebased to 100" }, "0.0", "0.0%;-0.0%;0.0%" )
+
+	measure 'Lab release' =
+			VAR dt = [Lab latest]
+			VAR nextDate = SWITCH ( YEAR ( dt ) * 100 + MONTH ( dt ),
+			    202611, DATE ( 2027, 1, 18 ),
+			    202612, DATE ( 2027, 2, 16 ),
+			    202701, DATE ( 2027, 3, 15 ),
+			    202702, DATE ( 2027, 4, 19 ),
+			    202703, DATE ( 2027, 5, 17 ),
+			    202704, DATE ( 2027, 6, 21 ),
+			    202705, DATE ( 2027, 7, 19 ),
+			    202706, DATE ( 2027, 8, 16 ),
+			    202707, DATE ( 2027, 9, 20 ),
+			    202708, DATE ( 2027, 10, 18 ),
+			    202709, DATE ( 2027, 11, 15 ),
+			    202710, DATE ( 2027, 12, 20 ),
+			    202711, DATE ( 2028, 1, 17 ),
+			    202712, DATE ( 2028, 2, 14 ),
+			    202801, DATE ( 2028, 3, 20 ))
+			RETURN IF ( ISBLANK ( nextDate ), "Check StatCan calendar   •   schedule unavailable",
+			    IF ( TODAY () >= nextDate, "CHECK RELEASE    •    " & FORMAT ( EDATE ( dt, 1 ), "MMM yyyy" ) & " due " & FORMAT ( nextDate, "dd MMM yyyy" ),
+			    "Next CPI release     " & FORMAT ( nextDate, "dd MMM yyyy" ) ) )
+		displayFolder: CPI Lab
+		lineageTag: 13c0292c-c9e3-524b-9888-cf2cb635ddf6
+
+	measure 'Lab updated' =
+			VAR stamp = MAX ( 'Refresh log'[Captured UTC] )
+			RETURN IF ( ISBLANK ( stamp ), "Refresh model to load data", "Model refreshed     " & FORMAT ( stamp, "dd MMM yyyy   HH:mm" ) & " UTC" )
+		displayFolder: CPI Lab
+		lineageTag: 5f688698-f0f5-57c7-ba50-681d3108bc11
+
+	measure 'Lab price base' =
+			VAR loc = [Lab area]
+			VAR itemName = [Lab focus]
+			VAR dt = [Lab latest]
+			VAR basis = CALCULATE ( SELECTEDVALUE ( CPI[UOM] ), REMOVEFILTERS ( CPI ), CPI[GEO] = loc, CPI[Products and product groups] = itemName, CPI[REF_DATE] = dt )
+			RETURN IF ( ISBLANK ( [Focus current] ), "Unavailable here", "Index    •    " & basis )
+		displayFolder: CPI Lab
+		lineageTag: 66ae0377-0399-52f4-9b2e-2f94f66026f2
+
+	measure 'Lab active period' = UPPER ( FORMAT ( [Lab latest], "MMM yyyy" ) ) & "     /     " & [Lab focus]
+		displayFolder: CPI Lab
+		lineageTag: c5bdf3e8-875f-5d79-ba2f-9031e6570963
+
+	measure 'Lab chart label' = SELECTEDVALUE ( 'Lab view'[View], "Cumulative %" ) & "     •     " & [Lab focus] & "   vs   " & [Lab peer]
+		displayFolder: CPI Lab
+		lineageTag: 7b072761-f48d-5be0-a6e9-05303d2fcea2
+
+	measure 'Lab status message' = IF ( ISBLANK ( [Focus current] ), "Series unavailable for latest month", [Lab price base] )
+		displayFolder: CPI Lab
+		lineageTag: 163e7b9c-9b35-562c-8d04-094b2b979295
+
+	measure 'Lab benchmark label' = "Benchmark    •    " & [Lab peer]
+		displayFolder: CPI Lab
+		lineageTag: bc28cd3a-8631-5d23-961d-d35900013076
+
+	measure 'Lab count' =
+			VAR loc = [Lab area]
+			VAR dt = [Lab latest]
+			RETURN CALCULATE ( DISTINCTCOUNT ( CPI[Products and product groups] ), REMOVEFILTERS ( CPI ), CPI[GEO] = loc, CPI[REF_DATE] = dt, NOT ISBLANK ( CPI[VALUE] ) )
+		formatString: 0
+		displayFolder: CPI Lab
+		lineageTag: 07948b91-a98f-5e4e-9bf9-af0642a0e4a5
+
+	measure 'Lab region period' = [Lab area] & "     •     " & FORMAT ( [Lab latest], "MMMM yyyy" )
+		displayFolder: CPI Lab
+		lineageTag: 1c5e8959-0742-525b-b0df-9d340a38c3ce
+
+	measure 'Lab rank trend' =
+			VAR itemName = SELECTEDVALUE ( CPI[Products and product groups] )
+			VAR loc = [Lab area]
+			VAR dt = [Lab latest]
+			VAR seriesValues = ADDCOLUMNS ( GENERATESERIES ( 0, 11 ), "@idx", VAR d = EDATE ( dt, [Value] - 11 ) RETURN CALCULATE ( SELECTEDVALUE ( CPI[VALUE] ), REMOVEFILTERS ( CPI ), CPI[GEO] = loc, CPI[Products and product groups] = itemName, CPI[REF_DATE] = d ) )
+			VAR lowPoint = MINX ( seriesValues, [@idx] )
+			VAR highPoint = MAXX ( seriesValues, [@idx] )
+			RETURN CONCATENATEX ( seriesValues, IF ( ISBLANK ( [@idx] ), "·", UNICHAR ( 9601 + ROUND ( DIVIDE ( 7 * ( [@idx] - lowPoint ), highPoint - lowPoint, 0 ), 0 ) ) ), "", [Value], ASC )
+		displayFolder: CPI Lab
+		lineageTag: ff4ac5f2-789c-5e27-9eb8-dc67d23ee4a3
+
+	measure 'Lab rank history' =
+			VAR itemName = SELECTEDVALUE ( CPI[Products and product groups] )
+			VAR loc = [Lab area]
+			VAR dt = [Lab latest]
+			VAR seriesValues = ADDCOLUMNS ( GENERATESERIES ( 0, 11 ), "@idx", VAR d = EDATE ( dt, [Value] - 11 ) RETURN CALCULATE ( SELECTEDVALUE ( CPI[VALUE] ), REMOVEFILTERS ( CPI ), CPI[GEO] = loc, CPI[Products and product groups] = itemName, CPI[REF_DATE] = d ) )
+			RETURN IF ( NOT ISBLANK ( [Rank current] ), MAXX ( seriesValues, [@idx] ) )
+		formatString: 0.0
+		displayFolder: CPI Lab
+		lineageTag: 2e55a64d-347d-5268-baa2-49e504b3ed76
+
+	measure 'Lab rank low' =
+			VAR itemName = SELECTEDVALUE ( CPI[Products and product groups] )
+			VAR loc = [Lab area]
+			VAR dt = [Lab latest]
+			VAR seriesValues = ADDCOLUMNS ( GENERATESERIES ( 0, 11 ), "@idx", VAR d = EDATE ( dt, [Value] - 11 ) RETURN CALCULATE ( SELECTEDVALUE ( CPI[VALUE] ), REMOVEFILTERS ( CPI ), CPI[GEO] = loc, CPI[Products and product groups] = itemName, CPI[REF_DATE] = d ) )
+			RETURN IF ( NOT ISBLANK ( [Rank current] ), MINX ( seriesValues, [@idx] ) )
+		formatString: 0.0
+		displayFolder: CPI Lab
+		lineageTag: ce234e92-6685-5785-abbd-f07d3c45001d
+
+	measure 'Lab rank change' = IF ( NOT ISBLANK ( [Rank current] ), [Rank growth] )
+		formatString: +0.00%;−0.00%;0.00%
+		displayFolder: CPI Lab
+		lineageTag: e9d62fdf-85c8-5666-a9ce-b55ca4367a52
+
+	measure 'Lab rank availability' = IF ( NOT ISBLANK ( [Rank current] ), [Lab rank trend] )
+		displayFolder: CPI Lab
+		lineageTag: 8a23bdcf-a065-56d2-8b8e-8662c94b37b9
+
+	measure 'Lab shown start' = IF ( NOT ISBLANK ( [Rank current] ), [Rank initial] )
+		formatString: 0.0
+		displayFolder: CPI Lab
+		lineageTag: f3dbdd80-2882-58ca-be62-a1847dccf965
+
+	measure 'Lab shown end' = IF ( NOT ISBLANK ( [Rank current] ), [Rank final] )
+		formatString: 0.0
+		displayFolder: CPI Lab
+		lineageTag: e73eccd5-db42-5894-9e8b-2ec766f68d70
+
+	measure 'Lab published CPI' =
+			VAR yr = SELECTEDVALUE ( 'MPR Inflation'[Year] )
+			VAR periodText = SELECTEDVALUE ( 'MPR Inflation'[Period] )
+			VAR freq = SELECTEDVALUE ( 'MPR Inflation'[Frequency] )
+			VAR qtr = IF ( freq = "Annual", 1, IFERROR ( VALUE ( RIGHT ( periodText, 1 ) ), 0 ) )
+			VAR n = IF ( freq = "Annual", 12, 3 )
+			RETURN IF ( NOT ISBLANK ( yr ) && NOT ISBLANK ( periodText ) && qtr >= 1 && qtr <= 4,
+			    VAR dt = DATE ( yr, 3 * qtr - 2, 1 )
+			    VAR indices = FILTER ( ALL ( CPI ), CPI[GEO] = "Canada" && CPI[Products and product groups] = "All-items" && NOT ISBLANK ( CPI[VALUE] ) )
+			    VAR currRows = FILTER ( indices, CPI[REF_DATE] >= dt && CPI[REF_DATE] < EDATE ( dt, n ) )
+			    VAR prevRows = FILTER ( indices, CPI[REF_DATE] >= EDATE ( dt, -12 ) && CPI[REF_DATE] < EDATE ( dt, n - 12 ) )
+			    RETURN IF ( COUNTROWS ( currRows ) = n && COUNTROWS ( prevRows ) = n,
+			        DIVIDE ( AVERAGEX ( currRows, CPI[VALUE] ), AVERAGEX ( prevRows, CPI[VALUE] ) ) - 1 ) )
+		formatString: 0.0%
+		displayFolder: CPI Lab
+		lineageTag: 0a946142-085e-51bc-8ec2-e47d9de50f2a
+
+	measure 'Lab prior difference' =
+			VAR actualRate = [Lab published CPI]
+			VAR predicted = [Previous MPR]
+			RETURN IF ( NOT ISBLANK ( actualRate ) && NOT ISBLANK ( predicted ), ROUND ( 100 * ( actualRate - predicted ), 2 ) )
+		formatString: +0.00" pp";-0.00" pp";0.00" pp"
+		displayFolder: CPI Lab
+		lineageTag: 9c74ae35-2871-51fb-b199-c019f08f62dd
+
+	measure 'Brief anchor' =
+			VAR k = SELECTEDVALUE ( 'Lab milestone'[MonthKey], 202203 )
+			RETURN DATE ( INT ( k / 100 ), MOD ( k, 100 ), 1 )
+		formatString: MMM yyyy
+		displayFolder: CPI Lab\Briefing
+		lineageTag: d0662c6c-f801-5824-aef7-33138a9440b4
+
+	measure 'Brief as of' =
+			"AS OF     " & UPPER ( FORMAT ( [Lab end], "MMM yyyy" ) )
+		displayFolder: CPI Lab\Briefing
+		lineageTag: 850a01be-7c77-581b-9c49-0de968256a98
+
+	measure 'Brief dates' =
+			"Index levels     /     " & FORMAT ( [Lab start], "MMM yyyy" ) & "     •     " & FORMAT ( [Brief anchor], "MMM yyyy" ) & "     •     " & FORMAT ( [Lab end], "MMM yyyy" )
+		displayFolder: CPI Lab\Briefing
+		lineageTag: fdf001c9-bd5e-561e-9548-80729f7e03ca
+
+	measure 'Brief period' =
+			IF ( [Lab months] > 0, [Lab range label], "Choose an earlier start month" )
+		displayFolder: CPI Lab\Briefing
+		lineageTag: 9e935641-af8a-57d6-9d18-5eaad8e8fed9
+
+	measure 'Brief help' =
+			"Right-click the note and choose Copy → Copy value to reuse the full text."
+		displayFolder: CPI Lab\Briefing
+		lineageTag: ff8edbe2-33ca-5b08-aed1-5fb6eea20a39
+
+	measure 'Brief name' =
+			IF ( [Lab focus] = "All-items", "all-items CPI", IF ( [Lab focus] = "Child care services", "child care services index", "CPI for " & [Lab focus] ) )
+		displayFolder: CPI Lab\Briefing
+		lineageTag: 47f05fc4-10c0-56ea-9b57-725f1adc5294
+
+	measure 'Brief ref' =
+			IF ( [Lab peer] = "All-items", "all-items CPI", IF ( [Lab peer] = "Child care services", "child care services index", "CPI for " & [Lab peer] ) )
+		displayFolder: CPI Lab\Briefing
+		lineageTag: f31682ee-ae2e-551f-903f-098ea2be1a5a
+
+	measure 'Brief indicator lag 1' =
+			VAR loc = [Lab area]
+			VAR itemName = [Lab focus]
+			VAR dt = EDATE ( [Lab end], -1 )
+			RETURN CALCULATE ( SELECTEDVALUE ( CPI[VALUE] ), REMOVEFILTERS ( CPI ), CPI[GEO] = loc, CPI[Products and product groups] = itemName, CPI[REF_DATE] = dt )
+		formatString: 0.0
+		displayFolder: CPI Lab\Briefing
+		lineageTag: 067e3b98-2e95-5b98-ab14-f96312a27dd7
+
+	measure 'Brief indicator lag 12' =
+			VAR loc = [Lab area]
+			VAR itemName = [Lab focus]
+			VAR dt = EDATE ( [Lab end], -12 )
+			RETURN CALCULATE ( SELECTEDVALUE ( CPI[VALUE] ), REMOVEFILTERS ( CPI ), CPI[GEO] = loc, CPI[Products and product groups] = itemName, CPI[REF_DATE] = dt )
+		formatString: 0.0
+		displayFolder: CPI Lab\Briefing
+		lineageTag: fd95f087-5c13-59bb-8e92-2b87c0587411
+
+	measure 'Brief indicator lag 13' =
+			VAR loc = [Lab area]
+			VAR itemName = [Lab focus]
+			VAR dt = EDATE ( [Lab end], -13 )
+			RETURN CALCULATE ( SELECTEDVALUE ( CPI[VALUE] ), REMOVEFILTERS ( CPI ), CPI[GEO] = loc, CPI[Products and product groups] = itemName, CPI[REF_DATE] = dt )
+		formatString: 0.0
+		displayFolder: CPI Lab\Briefing
+		lineageTag: 8517ece3-a342-5842-9e4c-064928d23a29
+
+	measure 'Brief indicator split' =
+			VAR loc = [Lab area]
+			VAR itemName = [Lab focus]
+			VAR dt = [Brief anchor]
+			RETURN IF ( [Lab start] < dt && dt < [Lab end], CALCULATE ( SELECTEDVALUE ( CPI[VALUE] ), REMOVEFILTERS ( CPI ), CPI[GEO] = loc, CPI[Products and product groups] = itemName, CPI[REF_DATE] = dt ) )
+		formatString: 0.0
+		displayFolder: CPI Lab\Briefing
+		lineageTag: 002c1019-9984-5772-95d2-ab215ee00bda
+
+	measure 'Brief indicator monthly' =
+			VAR a = [Focus final]
+			VAR b = [Brief indicator lag 1]
+			RETURN IF ( [Lab months] > 0, IF ( NOT ISBLANK ( a ) && b > 0, DIVIDE ( a - b, b ) ) )
+		formatString: +0.00%;−0.00%;0.00%
+		displayFolder: CPI Lab\Briefing
+		lineageTag: 5a9fc8b7-13f1-59cc-927c-66569b5f19d8
+
+	measure 'Brief indicator annual' =
+			VAR a = [Focus final]
+			VAR b = [Brief indicator lag 12]
+			RETURN IF ( [Lab months] > 0, IF ( NOT ISBLANK ( a ) && b > 0, DIVIDE ( a - b, b ) ) )
+		formatString: +0.00%;−0.00%;0.00%
+		displayFolder: CPI Lab\Briefing
+		lineageTag: 8786210c-412a-5ab9-9c7b-dd6db3439b53
+
+	measure 'Brief indicator previous' =
+			VAR a = [Brief indicator lag 1]
+			VAR b = [Brief indicator lag 13]
+			RETURN IF ( [Lab months] > 0, IF ( NOT ISBLANK ( a ) && b > 0, DIVIDE ( a - b, b ) ) )
+		formatString: +0.00%;−0.00%;0.00%
+		displayFolder: CPI Lab\Briefing
+		lineageTag: 5108b5b3-8297-5ff9-94a5-66ad53138b98
+
+	measure 'Brief indicator line' =
+			VAR loc = [Lab area]
+			VAR itemName = [Lab focus]
+			VAR dt = SELECTEDVALUE ( CPI[REF_DATE] )
+			RETURN IF ( NOT ISBLANK ( dt ) && dt >= [Lab start] && dt <= [Lab end] && [Lab months] > 0,
+			    VAR prevDt = EDATE ( dt, -12 )
+			    VAR a = CALCULATE ( SELECTEDVALUE ( CPI[VALUE] ), REMOVEFILTERS ( CPI ), CPI[GEO] = loc, CPI[Products and product groups] = itemName, CPI[REF_DATE] = dt )
+			    VAR b = CALCULATE ( SELECTEDVALUE ( CPI[VALUE] ), REMOVEFILTERS ( CPI ), CPI[GEO] = loc, CPI[Products and product groups] = itemName, CPI[REF_DATE] = prevDt )
+			    RETURN IF ( NOT ISBLANK ( a ) && b > 0, DIVIDE ( a - b, b ) ) )
+		formatString: 0.0%;−0.0%;0.0%
+		displayFolder: CPI Lab\Briefing
+		lineageTag: 24b51640-b3ba-5230-9934-9c078ab0a0e3
+
+	measure 'Brief benchmark lag 1' =
+			VAR loc = [Lab area]
+			VAR itemName = [Lab peer]
+			VAR dt = EDATE ( [Lab end], -1 )
+			RETURN CALCULATE ( SELECTEDVALUE ( CPI[VALUE] ), REMOVEFILTERS ( CPI ), CPI[GEO] = loc, CPI[Products and product groups] = itemName, CPI[REF_DATE] = dt )
+		formatString: 0.0
+		displayFolder: CPI Lab\Briefing
+		lineageTag: 2768346c-0aaf-5ea1-a83a-de434f95842e
+
+	measure 'Brief benchmark lag 12' =
+			VAR loc = [Lab area]
+			VAR itemName = [Lab peer]
+			VAR dt = EDATE ( [Lab end], -12 )
+			RETURN CALCULATE ( SELECTEDVALUE ( CPI[VALUE] ), REMOVEFILTERS ( CPI ), CPI[GEO] = loc, CPI[Products and product groups] = itemName, CPI[REF_DATE] = dt )
+		formatString: 0.0
+		displayFolder: CPI Lab\Briefing
+		lineageTag: 18673f70-6718-54cf-a1ac-4c48c8a9933f
+
+	measure 'Brief benchmark lag 13' =
+			VAR loc = [Lab area]
+			VAR itemName = [Lab peer]
+			VAR dt = EDATE ( [Lab end], -13 )
+			RETURN CALCULATE ( SELECTEDVALUE ( CPI[VALUE] ), REMOVEFILTERS ( CPI ), CPI[GEO] = loc, CPI[Products and product groups] = itemName, CPI[REF_DATE] = dt )
+		formatString: 0.0
+		displayFolder: CPI Lab\Briefing
+		lineageTag: e0d3dda5-957f-557b-96bb-4194ad4da7ad
+
+	measure 'Brief benchmark split' =
+			VAR loc = [Lab area]
+			VAR itemName = [Lab peer]
+			VAR dt = [Brief anchor]
+			RETURN IF ( [Lab start] < dt && dt < [Lab end], CALCULATE ( SELECTEDVALUE ( CPI[VALUE] ), REMOVEFILTERS ( CPI ), CPI[GEO] = loc, CPI[Products and product groups] = itemName, CPI[REF_DATE] = dt ) )
+		formatString: 0.0
+		displayFolder: CPI Lab\Briefing
+		lineageTag: 05d71fc1-1a3b-506b-8b3d-1f068ca173c6
+
+	measure 'Brief benchmark monthly' =
+			VAR a = [Peer final]
+			VAR b = [Brief benchmark lag 1]
+			RETURN IF ( [Lab months] > 0, IF ( NOT ISBLANK ( a ) && b > 0, DIVIDE ( a - b, b ) ) )
+		formatString: +0.00%;−0.00%;0.00%
+		displayFolder: CPI Lab\Briefing
+		lineageTag: d9576fa3-c0e3-525b-94aa-b0d13b25e0bb
+
+	measure 'Brief benchmark annual' =
+			VAR a = [Peer final]
+			VAR b = [Brief benchmark lag 12]
+			RETURN IF ( [Lab months] > 0, IF ( NOT ISBLANK ( a ) && b > 0, DIVIDE ( a - b, b ) ) )
+		formatString: +0.00%;−0.00%;0.00%
+		displayFolder: CPI Lab\Briefing
+		lineageTag: 8553ef95-00f3-5b38-8dd0-faec727fec5b
+
+	measure 'Brief benchmark previous' =
+			VAR a = [Brief benchmark lag 1]
+			VAR b = [Brief benchmark lag 13]
+			RETURN IF ( [Lab months] > 0, IF ( NOT ISBLANK ( a ) && b > 0, DIVIDE ( a - b, b ) ) )
+		formatString: +0.00%;−0.00%;0.00%
+		displayFolder: CPI Lab\Briefing
+		lineageTag: 6cd5f316-b91e-541d-9f70-6dbdb11b9f27
+
+	measure 'Brief benchmark line' =
+			VAR loc = [Lab area]
+			VAR itemName = [Lab peer]
+			VAR dt = SELECTEDVALUE ( CPI[REF_DATE] )
+			RETURN IF ( NOT ISBLANK ( dt ) && dt >= [Lab start] && dt <= [Lab end] && [Lab months] > 0,
+			    VAR prevDt = EDATE ( dt, -12 )
+			    VAR a = CALCULATE ( SELECTEDVALUE ( CPI[VALUE] ), REMOVEFILTERS ( CPI ), CPI[GEO] = loc, CPI[Products and product groups] = itemName, CPI[REF_DATE] = dt )
+			    VAR b = CALCULATE ( SELECTEDVALUE ( CPI[VALUE] ), REMOVEFILTERS ( CPI ), CPI[GEO] = loc, CPI[Products and product groups] = itemName, CPI[REF_DATE] = prevDt )
+			    RETURN IF ( NOT ISBLANK ( a ) && b > 0, DIVIDE ( a - b, b ) ) )
+		formatString: 0.0%;−0.0%;0.0%
+		displayFolder: CPI Lab\Briefing
+		lineageTag: 23446958-9fbd-5e66-920d-2022e336a666
+
+	measure 'Brief split index' =
+			IF ( SELECTEDVALUE ( 'Lab rows'[Role] ) = "1   Indicator", [Brief indicator split], [Brief benchmark split] )
+		formatString: 0.0
+		displayFolder: CPI Lab\Briefing
+		lineageTag: e4a30f72-774b-5235-91c2-1dc0b4036aca
+
+	measure 'Brief momentum' =
+			VAR a = [Brief indicator annual]
+			VAR b = [Brief indicator previous]
+			RETURN IF ( NOT ISBLANK ( a ) && NOT ISBLANK ( b ), 100 * ( a - b ) )
+		formatString: +0.00" pp";−0.00" pp";0.00" pp"
+		displayFolder: CPI Lab\Briefing
+		lineageTag: 76430886-8326-51c0-8543-71f03fa269f3
+
+	measure 'Brief gap' =
+			VAR a = [Brief indicator annual]
+			VAR b = [Brief benchmark annual]
+			RETURN IF ( NOT ISBLANK ( a ) && NOT ISBLANK ( b ), 100 * ( a - b ) )
+		formatString: +0.00" pp";−0.00" pp";0.00" pp"
+		displayFolder: CPI Lab\Briefing
+		lineageTag: a9f1cfc5-5bb2-5994-b95e-d3457527401e
+
+	measure 'Brief lead' =
+			VAR a = [Brief indicator monthly]
+			VAR b = [Brief indicator annual]
+			VAR prev = [Brief indicator previous]
+			VAR diff = ROUND ( [Brief momentum], 2 )
+			VAR latestMonth = FORMAT ( [Lab end], "MMMM yyyy" )
+			RETURN IF ( NOT ISBLANK ( [Focus final] ),
+			    "In " & latestMonth & ", the " & [Brief name] & " in " & [Lab area] & " " &
+			    IF ( ISBLANK ( a ), "stood at " & FORMAT ( [Focus final], "0.0" ), IF ( a = 0, "was unchanged", IF ( a < 0, "fell ", "rose " ) & IF ( ABS ( a ) < 0.0005, "by less than 0.1%", FORMAT ( ABS ( a ), "0.0%" ) ) ) & " from " & FORMAT ( EDATE ( [Lab end], -1 ), "MMMM yyyy" ) ) & ". " &
+			    IF ( ISBLANK ( b ), "A year-over-year rate is unavailable.",
+			        IF ( ISBLANK ( prev ), "The year-over-year rate was " & FORMAT ( b, "0.00%" ) & ".",
+			            IF ( diff = 0, "The year-over-year rate held at " & FORMAT ( b, "0.00%" ) & ".",
+			                "The year-over-year rate " & IF ( diff < 0, "fell", "rose" ) & " from " & FORMAT ( prev, "0.00%" ) & " to " & FORMAT ( b, "0.00%" ) & "." ) ) ) )
+		displayFolder: CPI Lab\Briefing
+		lineageTag: beadee88-f745-5f20-b53e-e441956372cf
+
+	measure 'Brief comparison' =
+			VAR b = [Brief benchmark annual]
+			VAR gap = ROUND ( [Brief gap], 2 )
+			RETURN IF ( [Lab focus] <> [Lab peer] && NOT ISBLANK ( [Brief gap] ),
+			    IF ( gap = 0, "The annual rate matched the " & [Brief ref] & " rate.",
+			        "That was " & FORMAT ( ABS ( gap ), "0.00" ) & IF ( ABS ( gap ) = 1, " percentage point ", " percentage points " ) &
+			        IF ( gap < 0, "below", "above" ) & " the " & [Brief ref] & " rate of " & FORMAT ( b, "0.00%" ) & "." ) )
+		displayFolder: CPI Lab\Briefing
+		lineageTag: 3fea616d-eed4-55cc-bee7-dd838a826f6a
+
+	measure 'Brief span' =
+			VAR a = [Focus growth]
+			VAR b = [Peer growth]
+			VAR c = [Focus annualized]
+			RETURN IF ( NOT ISBLANK ( a ),
+			    "From " & FORMAT ( [Lab start], "MMMM yyyy" ) & " to " & FORMAT ( [Lab end], "MMMM yyyy" ) & ", the " & [Brief name] & " " & IF ( a = 0, "was unchanged", IF ( a < 0, "fell ", "rose " ) & IF ( ABS ( a ) < 0.0005, "by less than 0.1%", FORMAT ( ABS ( a ), "0.0%" ) ) ) &
+			    IF ( [Lab months] > 12 && a <> 0, " (" & FORMAT ( c, "+0.00%;−0.00%;0.00%" ) & " annualized)", "" ) &
+			    IF ( [Lab focus] = [Lab peer], ".", IF ( ISBLANK ( b ), ". The benchmark is missing an endpoint.", ", while the " & [Brief ref] & " " & IF ( b = 0, "was unchanged", IF ( b < 0, "fell ", "rose " ) & IF ( ABS ( b ) < 0.0005, "by less than 0.1%", FORMAT ( ABS ( b ), "0.0%" ) ) ) & "." ) ) )
+		displayFolder: CPI Lab\Briefing
+		lineageTag: 17536609-43e2-5cbe-b03f-b9df213e2360
+
+	measure 'Brief history' =
+			VAR loc = [Lab area]
+			VAR itemName = [Lab focus]
+			VAR d1 = [Lab start]
+			VAR d2 = [Lab end]
+			VAR seriesRows =
+			    CALCULATETABLE (
+			        SELECTCOLUMNS ( CPI, "@monthDate", CPI[REF_DATE], "@idx", CPI[VALUE] ),
+			        REMOVEFILTERS ( CPI ), CPI[GEO] = loc, CPI[Products and product groups] = itemName,
+			        CPI[REF_DATE] >= d1 && CPI[REF_DATE] <= d2, NOT ISBLANK ( CPI[VALUE] )
+			    )
+			VAR n = COUNTROWS ( seriesRows )
+			VAR lowVal = MINX ( seriesRows, [@idx] )
+			VAR highVal = MAXX ( seriesRows, [@idx] )
+			VAR lowDt = MINX ( FILTER ( seriesRows, [@idx] = lowVal ), [@monthDate] )
+			VAR highDt = MINX ( FILTER ( seriesRows, [@idx] = highVal ), [@monthDate] )
+			VAR loCount = COUNTROWS ( FILTER ( seriesRows, [@idx] = lowVal ) )
+			VAR hiCount = COUNTROWS ( FILTER ( seriesRows, [@idx] = highVal ) )
+			VAR loEnd = MAXX ( FILTER ( seriesRows, [@idx] = lowVal ), [@monthDate] )
+			VAR hiEnd = MAXX ( FILTER ( seriesRows, [@idx] = highVal ), [@monthDate] )
+			VAR loLabel = SWITCH ( TRUE (),
+			    loCount = 1, " in " & FORMAT ( lowDt, "MMMM yyyy" ),
+			    loCount = 2, " in " & FORMAT ( lowDt, IF ( YEAR ( lowDt ) = YEAR ( loEnd ), "MMMM", "MMMM yyyy" ) ) & " and " & FORMAT ( loEnd, "MMMM yyyy" ),
+			    " in " & loCount & " months, first in " & FORMAT ( lowDt, "MMMM yyyy" ) )
+			VAR hiLabel = SWITCH ( TRUE (),
+			    hiCount = 1, " in " & FORMAT ( highDt, "MMMM yyyy" ),
+			    hiCount = 2, " in " & FORMAT ( highDt, IF ( YEAR ( highDt ) = YEAR ( hiEnd ), "MMMM", "MMMM yyyy" ) ) & " and " & FORMAT ( hiEnd, "MMMM yyyy" ),
+			    " in " & hiCount & " months, first in " & FORMAT ( highDt, "MMMM yyyy" ) )
+			RETURN IF ( [Lab months] > 0 && NOT ISBLANK ( [Focus growth] ),
+			    IF ( n <> [Lab months] + 1, "The series has gaps. Highs, lows and monthly extremes are omitted.",
+			        IF ( highVal = lowVal, "The index stayed at " & FORMAT ( lowVal, "0.0" ) & " throughout the period.",
+			            "The index peaked at " & FORMAT ( highVal, "0.0" ) & hiLabel & ". It reached a low of " & FORMAT ( lowVal, "0.0" ) & loLabel & "." ) ) )
+		displayFolder: CPI Lab\Briefing
+		lineageTag: 8bbf469c-8532-547f-8d47-1264a65aff0c
+
+	measure 'Brief move' =
+			VAR loc = [Lab area]
+			VAR itemName = [Lab focus]
+			VAR d1 = [Lab start]
+			VAR d2 = [Lab end]
+			VAR seriesRows =
+			    CALCULATETABLE (
+			        SELECTCOLUMNS ( CPI, "@monthDate", CPI[REF_DATE], "@idx", CPI[VALUE] ),
+			        REMOVEFILTERS ( CPI ), CPI[GEO] = loc, CPI[Products and product groups] = itemName,
+			        CPI[REF_DATE] >= d1 && CPI[REF_DATE] <= d2, NOT ISBLANK ( CPI[VALUE] )
+			    )
+			RETURN IF ( [Lab months] > 1 && COUNTROWS ( seriesRows ) = [Lab months] + 1,
+			    VAR moves = ADDCOLUMNS ( FILTER ( seriesRows, [@monthDate] > d1 ), "@move",
+			        VAR priorDt = EDATE ( [@monthDate], -1 )
+			        VAR a = [@idx]
+			        VAR b = MAXX ( FILTER ( seriesRows, [@monthDate] = priorDt ), [@idx] )
+			        RETURN IF ( b > 0, ROUND ( DIVIDE ( a - b, b ), 10 ) ) )
+			    VAR worst = MINX ( moves, [@move] )
+			    VAR datesHit = FILTER ( moves, [@move] = worst )
+			    VAR worstDt = MINX ( datesHit, [@monthDate] )
+			    RETURN IF ( worst < 0,
+			        "The largest monthly decline was " & FORMAT ( ABS ( worst ), "0.00%" ) &
+			        IF ( COUNTROWS ( datesHit ) > 1, ", first recorded in ", " in " ) & FORMAT ( worstDt, "MMMM yyyy" ) & ".",
+			        IF ( MAXX ( moves, [@move] ) > 0, "There were no monthly declines in this period." ) ) )
+		displayFolder: CPI Lab\Briefing
+		lineageTag: d6cc41e3-6cec-538c-a85c-7da63ea9de27
+
+	measure 'Brief split text' =
+			VAR d = [Brief anchor]
+			VAR a = [Focus initial]
+			VAR b = [Brief indicator split]
+			VAR c = [Focus final]
+			VAR net = ROUND ( c - a, 6 )
+			VAR afterMove = ROUND ( c - b, 6 )
+			VAR share = DIVIDE ( afterMove, net )
+			VAR milestoneName = IF ( [Lab focus] = "Child care services" && [Lab area] = "Canada",
+			    SWITCH ( d, DATE ( 2021, 4, 1 ), " (federal budget)", DATE ( 2021, 7, 1 ), " (B.C. agreement)", DATE ( 2022, 3, 1 ), " (Ontario agreement)", "" ), "" )
+			VAR labelDate = FORMAT ( d, "MMMM yyyy" ) & milestoneName
+			RETURN IF ( [Lab start] < d && d < [Lab end] && NOT ISBLANK ( [Focus growth] ) && NOT ISBLANK ( b ),
+			    "From " & labelDate & " to " & FORMAT ( [Lab end], "MMMM yyyy" ) & ", the index " &
+			    IF ( afterMove = 0, "was unchanged on net.",
+			        IF ( afterMove < 0, "fell ", "rose " ) & FORMAT ( ABS ( afterMove ), "0.0" ) & IF ( ABS ( afterMove ) = 1, " index point", " index points" ) &
+			        SWITCH ( TRUE (), net = 0, ", reversing the earlier change.",
+			            share < 0, ", partly reversing the earlier change.",
+			            share > 1, ". This exceeded the net change since " & FORMAT ( [Lab start], "MMMM yyyy" ) & " because the index had initially " & IF ( net < 0, "risen ", "fallen " ) & FORMAT ( ABS ( b - a ), "0.0" ) & " points.",
+			            ", accounting for " & FORMAT ( share, "0.0%" ) & " of the net " & IF ( net < 0, "decline", "increase" ) & " since " & FORMAT ( [Lab start], "MMMM yyyy" ) & "." ) ) )
+		displayFolder: CPI Lab\Briefing
+		lineageTag: 12727036-06fb-5d65-870c-ed44a5a36803
+
+	measure 'Brief anchor status' =
+			VAR d = [Brief anchor]
+			RETURN SWITCH ( TRUE (), [Lab months] <= 0, "The end month must follow the start month.",
+			    d <= [Lab start] || d >= [Lab end], "Choose a split month inside the period for the timing breakdown.",
+			    ISBLANK ( [Brief indicator split] ), "Indicator unavailable in the split month.",
+			    "The split uses index points and describes timing only." )
+		displayFolder: CPI Lab\Briefing
+		lineageTag: c4938728-5616-551d-9cf2-865ecc73c8f0
+
+	measure 'Brief source' =
+			"Source: Statistics Canada, table 18-10-0004-01. Monthly, not seasonally adjusted." &
+			IF ( [Lab focus] = "Child care services" && [Lab peer] = "All-items" && [Lab area] = "Canada", " Vectors v41691073 and v41690973.", "" )
+		displayFolder: CPI Lab\Briefing
+		lineageTag: 7dcbd7b6-92c2-564d-87a7-86d1191bc7d6
+
+	measure 'Brief note' =
+			VAR br = UNICHAR ( 10 ) & UNICHAR ( 10 )
+			VAR paragraph1 = [Brief lead] & IF ( NOT ISBLANK ( [Brief comparison] ), " " & [Brief comparison] )
+			VAR paragraph2 = IF ( [Lab months] = 12 && NOT ISBLANK ( [Brief gap] ), BLANK (), [Brief span] )
+			VAR paragraph3 = [Brief history] & IF ( NOT ISBLANK ( [Brief move] ), " " & [Brief move] )
+			VAR paragraph4 = [Brief split text]
+			RETURN SWITCH ( TRUE (),
+			    [Lab months] <= 0, "Select a start month earlier than the end month.",
+			    ISBLANK ( [Focus final] ), "No " & [Lab focus] & " index is available for " & [Lab area] & " in " & FORMAT ( [Lab end], "MMMM yyyy" ) & ". Try another geography, indicator or end month.",
+			    ISBLANK ( [Focus initial] ), paragraph1 & br & "The start index is missing. Choose a different start month to compare the full period." & br & [Brief source],
+			    paragraph1 & IF ( NOT ISBLANK ( paragraph2 ), br & paragraph2 ) & br & paragraph3 & IF ( NOT ISBLANK ( paragraph4 ), br & paragraph4 ) & br & [Brief source] )
+		displayFolder: CPI Lab\Briefing
+		lineageTag: a3b93d0e-cadb-5aab-a190-2c4da73acace
+
+	measure 'Brief summary' =
+			VAR a = [Focus growth]
+			VAR b = [Peer growth]
+			RETURN SWITCH ( TRUE (), [Lab months] <= 0, "Choose a start month before the end month.",
+			    ISBLANK ( a ), "Indicator unavailable at one or both endpoints. Try a different location or period.",
+			    "In " & [Lab area] & ", the " & [Brief name] & " " & IF ( a = 0, "was unchanged", IF ( a < 0, "fell ", "rose " ) & IF ( ABS ( a ) < 0.0005, "by less than 0.1%", FORMAT ( ABS ( a ), "0.0%" ) ) ) &
+			    " from " & FORMAT ( [Lab start], "MMM yyyy" ) & " to " & FORMAT ( [Lab end], "MMM yyyy" ) &
+			    IF ( [Lab focus] = [Lab peer], ".", IF ( ISBLANK ( b ), ". Benchmark unavailable.", ", while the " & [Brief ref] & " " & IF ( b = 0, "was unchanged", IF ( b < 0, "fell ", "rose " ) & IF ( ABS ( b ) < 0.0005, "by less than 0.1%", FORMAT ( ABS ( b ), "0.0%" ) ) ) & "." ) ) )
+		displayFolder: CPI Lab\Briefing
+		lineageTag: e34b5c9b-9c74-5612-8c02-dd9b592cd163
+
 	column REF_DATE
 		dataType: dateTime
 		formatString: Long Date

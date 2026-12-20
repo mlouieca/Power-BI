@@ -79,6 +79,21 @@
               "queryRef": "MPR Inflation.Revision in pp",
               "nativeQueryRef": "Revision in pp",
               "displayName": "Rev. (pp)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CPI"
+                    }
+                  },
+                  "Property": "Lab published CPI"
+                }
+              },
+              "queryRef": "CPI.Lab published CPI",
+              "nativeQueryRef": "Lab published CPI",
+              "displayName": "Actual"
             }
           ]
         }
@@ -121,7 +136,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "98D"
+                  "Value": "82D"
                 }
               }
             }
@@ -135,7 +150,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "96D"
+                  "Value": "77D"
                 }
               }
             }
@@ -149,7 +164,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "82D"
+                  "Value": "59D"
                 }
               }
             }
@@ -163,13 +178,27 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "100D"
+                  "Value": "86D"
                 }
               }
             }
           },
           "selector": {
             "metadata": "MPR Inflation.Revision in pp"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "69D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "CPI.Lab published CPI"
           }
         }
       ],
@@ -199,7 +228,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9D"
                 }
               }
             },

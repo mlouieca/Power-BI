@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Bank of Canada   /   Monetary Policy Report     ",
+                    "value": "CPI actuals    /    ",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "11pt",
@@ -27,7 +27,7 @@
                     }
                   },
                   {
-                    "value": "Quarterly and Q4 outlook show year-over-year growth. World GDP is annual. Revisions are in percentage points.",
+                    "value": "Full periods only, using StatCan monthly averages. Quarterly and Q4 rates are year over year. World GDP is annual. Revisions in pp.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10pt",

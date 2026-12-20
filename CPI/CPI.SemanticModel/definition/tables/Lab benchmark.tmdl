@@ -1,0 +1,13 @@
+table 'Lab benchmark'
+	lineageTag: 126a87ea-623e-5f7f-b3dd-58b9c976939b
+
+	column Benchmark
+		lineageTag: fed30c54-69ba-5e36-89bf-f7c9455de8b1
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Benchmark]
+
+	partition 'Lab benchmark' = calculated
+		mode: import
+		source = DISTINCT ( SELECTCOLUMNS ( CPI, "Benchmark", CPI[Products and product groups] ) )
+

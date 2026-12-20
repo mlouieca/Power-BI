@@ -1,0 +1,19 @@
+table 'Lab milestone'
+	lineageTag: af97c30e-9d7d-50cd-bbcb-28182b580dae
+
+	column 'Month'
+		lineageTag: ac8d4c74-06c6-569e-8b53-dc142be70e5e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month]
+
+	column 'MonthKey'
+		lineageTag: 51663482-1782-59a1-98cc-1052aeb1e62d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MonthKey]
+
+	partition 'Lab milestone' = calculated
+		mode: import
+		source =
+			DISTINCT ( SELECTCOLUMNS ( CPI, "Month", FORMAT ( CPI[REF_DATE], "yyyy-MM" ), "MonthKey", CPI[YearMonthKey] ) )

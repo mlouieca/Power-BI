@@ -1,0 +1,13 @@
+table 'Lab window'
+	lineageTag: 8b6f73d9-f7c8-594f-adb6-5b9f10de9557
+
+	column Range
+		lineageTag: 1aeb3819-2641-5fc6-8f89-6d493c9150fc
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Range]
+
+	partition 'Lab window' = calculated
+		mode: import
+		source = DATATABLE ( "Range", STRING, { { "Custom" }, { "1 year" }, { "3 years" }, { "5 years" }, { "Since Jan 2019" }, { "Since Mar 2021" } } )
+
