@@ -1,0 +1,19 @@
+table 'Refresh log'
+	lineageTag: aac60464-a449-40be-a8e0-f76144dbee09
+
+	measure 'Status Compare months' =
+			VAR Stamp = MAX ( 'Refresh log'[Captured UTC] )
+			VAR Detail = CALCULATE ( ( "Latest available   " & MAXX ( FILTER ( ALL ( 'Compare end' ), 'Compare end'[Period] <> "Latest" ), 'Compare end'[Period] ) ), REMOVEFILTERS () )
+			RETURN Detail & "     |     " & IF ( ISBLANK ( Stamp ), "Refresh required", "Model refreshed   " & FORMAT ( Stamp, "dd MMM yyyy  HH:mm" ) & " UTC" )
+		lineageTag: f2ff4036-6be8-482f-958d-075c36efdad5
+
+	column 'Captured UTC'
+		dataType: dateTime
+		isHidden
+		lineageTag: 80e8d185-8f8c-41bd-b07f-17ee8a92f041
+		summarizeBy: none
+		sourceColumn: Captured UTC
+
+	partition 'Refresh log' = m
+		mode: import
+		source = #table(type table [Captured UTC = datetime], {{DateTimeZone.RemoveZone(DateTimeZone.FixedUtcNow())}})

@@ -5,7 +5,7 @@
     "x": 552,
     "y": 18,
     "z": 2,
-    "height": 676,
+    "height": 650,
     "width": 704,
     "tabOrder": 1
   },
@@ -19,9 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "DATA SOURCES",
+                    "value": "STATISTICS CANADA TABLES",
                     "textStyle": {
-                      "fontWeight": "bold"
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "14pt",
+                      "color": "#00786B"
                     }
                   }
                 ]
@@ -29,18 +31,12 @@
               {
                 "textRuns": [
                   {
-                    "value": "Statistics Canada (www150.statcan.gc.ca) — CSV table downloads",
-                    "textStyle": {},
-                    "url": "https://www150.statcan.gc.ca/"
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "13-10-0418 Fertility (annual) — Population",
-                    "textStyle": {},
-                    "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1310041801"
+                    "value": "13-10-0418 Fertility (annual)",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "color": "#253F55"
+                    }
                   }
                 ]
               },
@@ -48,8 +44,11 @@
                 "textRuns": [
                   {
                     "value": "14-10-0062 Gender wage gap — LFS Annual, ECE",
-                    "textStyle": {},
-                    "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410006201"
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "color": "#253F55"
+                    }
                   }
                 ]
               },
@@ -57,68 +56,47 @@
                 "textRuns": [
                   {
                     "value": "14-10-0194 Work absence — LFS Annual",
-                    "textStyle": {},
-                    "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410019401"
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "color": "#253F55"
+                    }
                   }
                 ]
               },
               {
                 "textRuns": [
                   {
-                    "value": "14-10-0201",
-                    "textStyle": {},
-                    "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410020101"
-                  },
-                  {
-                    "value": " / "
-                  },
-                  {
-                    "value": "14-10-0202",
-                    "textStyle": {},
-                    "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410020201"
-                  },
-                  {
-                    "value": " Employment (SEPH monthly / annual)"
+                    "value": "14-10-0201 / 14-10-0202 Employment (SEPH monthly / annual)",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "color": "#253F55"
+                    }
                   }
                 ]
               },
               {
                 "textRuns": [
                   {
-                    "value": "14-10-0203",
-                    "textStyle": {},
-                    "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410020301"
-                  },
-                  {
-                    "value": " / "
-                  },
-                  {
-                    "value": "14-10-0204",
-                    "textStyle": {},
-                    "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410020401"
-                  },
-                  {
-                    "value": " Weekly earnings (SEPH monthly / annual)"
+                    "value": "14-10-0203 / 14-10-0204 Weekly earnings (SEPH monthly / annual)",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "color": "#253F55"
+                    }
                   }
                 ]
               },
               {
                 "textRuns": [
                   {
-                    "value": "14-10-0205",
-                    "textStyle": {},
-                    "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410020501"
-                  },
-                  {
-                    "value": " / "
-                  },
-                  {
-                    "value": "14-10-0206",
-                    "textStyle": {},
-                    "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410020601"
-                  },
-                  {
-                    "value": " Hourly earnings (SEPH monthly / annual)"
+                    "value": "14-10-0205 / 14-10-0206 Hourly earnings (SEPH monthly / annual)",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "color": "#253F55"
+                    }
                   }
                 ]
               },
@@ -126,8 +104,11 @@
                 "textRuns": [
                   {
                     "value": "14-10-0287 Labour force headline (monthly) — LFS Monthly, ECE",
-                    "textStyle": {},
-                    "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410028701"
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "color": "#253F55"
+                    }
                   }
                 ]
               },
@@ -135,28 +116,23 @@
                 "textRuns": [
                   {
                     "value": "14-10-0327 Labour force headline (annual) — LFS Annual",
-                    "textStyle": {},
-                    "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410032701"
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "color": "#253F55"
+                    }
                   }
                 ]
               },
               {
                 "textRuns": [
                   {
-                    "value": "14-10-0396",
-                    "textStyle": {},
-                    "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410039601"
-                  },
-                  {
-                    "value": " / "
-                  },
-                  {
-                    "value": "14-10-0397",
-                    "textStyle": {},
-                    "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410039701"
-                  },
-                  {
-                    "value": " Family structure (annual / monthly) — LFS, USA comparison"
+                    "value": "14-10-0396 / 14-10-0397 Family structure (annual / monthly) — LFS, USA comparison",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "color": "#253F55"
+                    }
                   }
                 ]
               },
@@ -164,8 +140,11 @@
                 "textRuns": [
                   {
                     "value": "14-10-0417 Annual LFS wage — ECE",
-                    "textStyle": {},
-                    "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410041701"
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "color": "#253F55"
+                    }
                   }
                 ]
               },
@@ -173,28 +152,23 @@
                 "textRuns": [
                   {
                     "value": "14-10-0421 Labour force by occupation — JVWS",
-                    "textStyle": {},
-                    "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410042101"
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "color": "#253F55"
+                    }
                   }
                 ]
               },
               {
                 "textRuns": [
                   {
-                    "value": "14-10-0443",
-                    "textStyle": {},
-                    "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410044301"
-                  },
-                  {
-                    "value": " / "
-                  },
-                  {
-                    "value": "14-10-0444",
-                    "textStyle": {},
-                    "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410044401"
-                  },
-                  {
-                    "value": " Job vacancy characteristics and offered wages — JVWS"
+                    "value": "14-10-0443 / 14-10-0444 Job vacancy characteristics and offered wages — JVWS",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "color": "#253F55"
+                    }
                   }
                 ]
               },
@@ -202,8 +176,11 @@
                 "textRuns": [
                   {
                     "value": "17-10-0005 Population by age and gender (annual)",
-                    "textStyle": {},
-                    "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710000501"
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "color": "#253F55"
+                    }
                   }
                 ]
               },
@@ -211,8 +188,11 @@
                 "textRuns": [
                   {
                     "value": "17-10-0009 Population (quarterly)",
-                    "textStyle": {},
-                    "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710000901"
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "color": "#253F55"
+                    }
                   }
                 ]
               },
@@ -220,48 +200,35 @@
                 "textRuns": [
                   {
                     "value": "17-10-0040 Population estimates",
-                    "textStyle": {},
-                    "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710004001"
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "color": "#253F55"
+                    }
                   }
                 ]
               },
               {
                 "textRuns": [
                   {
-                    "value": "17-10-0057",
-                    "textStyle": {},
-                    "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710005701"
-                  },
-                  {
-                    "value": " / "
-                  },
-                  {
-                    "value": "17-10-0058",
-                    "textStyle": {},
-                    "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710005801"
-                  },
-                  {
-                    "value": " Population projections and components"
+                    "value": "17-10-0057 / 17-10-0058 Population projections and components",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "color": "#253F55"
+                    }
                   }
                 ]
               },
               {
                 "textRuns": [
                   {
-                    "value": "18-10-0004",
-                    "textStyle": {},
-                    "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000401"
-                  },
-                  {
-                    "value": " / "
-                  },
-                  {
-                    "value": "18-10-0005",
-                    "textStyle": {},
-                    "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000501"
-                  },
-                  {
-                    "value": " Consumer Price Index (monthly / annual) — CPI, ECE, USA comparison"
+                    "value": "18-10-0004 / 18-10-0005 Consumer Price Index (monthly / annual) — CPI, ECE, USA comparison",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "color": "#253F55"
+                    }
                   }
                 ]
               },
@@ -269,61 +236,107 @@
                 "textRuns": [
                   {
                     "value": "18-10-0007 CPI weights — CPI",
-                    "textStyle": {},
-                    "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000701"
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "color": "#253F55"
+                    }
                   }
                 ]
               },
               {
                 "textRuns": [
                   {
-                    "value": "18-10-0289 Building Construction Price Index (BCPI) — CPI",
-                    "textStyle": {},
-                    "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810028901"
+                    "value": "18-10-0289 Building Construction Price Index (BCPI)",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "color": "#253F55"
+                    }
                   }
                 ]
               },
               {
                 "textRuns": [
                   {
-                    "value": "Custom LFS Data (NOC 42202 — Early childhood educators and assistants) — special StatCan custom tabulation, not publicly downloadable"
+                    "value": "",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "color": "#253F55"
+                    }
                   }
                 ]
               },
               {
                 "textRuns": [
                   {
-                    "value": ""
+                    "value": "OTHER SOURCES",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "14pt",
+                      "color": "#00786B"
+                    }
                   }
                 ]
               },
               {
                 "textRuns": [
                   {
-                    "value": "US Census Bureau (api.census.gov) — Current Population Survey API, used in USA dashboard",
-                    "textStyle": {},
-                    "url": "https://api.census.gov"
+                    "value": "Statistics Canada custom tabulations for ECEs and the 2021 Census",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "color": "#253F55"
+                    }
                   }
                 ]
               },
               {
                 "textRuns": [
                   {
-                    "value": ""
+                    "value": "U.S. Current Population Survey monthly summary file",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "color": "#253F55"
+                    }
                   }
                 ]
               },
               {
                 "textRuns": [
                   {
-                    "value": "NOTES"
+                    "value": "Bank of Canada Monetary Policy Report projections",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "color": "#253F55"
+                    }
                   }
                 ]
               },
               {
                 "textRuns": [
                   {
-                    "value": "This page is documentation only and has no live data behind it. To refresh figures in the dashboards above, open the relevant .pbip project in Power BI Desktop and refresh the model."
+                    "value": "",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "color": "#253F55"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Refresh this report for the Statistics Canada release calendar. Refresh each dashboard separately for its latest observations.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "color": "#253F55"
+                    }
                   }
                 ]
               }

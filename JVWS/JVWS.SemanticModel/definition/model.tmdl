@@ -12,9 +12,13 @@ annotation PBI_QueryOrder = ["Unzip","JVWS","JVWS Characteristics","LFS Labour F
 
 annotation PBI_ProTooling = ["DevMode"]
 
+ref table 'Refresh log'
 ref table JVWS
 ref table DateTable
 ref table 'JVWS Characteristics'
+ref table 'Compare start'
+ref table 'Compare end'
+ref table 'Compare metric'
 ref table 'LFS Labour Force Occupation'
 
 ref cultureInfo en-CA

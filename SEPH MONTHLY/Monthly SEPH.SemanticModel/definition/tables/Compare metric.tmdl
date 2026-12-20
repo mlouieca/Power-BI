@@ -1,0 +1,66 @@
+table 'Compare metric'
+	lineageTag: 2353d94c-6df8-42a1-ba3e-e84fccd10f09
+
+	measure 'Comparison window' =
+			VAR FirstPoint = SELECTEDVALUE ( 'Compare start'[Point] )
+			VAR LastPoint = SELECTEDVALUE ( 'Compare end'[Point] )
+			RETURN
+			    SWITCH ( TRUE (),
+			        ISBLANK ( FirstPoint ) || ISBLANK ( LastPoint ), "Refresh data or select both periods",
+			        LastPoint <= FirstPoint, "Choose a later end period",
+			        SELECTEDVALUE ( 'Compare start'[Period] ) & "  to  " & FORMAT ( LastPoint, "yyyy-MM" ) )
+		lineageTag: 641b8f2c-0202-40bc-b7ae-aca7ec2c404e
+
+	measure 'Comparison value' =
+			VAR MetricName = SELECTEDVALUE ( 'Compare metric'[Indicator] )
+			RETURN
+			    SWITCH ( MetricName,
+			            "Payroll employment", [Child Care Payroll Employment],
+			            "Hourly earnings ($)", [Child Care Avg Hourly Earnings],
+			            "Weekly earnings ($)", [Child Care Avg Weekly Earnings]
+			    )
+		lineageTag: 01dd9230-d045-4839-8357-796dcd704210
+
+	measure 'Period start value' =
+			VAR FirstPoint = SELECTEDVALUE ( 'Compare start'[Point] )
+			VAR LastPoint = SELECTEDVALUE ( 'Compare end'[Point] )
+			RETURN
+			    IF ( NOT ISBLANK ( FirstPoint ) && LastPoint > FirstPoint,
+			        CALCULATE ( [Comparison value], 'Date'[Date] = FirstPoint )
+			    )
+		formatString: #,0.00
+		lineageTag: 54b94d6e-bd27-4b60-be29-8ed0ddc9ee6c
+
+	measure 'Period end value' =
+			VAR FirstPoint = SELECTEDVALUE ( 'Compare start'[Point] )
+			VAR LastPoint = SELECTEDVALUE ( 'Compare end'[Point] )
+			RETURN
+			    IF ( NOT ISBLANK ( FirstPoint ) && LastPoint > FirstPoint,
+			        CALCULATE ( [Comparison value], 'Date'[Date] = LastPoint )
+			    )
+		formatString: #,0.00
+		lineageTag: df9d6f11-5bba-4f58-ac67-05b1a21528f3
+
+	measure 'Endpoint change' =
+			VAR Initial = [Period start value]
+			VAR FinalValue = [Period end value]
+			RETURN
+			    IF ( NOT ISBLANK ( Initial ) && NOT ISBLANK ( FinalValue ), FinalValue - Initial )
+		formatString: +#,0.00;-#,0.00;#,0.00
+		lineageTag: b3005420-72b2-47f1-bfa2-d4134210ff56
+
+	measure 'Endpoint growth' =
+			DIVIDE ( [Endpoint change], [Period start value] )
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: dfb23fa6-87b5-4d6f-8be6-0233adbb8f85
+
+	column Indicator
+		lineageTag: 6f51765f-76ee-466f-a825-2458630146eb
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Indicator]
+
+	partition 'Compare metric' = calculated
+		mode: import
+		source =
+				DATATABLE ( "Indicator", STRING, { { "Payroll employment" }, { "Hourly earnings ($)" }, { "Weekly earnings ($)" } } )

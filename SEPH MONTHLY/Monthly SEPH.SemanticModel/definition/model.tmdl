@@ -12,10 +12,14 @@ annotation PBI_QueryOrder = ["SEPH Employment","SEPH Weekly Earnings","SEPH Hour
 
 annotation PBI_ProTooling = ["DevMode"]
 
+ref table 'Refresh log'
 ref table 'SEPH Hourly Earnings'
 ref table 'SEPH Employment'
 ref table 'SEPH Weekly Earnings'
 ref table Date
+ref table 'Compare start'
+ref table 'Compare end'
+ref table 'Compare metric'
 ref table Geography
 
 ref cultureInfo en-US

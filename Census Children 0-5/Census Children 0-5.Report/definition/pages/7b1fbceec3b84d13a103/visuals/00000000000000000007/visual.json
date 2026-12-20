@@ -3,10 +3,10 @@
   "name": "00000000000000000007",
   "position": {
     "x": 24,
-    "y": 18,
+    "y": 10,
     "z": 1007,
-    "height": 44,
-    "width": 480,
+    "height": 46,
+    "width": 1232,
     "tabOrder": 1007
   },
   "visual": {
@@ -19,11 +19,19 @@
               {
                 "textRuns": [
                   {
-                    "value": "Scale vs Intensity",
+                    "value": "CENSUS 2021     ",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "24pt",
-                      "color": "#1F2933"
+                      "fontSize": "13pt",
+                      "color": "#00786B"
+                    }
+                  },
+                  {
+                    "value": "Scale and intensity",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "23pt",
+                      "color": "#163553"
                     }
                   }
                 ],

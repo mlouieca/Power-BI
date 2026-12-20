@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
   "name": "00000000000000000015",
   "position": {
-    "x": 936,
-    "y": 76,
+    "x": 24,
+    "y": 154,
     "z": 1021,
-    "height": 112,
-    "width": 320,
+    "height": 106,
+    "width": 1232,
     "tabOrder": 1021
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "CSD.Number of CSDs",
-              "nativeQueryRef": "Number of CSDs"
+              "nativeQueryRef": "Number of CSDs",
+              "displayName": "Communities"
             },
             {
               "field": {
@@ -41,7 +42,8 @@
                 }
               },
               "queryRef": "CSD.CSD Children 0 to 5",
-              "nativeQueryRef": "CSD Children 0 to 5"
+              "nativeQueryRef": "CSD Children 0 to 5",
+              "displayName": "Children aged 0 to 5"
             },
             {
               "field": {
@@ -55,7 +57,8 @@
                 }
               },
               "queryRef": "CSD.CSD Selected Indicator Children",
-              "nativeQueryRef": "CSD Selected Indicator Children"
+              "nativeQueryRef": "CSD Selected Indicator Children",
+              "displayName": "Indicator count"
             },
             {
               "field": {
@@ -69,7 +72,8 @@
                 }
               },
               "queryRef": "CSD.CSD Selected Indicator Rate",
-              "nativeQueryRef": "CSD Selected Indicator Rate"
+              "nativeQueryRef": "CSD Selected Indicator Rate",
+              "displayName": "Reporting communities (%)"
             }
           ]
         }

@@ -105,7 +105,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quarterly Population YoY Change, Canada'"
+                  "Value": "'Year-over-year population change for the selected region'"
                 }
               }
             }

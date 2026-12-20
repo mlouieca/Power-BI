@@ -3,9 +3,9 @@
   "name": "73af48e5459c7939fdb5",
   "position": {
     "x": 24,
-    "y": 505,
+    "y": 430,
     "z": 1,
-    "height": 189,
+    "height": 238,
     "width": 516,
     "tabOrder": 2
   },
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Release Schedule.Survey",
-              "nativeQueryRef": "Survey"
+              "nativeQueryRef": "Survey",
+              "displayName": "Survey"
             },
             {
               "field": {
@@ -41,7 +42,8 @@
                 }
               },
               "queryRef": "Release Schedule.NextReleaseDate",
-              "nativeQueryRef": "NextReleaseDate"
+              "nativeQueryRef": "NextReleaseDate",
+              "displayName": "Release date"
             },
             {
               "field": {
@@ -55,16 +57,41 @@
                 }
               },
               "queryRef": "Release Schedule.ReferencePeriod",
-              "nativeQueryRef": "ReferencePeriod"
+              "nativeQueryRef": "ReferencePeriod",
+              "displayName": "Period"
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Release Schedule"
+                  }
+                },
+                "Property": "NextReleaseDate"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
       }
     },
     "visualContainerObjects": {
       "title": [
         {
           "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Upcoming Statistics Canada releases'"
+                }
+              }
+            },
             "show": {
               "expr": {
                 "Literal": {
@@ -72,30 +99,28 @@
                 }
               }
             },
-            "text": {
+            "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "'Next release (live)'"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "subTitle": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
+                  "Value": "12D"
                 }
               }
             },
-            "text": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#163553'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Pulled live from Statistics Canada''s release calendar feed — scheduled updates enabled'"
+                  "Value": "'Segoe UI Semibold'"
                 }
               }
             }
@@ -165,7 +190,88 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "190D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Release Schedule.Survey"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "164D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Release Schedule.NextReleaseDate"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "128D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Release Schedule.ReferencePeriod"
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#163553'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
   },
   "filterConfig": {
     "filters": [

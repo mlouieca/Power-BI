@@ -11,7 +11,7 @@ table 'Release Schedule'
 
 	column NextReleaseDate
 		dataType: dateTime
-		formatString: dddd\, mmmm dd\, yyyy
+		formatString: dd mmm yyyy
 		lineageTag: 4a5bae1b-a345-0f06-5052-cc54bf1d87c5
 		summarizeBy: none
 		sourceColumn: NextReleaseDate
@@ -54,7 +54,7 @@ table 'Release Schedule'
 					#"Expanded Column1" = Table.ExpandRecordColumn(#"Converted to Table", "Column1", {"date", "title", "description", "url"}, {"date", "title", "description", "url"}),
 					#"Changed Type" = Table.TransformColumnTypes(#"Expanded Column1", {{"date", type datetime}}),
 					#"Filtered Surveys" = Table.SelectRows(#"Changed Type", each List.Contains({"Consumer Price Index", "Labour Force Survey", "Payroll employment, earnings and hours, and job vacancies"}, [title])),
-					#"Filtered Future" = Table.SelectRows(#"Filtered Surveys", each [date] >= DateTime.LocalNow()),
+					#"Filtered Future" = Table.SelectRows(#"Filtered Surveys", each Date.From([date]) >= Date.From(DateTime.LocalNow())),
 					#"Grouped Rows" = Table.Group(#"Filtered Future", {"title"}, {{"Next", each Table.FirstN(Table.Sort(_, {{"date", Order.Ascending}}), 1)}}),
 					#"Expanded Next" = Table.ExpandTableColumn(#"Grouped Rows", "Next", {"date", "description", "url"}, {"NextReleaseDate", "ReferencePeriod", "RelativeUrl"}),
 					#"Added ReleaseUrl" = Table.AddColumn(#"Expanded Next", "ReleaseUrl", each "https://www150.statcan.gc.ca" & [RelativeUrl], type text),

@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Annual SEPH Weekly Earnings",
+                    "value": "Annual weekly earnings by industry",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "24pt",
-                      "color": "#1F2933"
+                      "color": "#163553"
                     }
                   }
                 ],

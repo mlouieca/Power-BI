@@ -1,0 +1,23 @@
+table 'Compare start'
+	lineageTag: bf310431-2f42-4cd0-99bf-88a2b1854f64
+
+	column Period
+		lineageTag: 4c4df347-afc8-42ad-b2bd-cbcc7adaab1c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Period]
+
+	column Point
+		isHidden
+		lineageTag: 3a8256fe-ea2c-4ab7-9a0a-f72431e43a21
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Point]
+
+	partition 'Compare start' = calculated
+		mode: import
+		source =
+				VAR Points = FILTER ( VALUES ( 'Annual ECE'[Year] ), NOT ISBLANK ( 'Annual ECE'[Year] ) )
+				VAR Periods = SELECTCOLUMNS ( Points, "Period", FORMAT ( 'Annual ECE'[Year], "0000" ), "Point", 'Annual ECE'[Year] )
+				RETURN
+				    Periods

@@ -12,11 +12,15 @@ annotation PBI_QueryOrder = ["Unzip","LFS_FamilyStructure_14100396_Annual","LFS_
 
 annotation PBI_ProTooling = ["DevMode"]
 
+ref table 'Refresh log'
 ref table LFS_FamilyStructure_14100396_Annual
 ref table YearTable
 ref table 'Annual Metric Selector'
 ref table 'Work Absence'
 ref table LFS_Headline_14100327_Annual
+ref table 'Compare start'
+ref table 'Compare end'
+ref table 'Compare metric'
 ref table LFS_GenderWageGap_14100062
 
 ref cultureInfo en-CA

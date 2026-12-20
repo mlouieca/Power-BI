@@ -12,6 +12,7 @@ annotation PBI_ProTooling = ["DevMode","MCP-PBIModeling"]
 
 annotation __PBI_TimeIntelligenceEnabled = 1
 
+ref table 'Refresh log'
 ref table Province
 ref table CSD
 ref table Indicator

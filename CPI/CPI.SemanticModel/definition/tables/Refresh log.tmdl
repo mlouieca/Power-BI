@@ -1,0 +1,31 @@
+table 'Refresh log'
+	lineageTag: cbeb8714-558d-4ecc-ae19-790b2aa394e1
+
+	measure 'Status Compare months' =
+			VAR Stamp = MAX ( 'Refresh log'[Captured UTC] )
+			VAR Detail = CALCULATE ( ( "Latest CPI   " & FORMAT ( MAX ( CPI[REF_DATE] ), "MMM yyyy" ) ), REMOVEFILTERS () )
+			RETURN Detail & "     |     " & IF ( ISBLANK ( Stamp ), "Refresh required", "Model refreshed   " & FORMAT ( Stamp, "dd MMM yyyy  HH:mm" ) & " UTC" )
+		lineageTag: a8d76fd9-af02-4cd1-b54f-f67fff012b6e
+
+	measure 'Status BoC outlook' =
+			VAR Stamp = MAX ( 'Refresh log'[Captured UTC] )
+			VAR Detail = CALCULATE ( ( "MPR   " & SELECTEDVALUE ( 'MPR Inflation'[Issue] ) ), REMOVEFILTERS () )
+			RETURN Detail & "     |     " & IF ( ISBLANK ( Stamp ), "Refresh required", "Model refreshed   " & FORMAT ( Stamp, "dd MMM yyyy  HH:mm" ) & " UTC" )
+		lineageTag: 6285e9e4-58f3-4f02-b11d-ed78415ddf73
+
+	measure 'Status Compare years' =
+			VAR Stamp = MAX ( 'Refresh log'[Captured UTC] )
+			VAR Detail = CALCULATE ( ( "Latest CPI   " & FORMAT ( MAX ( 'CPI Annual'[REF_DATE] ), "yyyy" ) ), REMOVEFILTERS () )
+			RETURN Detail & "     |     " & IF ( ISBLANK ( Stamp ), "Refresh required", "Model refreshed   " & FORMAT ( Stamp, "dd MMM yyyy  HH:mm" ) & " UTC" )
+		lineageTag: 996f9add-37af-4204-afb8-3f4a8bb1b42c
+
+	column 'Captured UTC'
+		dataType: dateTime
+		isHidden
+		lineageTag: 62c403bd-0730-4ad2-a906-a0c26b14967c
+		summarizeBy: none
+		sourceColumn: Captured UTC
+
+	partition 'Refresh log' = m
+		mode: import
+		source = #table(type table [Captured UTC = datetime], {{DateTimeZone.RemoveZone(DateTimeZone.FixedUtcNow())}})

@@ -1,0 +1,19 @@
+table 'Refresh log'
+	lineageTag: c766a652-f608-4d04-afb0-6c3cd0f9349b
+
+	measure 'Status Overview' =
+			VAR Stamp = MAX ( 'Refresh log'[Captured UTC] )
+			VAR Detail = CALCULATE ( ( "Next release   " & FORMAT ( MIN ( 'Release Schedule'[NextReleaseDate] ), "dd MMM yyyy" ) ), REMOVEFILTERS () )
+			RETURN Detail & "     |     " & IF ( ISBLANK ( Stamp ), "Refresh required", "Model refreshed   " & FORMAT ( Stamp, "dd MMM yyyy  HH:mm" ) & " UTC" )
+		lineageTag: 742e37c3-374e-4a4a-8149-13ce9b594f67
+
+	column 'Captured UTC'
+		dataType: dateTime
+		isHidden
+		lineageTag: 34e6e7d5-aeac-4098-9f36-96e2ff5a391e
+		summarizeBy: none
+		sourceColumn: Captured UTC
+
+	partition 'Refresh log' = m
+		mode: import
+		source = #table(type table [Captured UTC = datetime], {{DateTimeZone.RemoveZone(DateTimeZone.FixedUtcNow())}})

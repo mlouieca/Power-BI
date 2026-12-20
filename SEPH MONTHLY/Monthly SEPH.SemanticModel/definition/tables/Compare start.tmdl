@@ -1,0 +1,23 @@
+table 'Compare start'
+	lineageTag: b16dbc47-5fa3-4189-9cf8-be4cec964613
+
+	column Period
+		lineageTag: f43750da-ca5b-48fa-93a6-d0869d127ab3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Period]
+
+	column Point
+		isHidden
+		lineageTag: 37153fd3-b115-410a-b8a8-1c9dd8c06704
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Point]
+
+	partition 'Compare start' = calculated
+		mode: import
+		source =
+				VAR Points = FILTER ( VALUES ( 'SEPH Employment'[Date] ), NOT ISBLANK ( 'SEPH Employment'[Date] ) )
+				VAR Periods = SELECTCOLUMNS ( Points, "Period", FORMAT ( 'SEPH Employment'[Date], "yyyy-MM" ), "Point", 'SEPH Employment'[Date] )
+				RETURN
+				    Periods

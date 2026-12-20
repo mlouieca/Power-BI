@@ -16,7 +16,21 @@ table CSD
 		displayFolder: Indicators
 		lineageTag: afba4cf9-09b8-4b92-bd25-b2194763e509
 
-	measure 'CSD Indicator Rate' = DIVIDE ( [CSD Indicator Children], [CSD Children 0 to 5] )
+	measure 'Community status' =
+			VAR Chosen = SELECTEDVALUE ( Indicator[Indicator], "Below LIM" )
+			RETURN
+			    IF ( ISINSCOPE ( CSD[CSD Name] ),
+			        CALCULATE ( SELECTEDVALUE ( 'CSD Indicators'[Value Status] ), Indicator[Indicator] = Chosen )
+			    )
+		lineageTag: 42acaee9-5b49-408f-be34-4cc43ef4a261
+
+	measure 'Reporting children' =
+			VAR ReportingIDs = CALCULATETABLE ( VALUES ( 'CSD Indicators'[CSD Number] ), 'CSD Indicators'[Value Status] = "Reportable" )
+			RETURN CALCULATE ( [CSD Children 0 to 5], KEEPFILTERS ( TREATAS ( ReportingIDs, CSD[CSD Number] ) ) )
+		formatString: #,##0
+		lineageTag: 91060ae3-6fdd-4fa8-9715-61fe3316e863
+
+	measure 'CSD Indicator Rate' = DIVIDE ( [CSD Indicator Children], [Reporting children] )
 		formatString: 0.0%
 		displayFolder: Indicators
 		lineageTag: f6de5403-a2ac-4663-8269-073235e80737
@@ -29,7 +43,9 @@ table CSD
 		displayFolder: Indicators
 		lineageTag: 3e90fa05-fcb1-4b9c-9e86-fe288394f77e
 
-	measure 'CSD Selected Indicator Rate' = DIVIDE ( [CSD Selected Indicator Children], [CSD Children 0 to 5] )
+	measure 'CSD Selected Indicator Rate' =
+			VAR Chosen = SELECTEDVALUE ( Indicator[Indicator], "Below LIM" )
+			RETURN CALCULATE ( [CSD Indicator Rate], Indicator[Indicator] = Chosen )
 		formatString: 0.0%
 		displayFolder: Indicators
 		lineageTag: def45d59-3b12-49ee-8524-d5a13e1ab36c

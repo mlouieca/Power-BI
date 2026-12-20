@@ -1,0 +1,59 @@
+table 'Compare metric'
+	lineageTag: 7ad98bfe-e151-4c20-afd8-7a85509c2549
+
+	measure 'Comparison window' =
+			VAR FirstPoint = SELECTEDVALUE ( 'Compare start'[Point] )
+			VAR LastPoint = SELECTEDVALUE ( 'Compare end'[Point] )
+			RETURN
+			    SWITCH ( TRUE (),
+			        ISBLANK ( FirstPoint ) || ISBLANK ( LastPoint ), "Refresh data or select both periods",
+			        LastPoint <= FirstPoint, "Choose a later end period",
+			        SELECTEDVALUE ( 'Compare start'[Period] ) & "  to  " & FORMAT ( LastPoint, "yyyy-MM" ) )
+		lineageTag: 4ee41886-57da-4a78-8d43-05e018026e65
+
+	measure 'Selected comparison rate' =
+			VAR MetricName = SELECTEDVALUE ( 'Compare metric'[Indicator] )
+			RETURN
+			    IF ( HASONEVALUE ( 'Labour Force Comparison'[Sex] ) && HASONEVALUE ( 'Labour Force Comparison'[ChildStatus] ),
+			        CALCULATE ( SELECTEDVALUE ( 'Labour Force Comparison'[Value] ), 'Labour Force Comparison'[Indicator] = MetricName )
+			    )
+		lineageTag: 568059f3-bb23-4b8b-932a-8281c1aa363c
+
+	measure 'Period start value' =
+			VAR FirstPoint = SELECTEDVALUE ( 'Compare start'[Point] )
+			VAR LastPoint = SELECTEDVALUE ( 'Compare end'[Point] )
+			RETURN
+			    IF ( NOT ISBLANK ( FirstPoint ) && LastPoint > FirstPoint,
+			        CALCULATE ( [Selected comparison rate], 'Labour Force Comparison'[ReferenceMonth] = FirstPoint )
+			    )
+		formatString: 0.0
+		lineageTag: 60eb2de8-15b4-4669-ab44-b8f054192bad
+
+	measure 'Period end value' =
+			VAR FirstPoint = SELECTEDVALUE ( 'Compare start'[Point] )
+			VAR LastPoint = SELECTEDVALUE ( 'Compare end'[Point] )
+			RETURN
+			    IF ( NOT ISBLANK ( FirstPoint ) && LastPoint > FirstPoint,
+			        CALCULATE ( [Selected comparison rate], 'Labour Force Comparison'[ReferenceMonth] = LastPoint )
+			    )
+		formatString: 0.0
+		lineageTag: 421a60f4-c0e9-4652-8535-48346f8c2bf1
+
+	measure 'Endpoint change' =
+			VAR Initial = [Period start value]
+			VAR FinalValue = [Period end value]
+			RETURN
+			    IF ( NOT ISBLANK ( Initial ) && NOT ISBLANK ( FinalValue ), FinalValue - Initial )
+		formatString: +0.0;-0.0;0.0
+		lineageTag: 78f513eb-cd33-4902-be45-5dc3f18bd14b
+
+	column Indicator
+		lineageTag: 4f60c1e6-e6e4-46f5-8f62-d99fe01718d9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Indicator]
+
+	partition 'Compare metric' = calculated
+		mode: import
+		source =
+				DATATABLE ( "Indicator", STRING, { { "Participation rate" }, { "Employment rate" }, { "Unemployment rate" } } )

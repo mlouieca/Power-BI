@@ -1,0 +1,23 @@
+table 'Compare start'
+	lineageTag: f79f7dce-cf11-4028-b118-95b460d4f3fa
+
+	column Period
+		lineageTag: c150e5ff-078a-42d1-bf6b-8ed3ffcbdbef
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Period]
+
+	column Point
+		isHidden
+		lineageTag: 6650b889-0ab9-4879-839b-e823fe4dc893
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Point]
+
+	partition 'Compare start' = calculated
+		mode: import
+		source =
+				VAR Points = FILTER ( VALUES ( 'JVWS'[Date] ), NOT ISBLANK ( 'JVWS'[Date] ) )
+				VAR Periods = SELECTCOLUMNS ( Points, "Period", FORMAT ( 'JVWS'[Date], "yyyy" ) & " Q" & QUARTER ( 'JVWS'[Date] ), "Point", 'JVWS'[Date] )
+				RETURN
+				    Periods
