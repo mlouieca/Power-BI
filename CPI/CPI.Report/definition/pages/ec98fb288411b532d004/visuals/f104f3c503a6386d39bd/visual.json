@@ -3,10 +3,10 @@
   "name": "f104f3c503a6386d39bd",
   "position": {
     "x": 24,
-    "y": 12,
+    "y": 11,
     "z": 4001,
-    "height": 44,
-    "width": 1232,
+    "height": 50,
+    "width": 936,
     "tabOrder": 0
   },
   "visual": {
@@ -19,11 +19,19 @@
               {
                 "textRuns": [
                   {
-                    "value": "Annual consumer prices",
+                    "value": "ANNUAL     ",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "24pt",
-                      "color": "#1F2933"
+                      "fontSize": "13pt",
+                      "color": "#00786B"
+                    }
+                  },
+                  {
+                    "value": "Consumer price index",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "23pt",
+                      "color": "#163553"
                     }
                   }
                 ],

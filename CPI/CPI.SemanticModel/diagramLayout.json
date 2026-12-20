@@ -11,7 +11,7 @@
         {
           "location": {
             "x": 568,
-            "y": 182.25
+            "y": 406.6875
           },
           "nodeIndex": "CPI",
           "nodeLineageTag": "c02d0ce5-fd2f-4ab5-a127-1b394ca9056e",
@@ -24,7 +24,7 @@
         {
           "location": {
             "x": 852,
-            "y": 182.25
+            "y": 406.6875
           },
           "nodeIndex": "CPI Annual",
           "nodeLineageTag": "08467b70-3518-4b8d-a5f1-ca9d1cf295f7",
@@ -37,7 +37,7 @@
         {
           "location": {
             "x": 714,
-            "y": 533.25
+            "y": 757.6875
           },
           "nodeIndex": "Annual Dates",
           "nodeLineageTag": "169bcfd5-bb99-4376-8242-de5340a2e631",
@@ -50,7 +50,7 @@
         {
           "location": {
             "x": 568,
-            "y": 226.75
+            "y": 451.1875
           },
           "nodeIndex": "CPI Weights",
           "nodeLineageTag": "3a4f2e6c-9e2b-4c96-9f5e-45e2d055e116",
@@ -63,10 +63,75 @@
         {
           "location": {
             "x": 568,
-            "y": 186.25
+            "y": 410.6875
           },
           "nodeIndex": "BCPI",
           "nodeLineageTag": "5c4f6d0d-21d0-4dc3-9c02-d2f4326cf9d3",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 568,
+            "y": 399.9375
+          },
+          "nodeIndex": "CPI End Year",
+          "nodeLineageTag": "85b2f178-d449-4904-8050-a597ff6115d0",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 852,
+            "y": 399.9375
+          },
+          "nodeIndex": "CPI Start Year",
+          "nodeLineageTag": "27098435-c537-4af9-8279-549d0ec4f864",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 568,
+            "y": 348.1875
+          },
+          "nodeIndex": "CPI End Month",
+          "nodeLineageTag": "19d242a1-7697-42fd-999f-2ff7727cc433",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 852,
+            "y": 348.1875
+          },
+          "nodeIndex": "CPI Start Month",
+          "nodeLineageTag": "71422c81-9e0a-4e24-af08-976c8f873172",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1136,
+            "y": 262.1875
+          },
+          "nodeIndex": "MPR Inflation",
+          "nodeLineageTag": "690a9b4f-6dc5-4a89-a80f-9abcab614da2",
           "size": {
             "height": 300,
             "width": 234

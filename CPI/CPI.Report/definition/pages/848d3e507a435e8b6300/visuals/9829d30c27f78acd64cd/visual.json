@@ -3,10 +3,10 @@
   "name": "9829d30c27f78acd64cd",
   "position": {
     "x": 24,
-    "y": 12,
+    "y": 11,
     "z": 1001,
-    "height": 44,
-    "width": 1232,
+    "height": 50,
+    "width": 936,
     "tabOrder": 0
   },
   "visual": {
@@ -19,11 +19,19 @@
               {
                 "textRuns": [
                   {
-                    "value": "Monthly inflation by component and region",
+                    "value": "MONTHLY     ",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "24pt",
-                      "color": "#1F2933"
+                      "fontSize": "13pt",
+                      "color": "#00786B"
+                    }
+                  },
+                  {
+                    "value": "Inflation by region and component",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "23pt",
+                      "color": "#163553"
                     }
                   }
                 ],

@@ -1,0 +1,100 @@
+table 'MPR Inflation'
+	lineageTag: 690a9b4f-6dc5-4a89-a80f-9abcab614da2
+
+	measure 'Current MPR' = SELECTEDVALUE ( 'MPR Inflation'[CurrentRate] )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 6c3c31bd-7a46-46c5-8260-a7424562bb34
+
+	measure 'Previous MPR' = SELECTEDVALUE ( 'MPR Inflation'[PriorRate] )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: a0e635a8-8cf3-4dcb-8ec8-29fc86bbe128
+
+	measure 'Revision in pp' = IF ( NOT ISBLANK ( [Current MPR] ) && NOT ISBLANK ( [Previous MPR] ), ROUND ( 100 * ( [Current MPR] - [Previous MPR] ), 1 ) )
+		formatString: +0.0;-0.0;0.0
+		lineageTag: 96526360-b224-4c5a-bdfc-7fcd33d69958
+
+	measure 'MPR dates' =
+			VAR ReleaseDate = SELECTEDVALUE ( 'MPR Inflation'[Issue] )
+			VAR PriorDate = SELECTEDVALUE ( 'MPR Inflation'[PriorIssue] )
+			RETURN
+			    IF ( ISBLANK ( ReleaseDate ), "Refresh MPR data", ReleaseDate & "  vs  " & PriorDate )
+		lineageTag: 55029b0d-ed93-43d3-9a1b-c50e41e333b4
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: d4ccd293-9adc-4808-9f03-719c474ffcfb
+		summarizeBy: none
+		sourceColumn: Year
+
+	column CurrentRate
+		dataType: double
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: fc0cff08-ba52-4825-886f-f3c62556730a
+		summarizeBy: none
+		sourceColumn: CurrentRate
+
+	column PriorRate
+		dataType: double
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 8fe0ac0b-5b50-4017-874c-6e6ba21c6995
+		summarizeBy: none
+		sourceColumn: PriorRate
+
+	column Issue
+		dataType: string
+		lineageTag: 2a838638-2423-4824-aa51-4843939e22bc
+		summarizeBy: none
+		sourceColumn: Issue
+
+	column PriorIssue
+		dataType: string
+		lineageTag: ffb14f28-6f32-491c-8743-4f02df57dd15
+		summarizeBy: none
+		sourceColumn: PriorIssue
+
+	column SourceURL
+		dataType: string
+		lineageTag: a664af35-7ce2-4109-b23f-55639749373f
+		summarizeBy: none
+		sourceColumn: SourceURL
+
+	partition 'MPR Inflation' = m
+		mode: import
+		source =
+				let
+				    // Restrict discovery and downloads to the Bank's fixed public origin.
+				    GetPage = (path as text) as binary =>
+				        Binary.Buffer(Web.Contents("https://www.bankofcanada.ca", [RelativePath = path, Timeout = #duration(0,0,0,40)])),
+				    Links = Html.Table(GetPage("publications/mpr/"), {{"Href", "a[href*='/publications/mpr/mpr-']", each [Attributes][href]}}),
+				    Dates = List.Transform(Links[Href], each try Date.FromText(Text.Start(Text.AfterDelimiter(_, "/mpr/mpr-"), 10), [Format="yyyy-MM-dd", Culture="en-CA"]) otherwise null),
+				    Issues = List.Buffer(List.Sort(List.Distinct(List.RemoveNulls(Dates)), Order.Descending)),
+				    Issue = Issues{0},
+				    PreviousIssue = Issues{1},
+				    Path = "publications/mpr/mpr-" & Date.ToText(Issue, "yyyy-MM-dd", "en-CA") & "/projections/",
+				    // Match the annual CPI row by label, excluding the quarterly year-over-year row.
+				    Cells = List.Transform({1..5}, (i) => {"C" & Text.From(i), "th:nth-child(" & Text.From(i) & "), td:nth-child(" & Text.From(i) & ")"}),
+				    Rows = Table.ToRows(Html.Table(GetPage(Path), Cells, [RowSelector="table tr"])),
+				    Clean = (s as nullable text) as text => if s = null then "" else Text.Trim(Text.Replace(Text.Replace(s, Character.FromNumber(160), " "), "−", "-")),
+				    Labels = List.Transform(Rows, each Text.Lower(Clean(_{0}))),
+				    Index = List.PositionOf(Labels, "cpi inflation"),
+				    Data = if Index < 0 then error "Annual CPI inflation row missing in the latest Bank of Canada MPR." else List.Skip(Rows{Index}),
+				    Headers = List.Transform(List.FirstN(Rows, Index), each List.Transform(List.Skip(_), (s) => try Number.FromText(Clean(s), "en-CA") otherwise null)),
+				    YearRows = List.Select(Headers, each List.NonNullCount(_) = 4 and _{0} >= 2000 and _{3} = _{0}+3 and _{2} = _{0}+2 and _{1} = _{0}+1),
+				    Years = if List.IsEmpty(YearRows) then error "Annual MPR year headings changed." else List.Last(YearRows),
+				    ParseRate = (s as text) as number =>
+				        let n = Number.FromText(Text.Trim(Text.Replace(s, "%", "")), "en-CA")
+				        in if n = null or Number.Abs(n) > 50 then error "Unexpected annual inflation value." else n / 100,
+				    Results = List.Transform({0..3}, (i) =>
+				        let
+				            raw = Clean(Data{i}),
+				            current = ParseRate(Text.BeforeDelimiter(raw, "(")),
+				            prior = if Text.Contains(raw, "(") then ParseRate(Text.BetweenDelimiters(raw, "(", ")")) else null
+				        in {Years{i}, current, prior, Date.ToText(Issue, "dd MMM yyyy", "en-CA"), Date.ToText(PreviousIssue, "dd MMM yyyy", "en-CA"), "https://www.bankofcanada.ca/" & Path}),
+				    Output = #table(type table [Year=Int64.Type, CurrentRate=number, PriorRate=nullable number, Issue=text, PriorIssue=text, SourceURL=text], Results),
+				    Validated = if List.Contains(Years, Date.Year(Issue)) and List.Max(Years) > Date.Year(Issue) and List.NonNullCount(Output[PriorRate]) >= 2 then Output else error "Check the latest MPR annual comparison table."
+				in
+				    Validated
+
+	annotation PBI_ResultType = Table
+

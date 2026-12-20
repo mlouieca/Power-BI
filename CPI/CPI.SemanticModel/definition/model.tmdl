@@ -8,7 +8,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 1
 
-annotation PBI_QueryOrder = ["Unzip","CPI","CPI Annual","CPI Weights","BCPI"]
+annotation PBI_QueryOrder = ["Unzip","CPI","CPI Annual","CPI Weights","BCPI","MPR Inflation"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
@@ -20,6 +20,11 @@ ref table 'Annual Dates'
 ref table LocalDateTable_5960ad3e-b7ae-47e0-8ad2-c5e29e76ac9d
 ref table 'CPI Weights'
 ref table BCPI
+ref table 'CPI Start Year'
+ref table 'CPI End Year'
+ref table 'CPI Start Month'
+ref table 'CPI End Month'
+ref table 'MPR Inflation'
 
 ref cultureInfo en-CA
 

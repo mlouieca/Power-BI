@@ -3,9 +3,9 @@
   "name": "avgAnnualYoYBenchmarks",
   "position": {
     "x": 24,
-    "y": 488,
+    "y": 534,
     "z": 4000,
-    "height": 210,
+    "height": 164,
     "width": 1232,
     "tabOrder": 5
   },
@@ -28,7 +28,8 @@
               },
               "queryRef": "CPI Annual.Products and product groups",
               "nativeQueryRef": "Products and product groups",
-              "active": true
+              "active": true,
+              "displayName": "Component"
             }
           ]
         },
@@ -46,7 +47,8 @@
                 }
               },
               "queryRef": "CPI Annual.CPI Annual YoY % Current",
-              "nativeQueryRef": "CPI Annual YoY % Current"
+              "nativeQueryRef": "CPI Annual YoY % Current",
+              "displayName": "Current (%)"
             },
             {
               "field": {
@@ -60,7 +62,8 @@
                 }
               },
               "queryRef": "CPI Annual.CPI Annual YoY % Avg 5 Years",
-              "nativeQueryRef": "CPI Annual YoY % Avg 5 Years"
+              "nativeQueryRef": "CPI Annual YoY % Avg 5 Years",
+              "displayName": "5-year avg. (%)"
             },
             {
               "field": {
@@ -74,7 +77,8 @@
                 }
               },
               "queryRef": "CPI Annual.CPI Annual YoY % Avg 10 Years",
-              "nativeQueryRef": "CPI Annual YoY % Avg 10 Years"
+              "nativeQueryRef": "CPI Annual YoY % Avg 10 Years",
+              "displayName": "10-year avg. (%)"
             },
             {
               "field": {
@@ -88,7 +92,8 @@
                 }
               },
               "queryRef": "CPI Annual.CPI Annual YoY % Avg 20 Years",
-              "nativeQueryRef": "CPI Annual YoY % Avg 20 Years"
+              "nativeQueryRef": "CPI Annual YoY % Avg 20 Years",
+              "displayName": "20-year avg. (%)"
             }
           ]
         }
@@ -118,7 +123,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "180D"
+                  "Value": "338D"
                 }
               }
             }
@@ -132,7 +137,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "75D"
+                  "Value": "210D"
                 }
               }
             }
@@ -146,7 +151,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "58D"
+                  "Value": "210D"
                 }
               }
             }
@@ -160,7 +165,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "58D"
+                  "Value": "210D"
                 }
               }
             }
@@ -174,7 +179,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "58D"
+                  "Value": "210D"
                 }
               }
             }
@@ -203,12 +208,133 @@
             }
           }
         }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
+                }
+              }
+            },
+            "gridVertical": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#163553'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "rowHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#253F55'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "fontColorPrimary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#253F55'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColorSecondary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#EDF5F6'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "visualContainerObjects": {
       "title": [
         {
           "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Annual change (%) compared with historical averages'"
+                }
+              }
+            },
             "show": {
               "expr": {
                 "Literal": {
@@ -216,10 +342,28 @@
                 }
               }
             },
-            "text": {
+            "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "'Annual CPI YoY % benchmarks'"
+                  "Value": "12D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#163553'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
                 }
               }
             }
