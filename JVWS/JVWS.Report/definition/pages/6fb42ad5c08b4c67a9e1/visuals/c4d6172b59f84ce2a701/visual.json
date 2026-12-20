@@ -3,11 +3,11 @@
   "name": "c4d6172b59f84ce2a701",
   "position": {
     "x": 646,
-    "y": 278,
-    "z": 7000,
-    "height": 420,
+    "y": 264,
     "width": 610,
-    "tabOrder": 7
+    "height": 434,
+    "z": 10000,
+    "tabOrder": 10
   },
   "visual": {
     "visualType": "lineChart",
@@ -20,14 +20,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "DateTable"
+                      "Entity": "Quarterly observations"
                     }
                   },
-                  "Property": "Date"
+                  "Property": "Point"
                 }
               },
-              "queryRef": "DateTable.Date",
-              "nativeQueryRef": "Date",
+              "queryRef": "Quarterly observations.Point",
+              "nativeQueryRef": "Point",
+              "displayName": "Quarter starting",
               "active": true
             }
           ]
@@ -42,12 +43,12 @@
                       "Entity": "LFS Labour Force Occupation"
                     }
                   },
-                  "Property": "Unemployed Persons (NOC 422)"
+                  "Property": "Unemployed Persons (NOC 422) trend"
                 }
               },
-              "queryRef": "LFS Labour Force Occupation.Unemployed Persons (NOC 422)",
-              "nativeQueryRef": "Unemployed Persons (NOC 422)",
-              "displayName": "Unemployed · NOC 422"
+              "queryRef": "LFS Labour Force Occupation.Unemployed Persons (NOC 422) trend",
+              "nativeQueryRef": "Unemployed Persons (NOC 422) trend",
+              "displayName": "Unemployed people"
             },
             {
               "field": {
@@ -57,12 +58,12 @@
                       "Entity": "LFS Labour Force Occupation"
                     }
                   },
-                  "Property": "ECE Job Vacancies for Ratio"
+                  "Property": "Group vacancies trend"
                 }
               },
-              "queryRef": "LFS Labour Force Occupation.ECE Job Vacancies for Ratio",
-              "nativeQueryRef": "ECE Job Vacancies for Ratio",
-              "displayName": "Vacancies · NOC 42202"
+              "queryRef": "LFS Labour Force Occupation.Group vacancies trend",
+              "nativeQueryRef": "Group vacancies trend",
+              "displayName": "Job vacancies"
             }
           ]
         }
@@ -74,16 +75,15 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "DateTable"
+                    "Entity": "Quarterly observations"
                   }
                 },
-                "Property": "Date"
+                "Property": "Point"
               }
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": true
+        ]
       }
     },
     "objects": {
@@ -94,6 +94,49 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#253F55'"
+                    }
+                  }
+                }
+              }
+            },
+            "gridlineShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "gridlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#DBE4ED'"
+                    }
+                  }
+                }
+              }
+            },
+            "axisType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Scalar'"
                 }
               }
             }
@@ -109,6 +152,159 @@
                   "Value": "false"
                 }
               }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#253F55'"
+                    }
+                  }
+                }
+              }
+            },
+            "gridlineShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "gridlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#DBE4ED'"
+                    }
+                  }
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#47647D'"
+                    }
+                  }
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#00776F'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "LFS Labour Force Occupation.Unemployed Persons (NOC 422) trend"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#385AC1'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "LFS Labour Force Occupation.Group vacancies trend"
+          }
+        }
+      ],
+      "lineStyles": [
+        {
+          "properties": {
+            "showMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "3D"
+                }
+              }
+            },
+            "markerSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
+                }
+              }
             }
           }
         }
@@ -121,7 +317,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Unemployed persons (LFS NOC 422) and ECE vacancies'"
+                  "Value": "'Unemployment and vacancies  ·  NOC 422'"
                 }
               }
             },
@@ -147,6 +343,13 @@
               "expr": {
                 "Literal": {
                   "Value": "12D"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
@@ -217,63 +420,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "d96128acfe804814ab52",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "LFS Labour Force Occupation"
-              }
-            },
-            "Property": "GEO"
-          }
-        },
-        "type": "Categorical",
-        "filter": {
-          "Version": 2,
-          "From": [
-            {
-              "Name": "l",
-              "Entity": "LFS Labour Force Occupation",
-              "Type": 0
-            }
-          ],
-          "Where": [
-            {
-              "Condition": {
-                "In": {
-                  "Expressions": [
-                    {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Source": "l"
-                          }
-                        },
-                        "Property": "GEO"
-                      }
-                    }
-                  ],
-                  "Values": [
-                    [
-                      {
-                        "Literal": {
-                          "Value": "'Canada'"
-                        }
-                      }
-                    ]
-                  ]
-                }
-              }
-            }
-          ]
-        },
-        "howCreated": "User"
-      }
-    ]
   }
 }

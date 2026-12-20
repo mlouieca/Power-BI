@@ -3,11 +3,11 @@
   "name": "b902d6e48a1740f58c39",
   "position": {
     "x": 24,
-    "y": 278,
-    "z": 6000,
-    "height": 420,
+    "y": 264,
     "width": 610,
-    "tabOrder": 6
+    "height": 434,
+    "z": 9000,
+    "tabOrder": 9
   },
   "visual": {
     "visualType": "lineChart",
@@ -20,14 +20,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "DateTable"
+                      "Entity": "Quarterly observations"
                     }
                   },
-                  "Property": "Date"
+                  "Property": "Point"
                 }
               },
-              "queryRef": "DateTable.Date",
-              "nativeQueryRef": "Date",
+              "queryRef": "Quarterly observations.Point",
+              "nativeQueryRef": "Point",
+              "displayName": "Quarter starting",
               "active": true
             }
           ]
@@ -42,11 +43,12 @@
                       "Entity": "LFS Labour Force Occupation"
                     }
                   },
-                  "Property": "Unemployment to Job Vacancy Ratio"
+                  "Property": "Unemployment to Job Vacancy Ratio trend"
                 }
               },
-              "queryRef": "LFS Labour Force Occupation.Unemployment to Job Vacancy Ratio",
-              "nativeQueryRef": "Unemployment to Job Vacancy Ratio"
+              "queryRef": "LFS Labour Force Occupation.Unemployment to Job Vacancy Ratio trend",
+              "nativeQueryRef": "Unemployment to Job Vacancy Ratio trend",
+              "displayName": "People per vacancy"
             }
           ]
         }
@@ -58,16 +60,15 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "DateTable"
+                    "Entity": "Quarterly observations"
                   }
                 },
-                "Property": "Date"
+                "Property": "Point"
               }
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": true
+        ]
       }
     },
     "objects": {
@@ -78,6 +79,49 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#253F55'"
+                    }
+                  }
+                }
+              }
+            },
+            "gridlineShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "gridlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#DBE4ED'"
+                    }
+                  }
+                }
+              }
+            },
+            "axisType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Scalar'"
                 }
               }
             }
@@ -93,6 +137,141 @@
                   "Value": "false"
                 }
               }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#253F55'"
+                    }
+                  }
+                }
+              }
+            },
+            "gridlineShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "gridlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#DBE4ED'"
+                    }
+                  }
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#47647D'"
+                    }
+                  }
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#00776F'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "LFS Labour Force Occupation.Unemployment to Job Vacancy Ratio trend"
+          }
+        }
+      ],
+      "lineStyles": [
+        {
+          "properties": {
+            "showMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "3D"
+                }
+              }
+            },
+            "markerSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
+                }
+              }
             }
           }
         }
@@ -105,7 +284,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Unemployed persons per ECE job vacancy'"
+                  "Value": "'Unemployed people per vacancy  ·  NOC 422'"
                 }
               }
             },
@@ -131,6 +310,13 @@
               "expr": {
                 "Literal": {
                   "Value": "12D"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
@@ -201,63 +387,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "e205987f493c4f31a86d",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "LFS Labour Force Occupation"
-              }
-            },
-            "Property": "GEO"
-          }
-        },
-        "type": "Categorical",
-        "filter": {
-          "Version": 2,
-          "From": [
-            {
-              "Name": "l",
-              "Entity": "LFS Labour Force Occupation",
-              "Type": 0
-            }
-          ],
-          "Where": [
-            {
-              "Condition": {
-                "In": {
-                  "Expressions": [
-                    {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Source": "l"
-                          }
-                        },
-                        "Property": "GEO"
-                      }
-                    }
-                  ],
-                  "Values": [
-                    [
-                      {
-                        "Literal": {
-                          "Value": "'Canada'"
-                        }
-                      }
-                    ]
-                  ]
-                }
-              }
-            }
-          ]
-        },
-        "howCreated": "User"
-      }
-    ]
   }
 }

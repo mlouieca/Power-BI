@@ -1,102 +1,123 @@
 table 'LFS Labour Force Occupation'
 	lineageTag: 18375021-75aa-4767-9a09-4b87310ca8c2
 
-	measure 'Unemployed Persons (NOC 422)' = ```
-			
-			CALCULATE(
-			    SUM('LFS Labour Force Occupation'[VALUE]) * 1000,
-			    'LFS Labour Force Occupation'[Labour force characteristics] = "Unemployment",
-			    'LFS Labour Force Occupation'[Gender] = "Total - Gender",
-			    'LFS Labour Force Occupation'[NOC_3] = "422"
-			)
-			
-			```
-		formatString: #,0
-		lineageTag: d897701d-e71e-495b-863f-f555fc33ab48
-
-	measure 'Unemployed Persons (NOC 422 Latest)' = ```
-			
-			VAR _LatestDate = [Latest Common Ratio Month]
-			RETURN
-			CALCULATE(
-			    [Unemployed Persons (NOC 422)],
-			    TREATAS({_LatestDate}, DateTable[Date])
-			)
-			
-			```
-		formatString: #,0
-		lineageTag: fbf4a6fc-4e3e-4685-ad96-aac776c57569
-
-	measure 'ECE Job Vacancies for Ratio' = ```
-			
-			CALCULATE(
-			    [Job Vacancies],
-			    TREATAS(VALUES('LFS Labour Force Occupation'[GEO]), 'JVWS'[GEO]),
-			    'JVWS'[National Occupational Classification] = "Early childhood educators and assistants [42202]"
-			)
-			
-			```
-		formatString: #,0
-		lineageTag: 45e94ce5-b73d-4b20-8614-8bd517f35fe9
-
-	measure 'ECE Job Vacancies for Ratio (Latest)' = ```
-			
-			VAR _LatestDate = [Latest Common Ratio Month]
-			RETURN
-			CALCULATE(
-			    [ECE Job Vacancies for Ratio],
-			    TREATAS({_LatestDate}, DateTable[Date])
-			)
-			
-			```
-		formatString: #,0
-		lineageTag: c81aff97-2a10-4f99-811d-70e4ba459c11
-
-	measure 'Unemployment to Job Vacancy Ratio' = ```
-			
-			DIVIDE(
-			    [Unemployed Persons (NOC 422)],
-			    [ECE Job Vacancies for Ratio]
-			)
-			
-			```
-		formatString: 0.0
-		lineageTag: 867fd06e-8d8f-4721-8b5d-15c4988b9c43
-
-	measure 'Unemployment to Job Vacancy Ratio (Latest)' = ```
-			
-			VAR _LatestDate = [Latest Common Ratio Month]
-			RETURN
-			CALCULATE(
-			    [Unemployment to Job Vacancy Ratio],
-			    TREATAS({_LatestDate}, DateTable[Date])
-			)
-			
-			```
-		formatString: 0.0
-		lineageTag: 36530b2d-02c6-4b50-b25c-84ed6d091b33
-
-	measure 'Latest LFS Occupation Month' = ```
-			
-			CALCULATE(
-			    MAX('LFS Labour Force Occupation'[Date]),
-			    REMOVEFILTERS(DateTable)
-			)
-			
-			```
+	measure 'Latest LFS Occupation Month' =
+			CALCULATE ( MAX ( 'LFS Labour Force Occupation'[Date] ), REMOVEFILTERS ( DateTable ),
+			    'LFS Labour Force Occupation'[GEO] = "Canada", 'LFS Labour Force Occupation'[Labour force characteristics] = "Unemployment",
+			    NOT ISBLANK ( 'LFS Labour Force Occupation'[VALUE] ) )
 		formatString: General Date
 		lineageTag: e6b89e5d-7b82-4f58-b5a6-7cc8c86d6ef5
 
-	measure 'Latest Common Ratio Month' = ```
-			
-			VAR _LatestLFS = [Latest LFS Occupation Month]
-			VAR _LatestJVWS = [Latest Month]
+	measure 'Unemployed Persons (NOC 422)' =
+			VAR d = SELECTEDVALUE ( 'Quarterly observations'[Point] )
+			VAR quarterEndExclusive = EDATE ( d, 3 )
+			VAR observations =
+			    CALCULATETABLE (
+			        'LFS Labour Force Occupation', REMOVEFILTERS ( DateTable ),
+			        'LFS Labour Force Occupation'[Date] >= d && 'LFS Labour Force Occupation'[Date] < quarterEndExclusive,
+			        'LFS Labour Force Occupation'[GEO] = "Canada",
+			        'LFS Labour Force Occupation'[Labour force characteristics] = "Unemployment",
+			        'LFS Labour Force Occupation'[Gender] = "Total - Gender",
+			        'LFS Labour Force Occupation'[NOC_3] = "422"
+			    )
 			RETURN
-			MIN(_LatestLFS, _LatestJVWS)
-			
-			```
+			    IF ( NOT ISBLANK ( d ) && COUNTX ( observations, 'LFS Labour Force Occupation'[VALUE] ) = 3,
+			        AVERAGEX ( observations, 'LFS Labour Force Occupation'[VALUE] ) * 1000 )
+		formatString: #,0
+		lineageTag: d897701d-e71e-495b-863f-f555fc33ab48
+
+	measure 'Group vacancies' =
+			VAR d = SELECTEDVALUE ( 'Quarterly observations'[Point] )
+			RETURN IF ( NOT ISBLANK ( d ),
+			    CALCULATE ( [Job Vacancies], REMOVEFILTERS ( DateTable ), JVWS[Date] = d, JVWS[GEO] = "Canada", JVWS[NOC_5] = "422" ) )
+		formatString: #,0
+		lineageTag: 536e301c-3fc8-5603-867a-96a963067f8b
+
+	measure 'ECE Job Vacancies for Ratio' =
+			VAR d = SELECTEDVALUE ( 'Quarterly observations'[Point] )
+			RETURN IF ( NOT ISBLANK ( d ),
+			    CALCULATE ( [Job Vacancies], REMOVEFILTERS ( DateTable ), JVWS[Date] = d, JVWS[GEO] = "Canada", JVWS[NOC_5] = "42202" ) )
+		formatString: #,0
+		lineageTag: 45e94ce5-b73d-4b20-8614-8bd517f35fe9
+
+	measure 'Unemployment to Job Vacancy Ratio' =
+			DIVIDE ( [Unemployed Persons (NOC 422)], [Group vacancies] )
+		formatString: 0.00
+		lineageTag: 867fd06e-8d8f-4721-8b5d-15c4988b9c43
+
+	measure 'Latest Common Ratio Month' =
+			VAR choice = SELECTEDVALUE ( 'Quarterly until'[Period], "Latest" )
+			VAR cutOff = [Latest LFS Occupation Month]
+			RETURN
+			    IF ( choice <> "Latest", [Quarterly last],
+			        MAXX ( FILTER ( ALL ( 'Quarterly observations' ),
+			            EDATE ( 'Quarterly observations'[Point], 2 ) <= cutOff && NOT ISBLANK ( [Unemployment to Job Vacancy Ratio] ) ),
+			            'Quarterly observations'[Point] ) )
 		formatString: General Date
 		lineageTag: f72fbc65-57a8-433c-83e7-8d454c96724c
+
+	measure 'Ratio quarter' =
+			VAR d = [Latest Common Ratio Month]
+			RETURN IF ( NOT ISBLANK ( d ), FORMAT ( d, "yyyy" ) & " Q" & QUARTER ( d ), "No data" )
+		lineageTag: 9815263c-a376-50a5-926a-fcc5a0ce0a9f
+
+	measure 'Ratio start' =
+			VAR choice = SELECTEDVALUE ( 'Quarterly from'[Period] )
+			VAR d = [Latest Common Ratio Month]
+			RETURN SWITCH ( choice, "Last 1 yr", EDATE ( d, -12 ), "Last 3 yrs", EDATE ( d, -36 ), "Last 5 yrs", EDATE ( d, -60 ), "Last 10 yrs", EDATE ( d, -120 ), [Quarterly first] )
+		formatString: General Date
+		lineageTag: 3e7bc83a-c7c7-54f5-b700-a9c78698f315
+
+	measure 'Ratio note' =
+			VAR d = [Latest Common Ratio Month]
+			RETURN SWITCH ( TRUE (),
+			    ISBLANK ( d ) || ISBLANK ( [Unemployment to Job Vacancy Ratio (Latest)] ), "No matched estimates for this quarter. Choose another end quarter.",
+			    [Ratio start] > d, "Choose a start quarter on or before the end quarter.",
+			    d = DATE ( 2015, 1, 1 ), "Use the NOC 422 ratio with caution. Statistics Canada flagged the group vacancy estimate E and withheld the ECE count.",
+			    "NOC 422 covers paraprofessional occupations in legal, social, community and education services. ECEs and assistants are a subset." )
+		lineageTag: c0d8120f-ae8d-5366-a524-51050818799f
+
+	measure 'Unemployed Persons (NOC 422 Latest)' =
+			VAR d = [Latest Common Ratio Month]
+			RETURN CALCULATE ( [Unemployed Persons (NOC 422)], REMOVEFILTERS ( 'Quarterly observations' ), 'Quarterly observations'[Point] = d )
+		formatString: #,0
+		lineageTag: fbf4a6fc-4e3e-4685-ad96-aac776c57569
+
+	measure 'Unemployed Persons (NOC 422) trend' =
+			VAR d = SELECTEDVALUE ( 'Quarterly observations'[Point] )
+			RETURN IF ( NOT ISBLANK ( d ) && d >= [Ratio start] && d <= [Latest Common Ratio Month] && NOT ISBLANK ( [Unemployment to Job Vacancy Ratio] ), [Unemployed Persons (NOC 422)] )
+		formatString: #,0
+		lineageTag: 977ffbcb-a210-5af0-83c7-ea2330f4e12c
+
+	measure 'Group vacancies (Latest)' =
+			VAR d = [Latest Common Ratio Month]
+			RETURN CALCULATE ( [Group vacancies], REMOVEFILTERS ( 'Quarterly observations' ), 'Quarterly observations'[Point] = d )
+		formatString: #,0
+		lineageTag: f9cbff20-6d84-5516-8d70-db77df9f4464
+
+	measure 'Group vacancies trend' =
+			VAR d = SELECTEDVALUE ( 'Quarterly observations'[Point] )
+			RETURN IF ( NOT ISBLANK ( d ) && d >= [Ratio start] && d <= [Latest Common Ratio Month] && NOT ISBLANK ( [Unemployment to Job Vacancy Ratio] ), [Group vacancies] )
+		formatString: #,0
+		lineageTag: ec55bc67-e3b2-527d-9fad-aa8329deb2e6
+
+	measure 'ECE Job Vacancies for Ratio (Latest)' =
+			VAR d = [Latest Common Ratio Month]
+			RETURN CALCULATE ( [ECE Job Vacancies for Ratio], REMOVEFILTERS ( 'Quarterly observations' ), 'Quarterly observations'[Point] = d )
+		formatString: #,0
+		lineageTag: c81aff97-2a10-4f99-811d-70e4ba459c11
+
+	measure 'Unemployment to Job Vacancy Ratio (Latest)' =
+			VAR d = [Latest Common Ratio Month]
+			RETURN CALCULATE ( [Unemployment to Job Vacancy Ratio], REMOVEFILTERS ( 'Quarterly observations' ), 'Quarterly observations'[Point] = d )
+		formatString: 0.00
+		lineageTag: 36530b2d-02c6-4b50-b25c-84ed6d091b33
+
+	measure 'Unemployment to Job Vacancy Ratio trend' =
+			VAR d = SELECTEDVALUE ( 'Quarterly observations'[Point] )
+			RETURN IF ( NOT ISBLANK ( d ) && d >= [Ratio start] && d <= [Latest Common Ratio Month] && NOT ISBLANK ( [Unemployment to Job Vacancy Ratio] ), [Unemployment to Job Vacancy Ratio] )
+		formatString: 0.00
+		lineageTag: e2f04157-2bac-5ff4-a578-9d3789a56996
 
 	column Date
 		dataType: dateTime

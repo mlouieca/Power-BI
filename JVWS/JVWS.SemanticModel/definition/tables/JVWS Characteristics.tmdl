@@ -1,66 +1,187 @@
 table 'JVWS Characteristics'
 	lineageTag: 18dc06b6-e4e5-40b2-a577-eb750208820c
 
-	measure 'Characteristic Job Vacancies' = ```
-			
-			CALCULATE(
-			    SUM('JVWS Characteristics'[VALUE]),
-			    'JVWS Characteristics'[Statistics] = "Job vacancies"
-			)
-			
-			```
-		lineageTag: a9a8e715-03b8-462b-88a0-3bc065c7e2ea
+	column Category
+		dataType: string
+		lineageTag: 9c4ccb78-d1ae-5a4f-868f-661d6a13396b
+		summarizeBy: none
+		sourceColumn: Category
+		sortByColumn: 'Characteristic Sort'
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
+	column STATUS
+		dataType: string
+		lineageTag: e64a7579-22d7-5f9b-855c-7739387b5f6d
+		summarizeBy: none
+		sourceColumn: STATUS
 
-	measure 'Characteristic Job Vacancies (Latest)' = ```
-			
-			VAR _LatestDate = [Characteristic Latest Month]
-			RETURN
-			CALCULATE(
-			    [Characteristic Job Vacancies],
-			    TREATAS({_LatestDate}, DateTable[Date])
-			)
-			
-			```
-		lineageTag: 2c7d6d32-6c25-42ea-8ac8-7fc88cf6778f
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Characteristic Proportion of Vacancies' = ```
-			
-			CALCULATE(
-			    AVERAGE('JVWS Characteristics'[VALUE]),
-			    'JVWS Characteristics'[Statistics] = "Proportion of job vacancies"
-			)
-			
-			```
-		formatString: 0.0
-		lineageTag: 1926ec86-2df9-4b4e-83e4-09de65c786c4
-
-	measure 'Characteristic Proportion of Vacancies (Latest)' = ```
-			
-			VAR _LatestDate = [Characteristic Latest Month]
-			RETURN
-			CALCULATE(
-			    [Characteristic Proportion of Vacancies],
-			    TREATAS({_LatestDate}, DateTable[Date])
-			)
-			
-			```
-		formatString: 0.0
-		lineageTag: 7252aa49-5d1f-45b1-9ae9-96b68d423e32
-
-	measure 'Characteristic Latest Month' = ```
-			
-			CALCULATE(
-			    MAX('JVWS Characteristics'[Date]),
-			    REMOVEFILTERS(DateTable)
-			)
-			
-			```
+	measure 'Characteristic Latest Month' =
+			VAR lastSource = CALCULATE ( MAX ( 'JVWS Characteristics'[Date] ), REMOVEFILTERS ( 'JVWS Characteristics' ) )
+			RETURN IF ( SELECTEDVALUE ( 'Quarterly until'[Period], "Latest" ) = "Latest", lastSource, [Quarterly last] )
 		formatString: General Date
 		lineageTag: e2b85071-f5b8-4def-8db3-4a2977ebd858
+
+	measure 'Vacancy quarter' =
+			VAR d = [Characteristic Latest Month]
+			RETURN IF ( NOT ISBLANK ( d ), FORMAT ( d, "yyyy" ) & " Q" & QUARTER ( d ), "Refresh data" )
+		lineageTag: a32fbe7f-6b6c-5e6e-9b26-5f8ab5f55496
+
+	measure 'Characteristic Job Vacancies' =
+			VAR oneCategory = HASONEVALUE ( 'JVWS Characteristics'[Category] )
+			VAR allCategories = NOT ISFILTERED ( 'JVWS Characteristics'[Category] ) && NOT ISFILTERED ( 'JVWS Characteristics'[Characteristic Group] ) && NOT ISFILTERED ( 'JVWS Characteristics'[Job vacancy characteristics] )
+			RETURN
+			    IF ( HASONEVALUE ( 'JVWS Characteristics'[GEO] ) && HASONEVALUE ( 'JVWS Characteristics'[Date] ),
+			        SWITCH ( TRUE (),
+			            oneCategory, CALCULATE ( SELECTEDVALUE ( 'JVWS Characteristics'[VALUE] ), 'JVWS Characteristics'[Statistics] = "Job vacancies" ),
+			            allCategories, CALCULATE ( SELECTEDVALUE ( 'JVWS Characteristics'[VALUE] ), 'JVWS Characteristics'[Statistics] = "Job vacancies", 'JVWS Characteristics'[Category] = "All vacancies" )
+			        )
+			    )
+		formatString: #,0
+		lineageTag: a9a8e715-03b8-462b-88a0-3bc065c7e2ea
+
+	measure 'Characteristic Job Vacancies (Latest)' =
+			VAR d = [Characteristic Latest Month]
+			RETURN CALCULATE ( [Characteristic Job Vacancies], REMOVEFILTERS ( DateTable ), 'JVWS Characteristics'[Date] = d )
+		formatString: #,0
+		lineageTag: 2c7d6d32-6c25-42ea-8ac8-7fc88cf6778f
+
+	measure 'Vacancy Count display' =
+			VAR d = [Characteristic Latest Month]
+			VAR amount = [Characteristic Job Vacancies (Latest)]
+			VAR grade = CALCULATE ( SELECTEDVALUE ( 'JVWS Characteristics'[STATUS] ), REMOVEFILTERS ( DateTable ), 'JVWS Characteristics'[Date] = d, 'JVWS Characteristics'[Statistics] = "Job vacancies" )
+			RETURN
+			    IF ( NOT ISBLANK ( amount ), FORMAT ( amount, "#,0" ) & IF ( grade = "E", " E" ),
+			        IF ( grade IN { "F", "x" }, grade, IF ( NOT ISBLANK ( grade ), "—" ) )
+			    )
+		lineageTag: 685b54f5-f571-5fe6-946c-a446317d989e
+
+	measure 'Characteristic Proportion of Vacancies' =
+			VAR oneCategory = HASONEVALUE ( 'JVWS Characteristics'[Category] )
+			VAR allCategories = NOT ISFILTERED ( 'JVWS Characteristics'[Category] ) && NOT ISFILTERED ( 'JVWS Characteristics'[Characteristic Group] ) && NOT ISFILTERED ( 'JVWS Characteristics'[Job vacancy characteristics] )
+			RETURN
+			    IF ( HASONEVALUE ( 'JVWS Characteristics'[GEO] ) && HASONEVALUE ( 'JVWS Characteristics'[Date] ),
+			        SWITCH ( TRUE (),
+			            oneCategory, CALCULATE ( SELECTEDVALUE ( 'JVWS Characteristics'[VALUE] ), 'JVWS Characteristics'[Statistics] = "Proportion of job vacancies" ) / 100,
+			            allCategories, CALCULATE ( SELECTEDVALUE ( 'JVWS Characteristics'[VALUE] ), 'JVWS Characteristics'[Statistics] = "Proportion of job vacancies", 'JVWS Characteristics'[Category] = "All vacancies" ) / 100
+			        )
+			    )
+		formatString: 0.0%
+		lineageTag: 1926ec86-2df9-4b4e-83e4-09de65c786c4
+
+	measure 'Characteristic Proportion of Vacancies (Latest)' =
+			VAR d = [Characteristic Latest Month]
+			RETURN CALCULATE ( [Characteristic Proportion of Vacancies], REMOVEFILTERS ( DateTable ), 'JVWS Characteristics'[Date] = d )
+		formatString: 0.0%
+		lineageTag: 7252aa49-5d1f-45b1-9ae9-96b68d423e32
+
+	measure 'Vacancy Share display' =
+			VAR d = [Characteristic Latest Month]
+			VAR amount = [Characteristic Proportion of Vacancies (Latest)]
+			VAR grade = CALCULATE ( SELECTEDVALUE ( 'JVWS Characteristics'[STATUS] ), REMOVEFILTERS ( DateTable ), 'JVWS Characteristics'[Date] = d, 'JVWS Characteristics'[Statistics] = "Proportion of job vacancies" )
+			RETURN
+			    IF ( NOT ISBLANK ( amount ), FORMAT ( amount, "0.0%" ) & IF ( grade = "E", " E" ),
+			        IF ( grade IN { "F", "x" }, grade, IF ( NOT ISBLANK ( grade ), "—" ) )
+			    )
+		lineageTag: f40c0aa3-781a-5664-a083-4eea0561b952
+
+	measure 'Characteristic Offered Wage' =
+			VAR oneCategory = HASONEVALUE ( 'JVWS Characteristics'[Category] )
+			VAR allCategories = NOT ISFILTERED ( 'JVWS Characteristics'[Category] ) && NOT ISFILTERED ( 'JVWS Characteristics'[Characteristic Group] ) && NOT ISFILTERED ( 'JVWS Characteristics'[Job vacancy characteristics] )
+			RETURN
+			    IF ( HASONEVALUE ( 'JVWS Characteristics'[GEO] ) && HASONEVALUE ( 'JVWS Characteristics'[Date] ),
+			        SWITCH ( TRUE (),
+			            oneCategory, CALCULATE ( SELECTEDVALUE ( 'JVWS Characteristics'[VALUE] ), 'JVWS Characteristics'[Statistics] = "Average offered hourly wage" ),
+			            allCategories, CALCULATE ( SELECTEDVALUE ( 'JVWS Characteristics'[VALUE] ), 'JVWS Characteristics'[Statistics] = "Average offered hourly wage", 'JVWS Characteristics'[Category] = "All vacancies" )
+			        )
+			    )
+		formatString: $0.00
+		lineageTag: 3c3afd7b-7676-57f8-a63f-707a1d143127
+
+	measure 'Characteristic Offered Wage (Latest)' =
+			VAR d = [Characteristic Latest Month]
+			RETURN CALCULATE ( [Characteristic Offered Wage], REMOVEFILTERS ( DateTable ), 'JVWS Characteristics'[Date] = d )
+		formatString: $0.00
+		lineageTag: 3fc88f33-4e5d-569a-a119-a1bcefd8c71a
+
+	measure 'Vacancy Wage display' =
+			VAR d = [Characteristic Latest Month]
+			VAR amount = [Characteristic Offered Wage (Latest)]
+			VAR grade = CALCULATE ( SELECTEDVALUE ( 'JVWS Characteristics'[STATUS] ), REMOVEFILTERS ( DateTable ), 'JVWS Characteristics'[Date] = d, 'JVWS Characteristics'[Statistics] = "Average offered hourly wage" )
+			RETURN
+			    IF ( NOT ISBLANK ( amount ), FORMAT ( amount, "$0.00" ) & IF ( grade = "E", " E" ),
+			        IF ( grade IN { "F", "x" }, grade, IF ( NOT ISBLANK ( grade ), "—" ) )
+			    )
+		lineageTag: afd2fd9b-8a11-5557-8537-b7a4893fffed
+
+	measure 'Vacancy share change' =
+			VAR d = [Characteristic Latest Month]
+			VAR priorDate = EDATE ( d, -12 )
+			VAR hasRow = CALCULATE ( COUNTROWS ( 'JVWS Characteristics' ), REMOVEFILTERS ( DateTable ), 'JVWS Characteristics'[Date] = d ) > 0
+			VAR currentShare = [Characteristic Proportion of Vacancies (Latest)]
+			VAR priorShare = CALCULATE ( [Characteristic Proportion of Vacancies], REMOVEFILTERS ( DateTable ), 'JVWS Characteristics'[Date] = priorDate )
+			VAR uncertain = CALCULATE ( COUNTROWS ( 'JVWS Characteristics' ), REMOVEFILTERS ( DateTable ), 'JVWS Characteristics'[Date] IN { d, priorDate }, 'JVWS Characteristics'[Statistics] = "Proportion of job vacancies", 'JVWS Characteristics'[STATUS] = "E" )
+			VAR breakInSeries = SELECTEDVALUE ( 'JVWS Characteristics'[Characteristic Group] ) = "Duration of job vacancy" && YEAR ( d ) = 2020
+			RETURN IF ( NOT ISBLANK ( currentShare ) && NOT ISBLANK ( priorShare ) && NOT breakInSeries,
+			    FORMAT ( 100 * ( currentShare - priorShare ), "+0.0;-0.0;0.0" ) & IF ( uncertain > 0, " E" ), IF ( hasRow, "—" ) )
+		lineageTag: 36ac17c0-c1f6-5260-ab3e-878f4810c3b7
+
+	measure 'All ECE snapshot' =
+			VAR result = CALCULATE ( [Vacancy Count display], 'JVWS Characteristics'[Category] = "All vacancies" )
+			RETURN COALESCE ( result, "—" )
+		lineageTag: 6482f3c6-f834-5d9b-89e8-56821bb6e7c7
+
+	measure 'Full time snapshot' =
+			VAR result = CALCULATE ( [Vacancy Share display], 'JVWS Characteristics'[Category] = "Full-time" )
+			RETURN COALESCE ( result, "—" )
+		lineageTag: c13d06ab-d391-520e-afaa-53c62ef1422e
+
+	measure 'Permanent snapshot' =
+			VAR result = CALCULATE ( [Vacancy Share display], 'JVWS Characteristics'[Category] = "Permanent" )
+			RETURN COALESCE ( result, "—" )
+		lineageTag: bc5154f3-1c8f-5b38-8cf5-3bef6b3fbfa6
+
+	measure 'Ongoing snapshot' =
+			VAR result = CALCULATE ( [Vacancy Share display], 'JVWS Characteristics'[Category] = "Ongoing recruitment" )
+			RETURN COALESCE ( result, "—" )
+		lineageTag: 99fa2f7c-8425-56fc-94ca-9301dbebfc70
+
+	measure 'Non university snapshot' =
+			VAR result = CALCULATE ( [Vacancy Share display], 'JVWS Characteristics'[Category] = "Non-university credential" )
+			RETURN COALESCE ( result, "—" )
+		lineageTag: c32bf7aa-6cb3-54b8-862d-0f7f22fba205
+
+	measure 'College snapshot' =
+			VAR result = CALCULATE ( [Vacancy Share display], 'JVWS Characteristics'[Category] = "College, CEGEP or other non-university" )
+			RETURN COALESCE ( result, "—" )
+		lineageTag: da6fdaa7-8037-502a-885b-e501c69682fc
+
+	measure 'College trend' =
+			VAR d = SELECTEDVALUE ( 'Quarterly observations'[Point] )
+			VAR endDate = [Characteristic Latest Month]
+			RETURN IF ( NOT ISBLANK ( d ) && d <= endDate && d > EDATE ( endDate, -60 ),
+			    CALCULATE ( [Characteristic Proportion of Vacancies], 'JVWS Characteristics'[Date] = d, 'JVWS Characteristics'[Category] = "College, CEGEP or other non-university", 'JVWS Characteristics'[STATUS] <> "E" ) )
+		formatString: 0.0%
+		lineageTag: a4e5da37-e2d6-5815-b333-87c725607f16
+
+	measure 'Trade snapshot' =
+			VAR result = CALCULATE ( [Vacancy Share display], 'JVWS Characteristics'[Category] = "Trade or apprenticeship" )
+			RETURN COALESCE ( result, "—" )
+		lineageTag: ded7da46-b2b9-54eb-b009-9f5635e766a6
+
+	measure 'Trade trend' =
+			VAR d = SELECTEDVALUE ( 'Quarterly observations'[Point] )
+			VAR endDate = [Characteristic Latest Month]
+			RETURN IF ( NOT ISBLANK ( d ) && d <= endDate && d > EDATE ( endDate, -60 ),
+			    CALCULATE ( [Characteristic Proportion of Vacancies], 'JVWS Characteristics'[Date] = d, 'JVWS Characteristics'[Category] = "Trade or apprenticeship", 'JVWS Characteristics'[STATUS] <> "E" ) )
+		formatString: 0.0%
+		lineageTag: a21ef484-71bf-5e9d-aa4b-543ff5939872
+
+	measure 'High school trend' =
+			VAR d = SELECTEDVALUE ( 'Quarterly observations'[Point] )
+			VAR endDate = [Characteristic Latest Month]
+			RETURN IF ( NOT ISBLANK ( d ) && d <= endDate && d > EDATE ( endDate, -60 ),
+			    CALCULATE ( [Characteristic Proportion of Vacancies], 'JVWS Characteristics'[Date] = d, 'JVWS Characteristics'[Category] = "High school or equivalent", 'JVWS Characteristics'[STATUS] <> "E" ) )
+		formatString: 0.0%
+		lineageTag: e76ed726-7357-5613-adee-15bb1341b8c7
 
 	column Date
 		dataType: dateTime
@@ -158,51 +279,52 @@ table 'JVWS Characteristics'
 				    Content = Custom1{0}[Content],
 				    #"Imported CSV" = Csv.Document(Content,[Delimiter=",", Columns=17, Encoding=65001, QuoteStyle=QuoteStyle.None]),
 				    #"Promoted Headers" = Table.PromoteHeaders(#"Imported CSV", [PromoteAllScalars=true]),
-				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"REF_DATE", type date}, {"GEO", type text}, {"DGUID", type text}, {"National Occupational Classification", type text}, {"Job vacancy characteristics", type text}, {"Statistics", type text}, {"UOM", type text}, {"UOM_ID", Int64.Type}, {"SCALAR_FACTOR", type text}, {"SCALAR_ID", Int64.Type}, {"VECTOR", type text}, {"COORDINATE", type text}, {"VALUE", type number}, {"STATUS", type text}, {"SYMBOL", type text}, {"TERMINATED", type text}, {"DECIMALS", Int64.Type}}),
-				    #"Filtered Characteristics" = Table.SelectRows(#"Changed Type", each List.Contains({
-				        "Full-time",
-				        "Part-time",
-				        "Less than 1 year",
-				        "1 year to less than 3 years",
-				        "3 years to less than 5 years",
-				        "5 years to less than 8 years",
-				        "8 years or more",
-				        "Less than 15 days",
-				        "15 to 29 days",
-				        "30 to 59 days",
-				        "60 to 89 days",
-				        "90 to 119 days",
-				        "120 days or more"
-				    }, [Job vacancy characteristics])),
-				    #"Removed Columns" = Table.RemoveColumns(#"Filtered Characteristics",{"UOM", "UOM_ID", "SCALAR_FACTOR", "SCALAR_ID", "VECTOR", "COORDINATE", "STATUS", "SYMBOL", "TERMINATED", "DECIMALS", "DGUID"}),
+				    #"ECE rows" = Table.SelectRows(#"Promoted Headers", each Text.EndsWith([National Occupational Classification], "[42202]")),
+				    #"Changed Type" = Table.TransformColumnTypes(#"ECE rows",{{"REF_DATE", type date}, {"GEO", type text}, {"DGUID", type text}, {"National Occupational Classification", type text}, {"Job vacancy characteristics", type text}, {"Statistics", type text}, {"UOM", type text}, {"UOM_ID", Int64.Type}, {"SCALAR_FACTOR", type text}, {"SCALAR_ID", Int64.Type}, {"VECTOR", type text}, {"COORDINATE", type text}, {"VALUE", type number}, {"STATUS", type text}, {"SYMBOL", type text}, {"TERMINATED", type text}, {"DECIMALS", Int64.Type}}),
+				    // Member IDs from dimension 3 distinguish the two "Constantly recruiting" series.
+				    Categories = #table(type table [Member = text, GroupName = text, Category = text, SortKey = Int64.Type], {
+				        {"1", "All vacancies", "All vacancies", 1},
+				        {"2", "Full-time or part-time", "Full-time", 2},
+				        {"3", "Full-time or part-time", "Part-time", 3},
+				        {"31", "Type of position", "Permanent", 31},
+				        {"32", "Type of position", "Temporary", 32},
+				        {"7", "Education subtotal", "Non-university credential", 7},
+				        {"5", "Minimum education", "No minimum education", 5},
+				        {"6", "Minimum education", "High school or equivalent", 6},
+				        {"8", "Minimum education", "Trade or apprenticeship", 8},
+				        {"9", "Minimum education", "College, CEGEP or other non-university", 9},
+				        {"10", "Minimum education", "University below bachelor’s", 10},
+				        {"12", "Minimum education", "Bachelor’s degree", 12},
+				        {"13", "Minimum education", "Above bachelor’s degree", 13},
+				        {"18", "Minimum experience level sought", "Less than 1 year", 18},
+				        {"19", "Minimum experience level sought", "1 to under 3 years", 19},
+				        {"20", "Minimum experience level sought", "3 to under 5 years", 20},
+				        {"21", "Minimum experience level sought", "5 to under 8 years", 21},
+				        {"22", "Minimum experience level sought", "8 years or more", 22},
+				        {"24", "Duration of job vacancy", "Under 15 days", 24},
+				        {"25", "Duration of job vacancy", "15 to 29 days", 25},
+				        {"26", "Duration of job vacancy", "30 to 59 days", 26},
+				        {"27", "Duration of job vacancy", "60 to 89 days", 27},
+				        {"28", "Duration of job vacancy", "90 days or more", 28},
+				        {"29", "Duration of job vacancy", "Always recruiting", 29},
+				        {"45", "Duration of job vacancy", "90 to 119 days", 45},
+				        {"46", "Duration of job vacancy", "120 days or more", 46},
+				        {"48", "Continuity of recruitment", "Ongoing recruitment", 29},
+				        {"49", "Continuity of recruitment", "Recruitment ends", 49}
+				    }),
+				    #"Member ID" = Table.AddColumn(#"Changed Type", "Member", each Text.Split([COORDINATE], "."){2}, type text),
+				    // Before 2020 the duration question included ongoing recruitment and a single 90+ band.
+				    #"Applicable rows" = Table.SelectRows(#"Member ID", each
+				        if [REF_DATE] < #date(2020, 1, 1) then not List.Contains({"45","46","48","49"}, [Member])
+				        else not List.Contains({"28","29"}, [Member])),
+				    #"Filtered Characteristics" = Table.Join(#"Applicable rows", "Member", Categories, "Member", JoinKind.Inner),
+				    #"Removed Columns" = Table.RemoveColumns(#"Filtered Characteristics",{"UOM", "UOM_ID", "SCALAR_FACTOR", "SCALAR_ID", "VECTOR", "COORDINATE", "Member", "SYMBOL", "TERMINATED", "DECIMALS", "DGUID"}),
 				    #"Renamed Columns" = Table.RenameColumns(#"Removed Columns",{{"REF_DATE", "Date"}}),
 				    #"Inserted Text Between Delimiters" = Table.AddColumn(#"Renamed Columns", "NOC_5", each try Text.BetweenDelimiters([National Occupational Classification], "[", "]") otherwise null, type text),
 				    #"Filtered Occupation" = Table.SelectRows(#"Inserted Text Between Delimiters", each [NOC_5] = "42202"),
 				    #"Added Occupation Label" = Table.AddColumn(#"Filtered Occupation", "Occupation Label", each Text.BeforeDelimiter([National Occupational Classification], " [") & " (" & [NOC_5] & ")", type text),
-				    #"Added Characteristic Group" = Table.AddColumn(#"Added Occupation Label", "Characteristic Group", each
-				        if List.Contains({"Full-time", "Part-time"}, [Job vacancy characteristics]) then "Full-time or part-time"
-				        else if List.Contains({"Less than 15 days", "15 to 29 days", "30 to 59 days", "60 to 89 days", "90 to 119 days", "120 days or more"}, [Job vacancy characteristics]) then "Duration of job vacancy"
-				        else if List.Contains({"Less than 1 year", "1 year to less than 3 years", "3 years to less than 5 years", "5 years to less than 8 years", "8 years or more"}, [Job vacancy characteristics]) then "Minimum experience level sought"
-				        else "Other",
-				        type text
-				    ),
-				    #"Added Characteristic Sort" = Table.AddColumn(#"Added Characteristic Group", "Characteristic Sort", each
-				        if [Job vacancy characteristics] = "Full-time" then 1
-				        else if [Job vacancy characteristics] = "Part-time" then 2
-				        else if [Job vacancy characteristics] = "Less than 1 year" then 11
-				        else if [Job vacancy characteristics] = "1 year to less than 3 years" then 12
-				        else if [Job vacancy characteristics] = "3 years to less than 5 years" then 13
-				        else if [Job vacancy characteristics] = "5 years to less than 8 years" then 14
-				        else if [Job vacancy characteristics] = "8 years or more" then 15
-				        else if [Job vacancy characteristics] = "Less than 15 days" then 21
-				        else if [Job vacancy characteristics] = "15 to 29 days" then 22
-				        else if [Job vacancy characteristics] = "30 to 59 days" then 23
-				        else if [Job vacancy characteristics] = "60 to 89 days" then 24
-				        else if [Job vacancy characteristics] = "90 to 119 days" then 25
-				        else if [Job vacancy characteristics] = "120 days or more" then 26
-				        else 99,
-				        Int64.Type
-				    )
+				    #"Added Characteristic Group" = Table.RenameColumns(#"Added Occupation Label", {{"GroupName", "Characteristic Group"}}),
+				    #"Added Characteristic Sort" = Table.RenameColumns(#"Added Characteristic Group", {{"SortKey", "Characteristic Sort"}})
 				in
 				    #"Added Characteristic Sort"
 

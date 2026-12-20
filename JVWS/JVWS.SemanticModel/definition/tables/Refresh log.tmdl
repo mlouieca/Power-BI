@@ -359,8 +359,7 @@ table 'Refresh log'
 		lineageTag: 7ffae6f3-cb31-5e07-81e4-3dd3fe8a7ea5
 
 	measure 'Detail Latest Common Ratio Month' =
-			[Latest Common Ratio Month]
-		formatString: MMM yyyy
+			[Ratio quarter]
 		displayFolder: Analysis\Detail
 		lineageTag: d52c608d-6d19-50ca-8477-2dfc774b9f56
 
@@ -371,8 +370,7 @@ table 'Refresh log'
 		lineageTag: f1e729d2-ae11-51bb-b338-4bdcc4da19a1
 
 	measure 'Detail Characteristic Latest Month' =
-			[Characteristic Latest Month]
-		formatString: MMM yyyy
+			[Vacancy quarter]
 		displayFolder: Analysis\Detail
 		lineageTag: e69c0146-c640-59ea-80ca-16d8cc095b2b
 
