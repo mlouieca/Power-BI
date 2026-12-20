@@ -5,7 +5,7 @@
     "x": 24,
     "y": 18,
     "z": 0,
-    "height": 475,
+    "height": 398,
     "width": 516,
     "tabOrder": 0
   },
@@ -19,10 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Repository Overview",
+                    "value": "Repository overview",
                     "textStyle": {
-                      "fontWeight": "bold",
-                      "fontSize": "24pt"
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "22pt",
+                      "color": "#163553"
                     }
                   }
                 ]
@@ -30,14 +31,24 @@
               {
                 "textRuns": [
                   {
-                    "value": "Power BI dashboards in this repository and the data sources behind them."
+                    "value": "Use Compare to check two periods in the time-series reports.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "color": "#253F55"
+                    }
                   }
                 ]
               },
               {
                 "textRuns": [
                   {
-                    "value": ""
+                    "value": "",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "color": "#253F55"
+                    }
                   }
                 ]
               },
@@ -46,7 +57,9 @@
                   {
                     "value": "DASHBOARDS",
                     "textStyle": {
-                      "fontWeight": "bold"
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "14pt",
+                      "color": "#00786B"
                     }
                   }
                 ]
@@ -54,70 +67,120 @@
               {
                 "textRuns": [
                   {
-                    "value": "CPI — Consumer Price Index, weights, and Building Construction Price Index"
+                    "value": "Census 2021   /   Children aged 0 to 5 by community",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "color": "#253F55"
+                    }
                   }
                 ]
               },
               {
                 "textRuns": [
                   {
-                    "value": "ECE — Early childhood educator employment, wages, and CPI context"
+                    "value": "CPI   /   Prices, basket weights and Bank of Canada outlook",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "color": "#253F55"
+                    }
                   }
                 ]
               },
               {
                 "textRuns": [
                   {
-                    "value": "JVWS — Job vacancies and offered wages for ECEs"
+                    "value": "ECE   /   Educator employment, wages and vacancies",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "color": "#253F55"
+                    }
                   }
                 ]
               },
               {
                 "textRuns": [
                   {
-                    "value": "LFS Annual — Annual labour force participation, family structure, gender wage gap, work absence"
+                    "value": "JVWS   /   Vacancies and offered hourly wages",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "color": "#253F55"
+                    }
                   }
                 ]
               },
               {
                 "textRuns": [
                   {
-                    "value": "LFS Monthly — Monthly labour force participation and family structure"
+                    "value": "Annual LFS   /   Family structure, wage gaps and absences",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "color": "#253F55"
+                    }
                   }
                 ]
               },
               {
                 "textRuns": [
                   {
-                    "value": "Population — Population estimates, projections, fertility, and age/gender breakdown"
+                    "value": "Monthly LFS   /   Participation and family composition",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "color": "#253F55"
+                    }
                   }
                 ]
               },
               {
                 "textRuns": [
                   {
-                    "value": "SEPH — Monthly employment, weekly and hourly earnings"
+                    "value": "Population   /   Estimates, fertility and projections",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "color": "#253F55"
+                    }
                   }
                 ]
               },
               {
                 "textRuns": [
                   {
-                    "value": "SEPH Annual — Annual employment, weekly and hourly earnings"
+                    "value": "Annual SEPH   /   Payroll jobs and earnings by year",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "color": "#253F55"
+                    }
                   }
                 ]
               },
               {
                 "textRuns": [
                   {
-                    "value": "USA — US CPS labour force data, with Canada/US inflation and LFS comparisons"
+                    "value": "Monthly SEPH   /   Payroll jobs and earnings by month",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "color": "#253F55"
+                    }
                   }
                 ]
               },
               {
                 "textRuns": [
                   {
-                    "value": ""
+                    "value": "USA   /   Canadian and U.S. labour markets and prices",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "color": "#253F55"
+                    }
                   }
                 ]
               }

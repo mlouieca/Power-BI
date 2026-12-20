@@ -105,7 +105,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quarterly Population Estimate, Canada'"
+                  "Value": "'Quarterly population for the selected region'"
                 }
               }
             }

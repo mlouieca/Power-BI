@@ -3,10 +3,10 @@
   "name": "00000000000000000021",
   "position": {
     "x": 24,
-    "y": 18,
+    "y": 10,
     "z": 1033,
-    "height": 44,
-    "width": 520,
+    "height": 46,
+    "width": 1232,
     "tabOrder": 1033
   },
   "visual": {
@@ -19,11 +19,19 @@
               {
                 "textRuns": [
                   {
-                    "value": "The Rurality Story",
+                    "value": "CENSUS 2021     ",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "24pt",
-                      "color": "#1F2933"
+                      "fontSize": "13pt",
+                      "color": "#00786B"
+                    }
+                  },
+                  {
+                    "value": "Rurality gradient",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "23pt",
+                      "color": "#163553"
                     }
                   }
                 ],

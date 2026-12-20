@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "JVWS year-over-year change Change",
+                    "value": "Year-over-year change in vacancies and offered wages",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "24pt",
-                      "color": "#1F2933"
+                      "color": "#163553"
                     }
                   }
                 ],

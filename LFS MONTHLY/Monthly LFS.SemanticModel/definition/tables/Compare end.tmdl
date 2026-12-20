@@ -1,0 +1,23 @@
+table 'Compare end'
+	lineageTag: 28967a0e-5507-4ea4-ba1e-6e88735f1aea
+
+	column Period
+		lineageTag: 5da957d2-7d1c-47ae-bca6-5a0c10d165bb
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Period]
+
+	column Point
+		isHidden
+		lineageTag: ef6f3884-e000-42f0-85fd-b83ba06b90ff
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Point]
+
+	partition 'Compare end' = calculated
+		mode: import
+		source =
+				VAR Points = FILTER ( VALUES ( 'LFS_FamilyStructure_14100397'[REF_DATE] ), NOT ISBLANK ( 'LFS_FamilyStructure_14100397'[REF_DATE] ) )
+				VAR Periods = SELECTCOLUMNS ( Points, "Period", FORMAT ( 'LFS_FamilyStructure_14100397'[REF_DATE], "yyyy-MM" ), "Point", 'LFS_FamilyStructure_14100397'[REF_DATE] )
+				RETURN
+				    UNION ( Periods, ROW ( "Period", "Latest", "Point", MAXX ( Periods, [Point] ) ) )

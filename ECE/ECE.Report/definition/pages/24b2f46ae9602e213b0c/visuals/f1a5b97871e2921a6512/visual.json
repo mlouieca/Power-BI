@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Monthly ECE Seasonal Adjustment",
+                    "value": "Monthly ECE employment and seasonal patterns",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "24pt",
-                      "color": "#1F2933"
+                      "color": "#163553"
                     }
                   }
                 ],

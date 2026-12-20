@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "JVWS Ranking",
+                    "value": "Occupations with the most job vacancies",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "24pt",
-                      "color": "#1F2933"
+                      "color": "#163553"
                     }
                   }
                 ],

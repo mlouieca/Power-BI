@@ -1,0 +1,23 @@
+table 'Compare end'
+	lineageTag: 95e599df-a01d-48ea-b4a0-6c463355ac16
+
+	column Period
+		lineageTag: 8e1f33c6-08af-4226-893b-456b8b92164f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Period]
+
+	column Point
+		isHidden
+		lineageTag: 26be854c-4cc1-4c3b-b01b-a704c351dd6a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Point]
+
+	partition 'Compare end' = calculated
+		mode: import
+		source =
+				VAR Points = FILTER ( VALUES ( 'Annual ECE'[Year] ), NOT ISBLANK ( 'Annual ECE'[Year] ) )
+				VAR Periods = SELECTCOLUMNS ( Points, "Period", FORMAT ( 'Annual ECE'[Year], "0000" ), "Point", 'Annual ECE'[Year] )
+				RETURN
+				    UNION ( Periods, ROW ( "Period", "Latest", "Point", MAXX ( Periods, [Point] ) ) )

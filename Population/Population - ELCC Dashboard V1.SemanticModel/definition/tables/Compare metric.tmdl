@@ -1,0 +1,65 @@
+table 'Compare metric'
+	lineageTag: 3e53d9b0-2eae-47e5-a24f-048b475a2f45
+
+	measure 'Comparison window' =
+			VAR FirstPoint = SELECTEDVALUE ( 'Compare start'[Point] )
+			VAR LastPoint = SELECTEDVALUE ( 'Compare end'[Point] )
+			RETURN
+			    SWITCH ( TRUE (),
+			        ISBLANK ( FirstPoint ) || ISBLANK ( LastPoint ), "Refresh data or select both periods",
+			        LastPoint <= FirstPoint, "Choose a later end period",
+			        SELECTEDVALUE ( 'Compare start'[Period] ) & "  to  " & FORMAT ( LastPoint, "0000" ) )
+		lineageTag: 40ffa403-541b-437c-92f7-444bc360ed44
+
+	measure 'Comparison value' =
+			VAR MetricName = SELECTEDVALUE ( 'Compare metric'[Indicator] )
+			RETURN
+			    SWITCH ( MetricName,
+			            "Children aged 0 to 5", CALCULATE ( [Pop Age 0-5 (Actual)], 'Pop_Annual_AgeGender'[Gender] = "Total - gender" ),
+			            "Children aged 0 to 12", CALCULATE ( [Pop Age 0-12 (Actual)], 'Pop_Annual_AgeGender'[Gender] = "Total - gender" )
+			    )
+		lineageTag: bac8aa53-2e58-438b-8d26-cab15e3f8f3f
+
+	measure 'Period start value' =
+			VAR FirstPoint = SELECTEDVALUE ( 'Compare start'[Point] )
+			VAR LastPoint = SELECTEDVALUE ( 'Compare end'[Point] )
+			RETURN
+			    IF ( NOT ISBLANK ( FirstPoint ) && LastPoint > FirstPoint,
+			        CALCULATE ( [Comparison value], 'Pop_Annual_AgeGender'[REF_DATE] = FirstPoint )
+			    )
+		formatString: #,0
+		lineageTag: b690c95e-e2f0-4ab8-9a6d-259b59bedeb7
+
+	measure 'Period end value' =
+			VAR FirstPoint = SELECTEDVALUE ( 'Compare start'[Point] )
+			VAR LastPoint = SELECTEDVALUE ( 'Compare end'[Point] )
+			RETURN
+			    IF ( NOT ISBLANK ( FirstPoint ) && LastPoint > FirstPoint,
+			        CALCULATE ( [Comparison value], 'Pop_Annual_AgeGender'[REF_DATE] = LastPoint )
+			    )
+		formatString: #,0
+		lineageTag: 26f33789-e95f-4ef2-b075-93d5c99c1861
+
+	measure 'Endpoint change' =
+			VAR Initial = [Period start value]
+			VAR FinalValue = [Period end value]
+			RETURN
+			    IF ( NOT ISBLANK ( Initial ) && NOT ISBLANK ( FinalValue ), FinalValue - Initial )
+		formatString: +#,0;-#,0;#,0
+		lineageTag: 8b030c94-56f6-4fe5-b23f-f1cf36f9a19c
+
+	measure 'Endpoint growth' =
+			DIVIDE ( [Endpoint change], [Period start value] )
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: d5124351-32e2-4c3b-924a-372ced54bba7
+
+	column Indicator
+		lineageTag: 2e3d8d7e-6711-4b6a-a0ff-3aada07698fb
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Indicator]
+
+	partition 'Compare metric' = calculated
+		mode: import
+		source =
+				DATATABLE ( "Indicator", STRING, { { "Children aged 0 to 5" }, { "Children aged 0 to 12" } } )

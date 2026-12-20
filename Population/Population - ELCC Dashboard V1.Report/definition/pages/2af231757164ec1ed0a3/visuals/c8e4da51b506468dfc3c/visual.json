@@ -61,11 +61,12 @@
                       "Entity": "Pop_Projected"
                     }
                   },
-                  "Property": "Pop Age 0-12 (Projected)"
+                  "Property": "Projected all ages"
                 }
               },
-              "queryRef": "Pop_Projected.Pop Age 6-12 (Projected)",
-              "nativeQueryRef": "Pop Age 0-12 (Projected)"
+              "queryRef": "Pop_Projected.Projected all ages",
+              "nativeQueryRef": "Projected all ages",
+              "displayName": "People"
             }
           ]
         }
@@ -168,6 +169,51 @@
               "expr": {
                 "Literal": {
                   "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Projected population across all ages'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#163553'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
                 }
               }
             }

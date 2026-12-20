@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Annual ECE by Region",
+                    "value": "Regional estimates and change since 2019",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "24pt",
-                      "color": "#1F2933"
+                      "color": "#163553"
                     }
                   }
                 ],

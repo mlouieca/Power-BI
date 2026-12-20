@@ -1,0 +1,23 @@
+table 'Compare start'
+	lineageTag: fa182a5c-0c6d-4c37-89a2-a2c2fec3cd76
+
+	column Period
+		lineageTag: 71fbeeea-c37b-4618-b2a7-f8f5b04a046c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Period]
+
+	column Point
+		isHidden
+		lineageTag: 19f6104f-df60-426e-a9e4-4abadc76c526
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Point]
+
+	partition 'Compare start' = calculated
+		mode: import
+		source =
+				VAR Points = FILTER ( INTERSECT ( CALCULATETABLE ( VALUES ( 'Labour Force Comparison'[ReferenceMonth] ), 'Labour Force Comparison'[Country] = "Canada" ), CALCULATETABLE ( VALUES ( 'Labour Force Comparison'[ReferenceMonth] ), 'Labour Force Comparison'[Country] = "United States" ) ), NOT ISBLANK ( 'Labour Force Comparison'[ReferenceMonth] ) )
+				VAR Periods = SELECTCOLUMNS ( Points, "Period", FORMAT ( 'Labour Force Comparison'[ReferenceMonth], "yyyy-MM" ), "Point", 'Labour Force Comparison'[ReferenceMonth] )
+				RETURN
+				    Periods

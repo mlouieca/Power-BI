@@ -6,7 +6,7 @@
     "y": 56,
     "z": 1008,
     "height": 28,
-    "width": 980,
+    "width": 1232,
     "tabOrder": 1008
   },
   "visual": {
@@ -19,10 +19,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Compare child population size with selected indicator intensity; use denominator filters before interpreting small places.",
+                    "value": "Use the denominator filter to distinguish large child populations from high indicator rates in smaller communities.",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "13pt",
+                      "fontSize": "11pt",
                       "color": "#52606D"
                     }
                   }

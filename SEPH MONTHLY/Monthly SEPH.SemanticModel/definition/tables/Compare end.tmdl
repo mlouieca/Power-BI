@@ -1,0 +1,23 @@
+table 'Compare end'
+	lineageTag: e8522182-c37f-46e2-a182-ef15b8b08fb3
+
+	column Period
+		lineageTag: 245a633e-ef81-4e8d-ae26-f13e951b9495
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Period]
+
+	column Point
+		isHidden
+		lineageTag: 4ad5628c-d17b-4246-b222-4e3c6ec20e5a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Point]
+
+	partition 'Compare end' = calculated
+		mode: import
+		source =
+				VAR Points = FILTER ( VALUES ( 'SEPH Employment'[Date] ), NOT ISBLANK ( 'SEPH Employment'[Date] ) )
+				VAR Periods = SELECTCOLUMNS ( Points, "Period", FORMAT ( 'SEPH Employment'[Date], "yyyy-MM" ), "Point", 'SEPH Employment'[Date] )
+				RETURN
+				    UNION ( Periods, ROW ( "Period", "Latest", "Point", MAXX ( Periods, [Point] ) ) )

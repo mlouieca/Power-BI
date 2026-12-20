@@ -12,6 +12,7 @@ annotation PBI_QueryOrder = ["ECE","ECE Monthly","Unzip","14100287-eng","1410006
 
 annotation PBI_ProTooling = ["DevMode"]
 
+ref table 'Refresh log'
 ref table ECE
 ref table DateTable
 ref table DateTableTemplate_8e705fce-1122-4310-918a-619b6d2ada2e
@@ -30,6 +31,9 @@ ref table 'Annual LFS Wage'
 ref table 'CPI Annual'
 ref table 'ECE Seasonally Adjusted'
 ref table 'ECE Monthly'
+ref table 'Compare start'
+ref table 'Compare end'
+ref table 'Compare metric'
 ref table 'Seasonal Month'
 
 ref cultureInfo en-CA

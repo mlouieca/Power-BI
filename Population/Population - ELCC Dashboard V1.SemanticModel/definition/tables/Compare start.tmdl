@@ -1,0 +1,23 @@
+table 'Compare start'
+	lineageTag: 999eca48-4b98-4a84-8071-0a50ec2ee76b
+
+	column Period
+		lineageTag: 79ae4d78-9ba8-4e3c-bfb5-a72cf8de6ff7
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Period]
+
+	column Point
+		isHidden
+		lineageTag: 958db701-95f8-42ec-862a-62d898878f6f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Point]
+
+	partition 'Compare start' = calculated
+		mode: import
+		source =
+				VAR Points = FILTER ( VALUES ( 'Pop_Annual_AgeGender'[REF_DATE] ), NOT ISBLANK ( 'Pop_Annual_AgeGender'[REF_DATE] ) )
+				VAR Periods = SELECTCOLUMNS ( Points, "Period", FORMAT ( 'Pop_Annual_AgeGender'[REF_DATE], "0000" ), "Point", 'Pop_Annual_AgeGender'[REF_DATE] )
+				RETURN
+				    Periods

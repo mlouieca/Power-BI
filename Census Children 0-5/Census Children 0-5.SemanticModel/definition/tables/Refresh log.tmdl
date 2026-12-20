@@ -1,0 +1,29 @@
+table 'Refresh log'
+	lineageTag: 71d83c7f-b00a-4615-8ea5-a08759174a00
+
+	measure 'Status Overview' =
+			VAR Stamp = MAX ( 'Refresh log'[Captured UTC] )
+			VAR Detail = CALCULATE ( ( "2021 Census" ), REMOVEFILTERS () )
+			RETURN Detail & "     |     " & IF ( ISBLANK ( Stamp ), "Refresh required", "Model refreshed   " & FORMAT ( Stamp, "dd MMM yyyy  HH:mm" ) & " UTC" )
+		lineageTag: a51fe764-602a-4ae0-a0f4-9af2e494cce7
+
+	measure 'Status CSD Explorer' =
+			VAR Stamp = MAX ( 'Refresh log'[Captured UTC] )
+			VAR Detail = CALCULATE ( ( VAR Chosen = SELECTEDVALUE ( Indicator[Indicator], "Below LIM" )
+			VAR Area = IF ( NOT ISFILTERED ( Province[Province Name] ), "Canada", SELECTEDVALUE ( Province[Province Name] ) )
+			VAR Published = CALCULATE ( [Province Indicator Rate], REMOVEFILTERS ( Province ), Province[Province Name] = Area, Indicator[Indicator] = Chosen )
+			VAR Covered = CALCULATE ( [Reporting children], Indicator[Indicator] = Chosen )
+			RETURN "2021   |   Reporting base   " & FORMAT ( Covered, "#,##0" ) & " of " & FORMAT ( [CSD Children 0 to 5], "#,##0" ) & IF ( NOT ISBLANK ( Area ) && NOT ISBLANK ( Published ), "    |    " & Area & " benchmark   " & FORMAT ( Published, "0.0%" ) ) ) )
+			RETURN Detail & "     |     " & IF ( ISBLANK ( Stamp ), "Refresh required", "Model refreshed   " & FORMAT ( Stamp, "dd MMM yyyy  HH:mm" ) & " UTC" )
+		lineageTag: c04d3129-d7dd-49f6-bc97-ab97902f57f2
+
+	column 'Captured UTC'
+		dataType: dateTime
+		isHidden
+		lineageTag: 97edb048-b5ec-45a7-8baa-b461f4947917
+		summarizeBy: none
+		sourceColumn: Captured UTC
+
+	partition 'Refresh log' = m
+		mode: import
+		source = #table(type table [Captured UTC = datetime], {{DateTimeZone.RemoveZone(DateTimeZone.FixedUtcNow())}})

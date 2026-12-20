@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Annual SEPH Index",
+                    "value": "Annual payroll and earnings indexes (2019 = 100)",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "24pt",
-                      "color": "#1F2933"
+                      "color": "#163553"
                     }
                   }
                 ],

@@ -6,7 +6,7 @@
     "y": 56,
     "z": 1026,
     "height": 28,
-    "width": 980,
+    "width": 1232,
     "tabOrder": 1026
   },
   "visual": {
@@ -22,7 +22,7 @@
                     "value": "MIZ separates metropolitan, agglomeration, rural influence, and territorial outside-CA geographies.",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "13pt",
+                      "fontSize": "11pt",
                       "color": "#52606D"
                     }
                   }

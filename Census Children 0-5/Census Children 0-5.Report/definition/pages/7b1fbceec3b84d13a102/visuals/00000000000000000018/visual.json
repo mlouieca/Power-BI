@@ -3,9 +3,9 @@
   "name": "00000000000000000018",
   "position": {
     "x": 646,
-    "y": 432,
+    "y": 478,
     "z": 1024,
-    "height": 218,
+    "height": 190,
     "width": 610,
     "tabOrder": 1024
   },
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "CSD.CSD Name",
-              "nativeQueryRef": "CSD Name"
+              "nativeQueryRef": "CSD Name",
+              "displayName": "Community"
             },
             {
               "field": {
@@ -41,7 +42,8 @@
                 }
               },
               "queryRef": "CSD.Province Name",
-              "nativeQueryRef": "Province Name"
+              "nativeQueryRef": "Province Name",
+              "displayName": "Province"
             },
             {
               "field": {
@@ -55,7 +57,8 @@
                 }
               },
               "queryRef": "CSD.MIZ Analysis Label",
-              "nativeQueryRef": "MIZ Analysis Label"
+              "nativeQueryRef": "MIZ Analysis Label",
+              "displayName": "Area type"
             },
             {
               "field": {
@@ -69,7 +72,8 @@
                 }
               },
               "queryRef": "CSD.Public Denominator Flag",
-              "nativeQueryRef": "Public Denominator Flag"
+              "nativeQueryRef": "Public Denominator Flag",
+              "displayName": "Denominator"
             },
             {
               "field": {
@@ -83,7 +87,8 @@
                 }
               },
               "queryRef": "CSD.CSD Children 0 to 5",
-              "nativeQueryRef": "CSD Children 0 to 5"
+              "nativeQueryRef": "CSD Children 0 to 5",
+              "displayName": "Children"
             },
             {
               "field": {
@@ -97,7 +102,8 @@
                 }
               },
               "queryRef": "CSD.CSD Selected Indicator Children",
-              "nativeQueryRef": "CSD Selected Indicator Children"
+              "nativeQueryRef": "CSD Selected Indicator Children",
+              "displayName": "Count"
             },
             {
               "field": {
@@ -111,21 +117,23 @@
                 }
               },
               "queryRef": "CSD.CSD Selected Indicator Rate",
-              "nativeQueryRef": "CSD Selected Indicator Rate"
+              "nativeQueryRef": "CSD Selected Indicator Rate",
+              "displayName": "Rate"
             },
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "CSD Indicators"
+                      "Entity": "CSD"
                     }
                   },
-                  "Property": "Value Status"
+                  "Property": "Community status"
                 }
               },
-              "queryRef": "CSD Indicators.Value Status",
-              "nativeQueryRef": "Value Status"
+              "queryRef": "CSD.Community status",
+              "nativeQueryRef": "Community status",
+              "displayName": "Status"
             }
           ]
         }
@@ -244,6 +252,13 @@
       "title": [
         {
           "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'CSD detail table'"
+                }
+              }
+            },
             "show": {
               "expr": {
                 "Literal": {
@@ -251,10 +266,120 @@
                 }
               }
             },
-            "text": {
+            "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "'CSD detail table'"
+                  "Value": "12D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#163553'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "objects": {
+      "grid": [
+        {
+          "properties": {
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
+                }
+              }
+            },
+            "gridVertical": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#163553'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "fontColorPrimary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#253F55'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColorSecondary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#EDF5F6'"
+                    }
+                  }
                 }
               }
             }

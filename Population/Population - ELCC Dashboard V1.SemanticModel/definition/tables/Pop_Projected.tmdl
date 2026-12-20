@@ -1,6 +1,10 @@
 table Pop_Projected
 	lineageTag: 83ac20a4-675f-41dc-8478-21528f20c6c8
 
+	measure 'Projected all ages' = CALCULATE ( [Population (Projected)], Pop_Projected[Age group] = "All ages" )
+		formatString: #,0
+		lineageTag: bf3e555f-06a4-4e08-a046-1d66bedeec72
+
 	measure 'Population (Projected)' = ```
 			
 			SUM ( Pop_Projected[Value_Persons] )

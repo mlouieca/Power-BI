@@ -175,8 +175,12 @@ table 'MPR Inflation'
 				    QuarterlyRows = List.Transform({0..3}, (i) =>
 				        let yr = Date.Year(QuarterDates{i})
 				        in {yr, Text.From(yr) & " " & Quarters{i}, "Quarterly"} & Rates(Rows{Quarterly}{i+1}) & Rates(Rows{QuarterlyGDP}{i+1}) & {null, null} & Release),
-				    Output = #table(type table [Year=Int64.Type, Period=text, Frequency=text, CurrentRate=number, PriorRate=nullable number, CanadaCurrent=number, CanadaPrior=nullable number, WorldCurrent=nullable number, WorldPrior=nullable number, Issue=text, PriorIssue=text, SourceURL=text], AnnualRows & QuarterlyRows),
+				    Q4Rows = List.Transform({0..3}, (i) =>
+				    let yr = Years{i}, col = 6 + i
+				    in {yr, Text.From(yr) & " Q4", "Q4 outlook"} & Rates(Rows{Quarterly}{col}) & Rates(Rows{QuarterlyGDP}{col}) & {null, null} & Release),
+				    Output = #table(type table [Year=Int64.Type, Period=text, Frequency=text, CurrentRate=number, PriorRate=nullable number, CanadaCurrent=number, CanadaPrior=nullable number, WorldCurrent=nullable number, WorldPrior=nullable number, Issue=text, PriorIssue=text, SourceURL=text], AnnualRows & QuarterlyRows & Q4Rows),
 				    Validated = if Years = WorldYears and List.Contains(Years, Date.Year(Issue)) and List.Max(Years) > Date.Year(Issue)
+				        and List.LastN(Numbers(Rows{Quarterly-2}), 4) = Years and List.LastN(Rows{Quarterly-1}, 4) = List.Repeat({"Q4"}, 4)
 				        and Quarters = QuarterLabels and List.Contains(QuarterDates, Date.StartOfQuarter(Issue))
 				        and List.NonNullCount(Output[PriorRate]) >= 4 and List.NonNullCount(Output[WorldPrior]) >= 2
 				        then Output else error "Check MPR periods and prior projections."
