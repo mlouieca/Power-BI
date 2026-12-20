@@ -79,6 +79,40 @@
               "queryRef": "MPR Inflation.Inflation target",
               "nativeQueryRef": "Inflation target",
               "displayName": "2% target"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CPI"
+                    }
+                  },
+                  "Property": "Lab published CPI"
+                }
+              },
+              "queryRef": "CPI.Lab published CPI",
+              "nativeQueryRef": "Lab published CPI",
+              "displayName": "Actual"
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CPI"
+                    }
+                  },
+                  "Property": "Lab prior difference"
+                }
+              },
+              "queryRef": "CPI.Lab prior difference",
+              "nativeQueryRef": "Lab prior difference",
+              "displayName": "Actual less prior"
             }
           ]
         }
@@ -234,7 +268,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9D"
                 }
               }
             },
@@ -306,6 +340,24 @@
           "selector": {
             "metadata": "MPR Inflation.Inflation target"
           }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#552887'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "CPI.Lab published CPI"
+          }
         }
       ],
       "lineStyles": [
@@ -353,6 +405,34 @@
                 }
               }
             }
+          }
+        },
+        {
+          "properties": {
+            "showMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "markerSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "CPI.Lab published CPI"
           }
         }
       ],

@@ -1,0 +1,13 @@
+table 'Lab series'
+	lineageTag: 1b54eb77-7a09-52c1-acca-bd2541c4c999
+
+	column Indicator
+		lineageTag: a83def2f-7238-596d-bbc6-79b2de72ac9a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Indicator]
+
+	partition 'Lab series' = calculated
+		mode: import
+		source = DISTINCT ( SELECTCOLUMNS ( CPI, "Indicator", CPI[Products and product groups] ) )
+

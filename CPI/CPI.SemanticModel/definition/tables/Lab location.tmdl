@@ -1,0 +1,13 @@
+table 'Lab location'
+	lineageTag: 91ab45c5-c215-58cf-a436-288de93f926e
+
+	column Location
+		lineageTag: 74a7ce0e-cc17-5e72-88da-5010fcd2baae
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Location]
+
+	partition 'Lab location' = calculated
+		mode: import
+		source = DISTINCT ( SELECTCOLUMNS ( CPI, "Location", CPI[GEO] ) )
+

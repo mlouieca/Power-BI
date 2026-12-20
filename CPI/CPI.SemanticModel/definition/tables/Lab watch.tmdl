@@ -1,0 +1,13 @@
+table 'Lab watch'
+	lineageTag: a87c37ef-0e6d-56e0-a49c-24adbfc28b36
+
+	column Component
+		lineageTag: e54afffe-6bf1-506f-82a5-762ec83b74f3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Component]
+
+	partition 'Lab watch' = calculated
+		mode: import
+		source = DATATABLE ( "Component", STRING, { { "Child care services" }, { "All-items" }, { "Food" }, { "Shelter" }, { "Rent" }, { "Mortgage interest cost" }, { "Electricity" }, { "Transportation" }, { "Gasoline" }, { "Energy" } } )
+

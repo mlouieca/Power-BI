@@ -1,0 +1,13 @@
+table 'Lab view'
+	lineageTag: 60f35b0b-84be-5157-aed7-ecd2982d790e
+
+	column View
+		lineageTag: abae4c15-da2a-57e3-a986-3aa14add58c3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [View]
+
+	partition 'Lab view' = calculated
+		mode: import
+		source = DATATABLE ( "View", STRING, { { "Cumulative %" }, { "Index level" }, { "YoY %" }, { "MoM %" }, { "Rebased to 100" } } )
+

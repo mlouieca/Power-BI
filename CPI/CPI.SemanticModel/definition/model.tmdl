@@ -27,5 +27,14 @@ ref table 'CPI Start Month'
 ref table 'CPI End Month'
 ref table 'MPR Inflation'
 
+ref table 'Lab series'
+ref table 'Lab benchmark'
+ref table 'Lab location'
+ref table 'Lab view'
+ref table 'Lab window'
+ref table 'Lab watch'
+ref table 'Lab rows'
+ref table 'Lab milestone'
+
 ref cultureInfo en-CA
 

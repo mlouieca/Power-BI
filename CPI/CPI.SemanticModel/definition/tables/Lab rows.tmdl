@@ -1,0 +1,13 @@
+table 'Lab rows'
+	lineageTag: 9d24461f-6818-5f98-b720-29fc63c5185e
+
+	column Role
+		lineageTag: cd30a1db-8a62-5499-b551-14d2ca092927
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Role]
+
+	partition 'Lab rows' = calculated
+		mode: import
+		source = DATATABLE ( "Role", STRING, { { "1   Indicator" }, { "2   Benchmark" } } )
+
