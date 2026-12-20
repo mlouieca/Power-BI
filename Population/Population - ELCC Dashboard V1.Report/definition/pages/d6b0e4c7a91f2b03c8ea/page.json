@@ -3,7 +3,7 @@
   "name": "d6b0e4c7a91f2b03c8ea",
   "displayName": "Quarterly Population YoY",
   "displayOption": "FitToPage",
-  "height": 720,
+  "height": 758,
   "width": 1280,
   "objects": {
     "background": [
@@ -14,7 +14,7 @@
               "color": {
                 "expr": {
                   "Literal": {
-                    "Value": "'#F4F7FA'"
+                    "Value": "'#EDF3F8'"
                   }
                 }
               }

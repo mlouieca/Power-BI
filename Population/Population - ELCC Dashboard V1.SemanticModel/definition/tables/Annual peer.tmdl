@@ -1,0 +1,13 @@
+table 'Annual peer'
+	lineageTag: 7e6dc8ed-b7b1-506e-8f26-bb942d676c12
+
+	column 'Reference'
+		lineageTag: 39a26122-bb67-5b49-9748-e91aa766f58d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Reference]
+
+	partition 'Annual peer' = calculated
+		mode: import
+		source =
+			DISTINCT ( SELECTCOLUMNS ( VALUES ( 'Pop_Annual_AgeGender'[GEO] ), "Reference", 'Pop_Annual_AgeGender'[GEO] ) )

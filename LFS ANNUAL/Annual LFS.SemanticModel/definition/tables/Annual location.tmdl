@@ -1,0 +1,13 @@
+table 'Annual location'
+	lineageTag: e1cbc5f5-7c8e-5c2a-9624-e4b97dc8fee7
+
+	column 'Region'
+		lineageTag: 66882557-daf6-5b1b-96ae-6fa5a5d750ac
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Region]
+
+	partition 'Annual location' = calculated
+		mode: import
+		source =
+			DISTINCT ( SELECTCOLUMNS ( VALUES ( 'LFS_FamilyStructure_14100396_Annual'[GEO] ), "Region", 'LFS_FamilyStructure_14100396_Annual'[GEO] ) )

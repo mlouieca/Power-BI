@@ -1,9 +1,9 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "9dbf8acc34800d14c4ab",
-  "displayName": "Annual LFS 3",
+  "displayName": "Participation gaps",
   "displayOption": "FitToPage",
-  "height": 720,
+  "height": 758,
   "width": 1280,
   "objects": {
     "outspacePane": [
@@ -27,7 +27,7 @@
               "color": {
                 "expr": {
                   "Literal": {
-                    "Value": "'#F4F7FA'"
+                    "Value": "'#EDF3F8'"
                   }
                 }
               }

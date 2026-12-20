@@ -3,7 +3,7 @@
   "name": "eb557daa49a7c0435b20",
   "displayName": "Annual LFS Work Absences",
   "displayOption": "FitToPage",
-  "height": 720,
+  "height": 758,
   "width": 1280,
   "filterConfig": {
     "filters": [
@@ -72,7 +72,7 @@
               "color": {
                 "expr": {
                   "Literal": {
-                    "Value": "'#F4F7FA'"
+                    "Value": "'#EDF3F8'"
                   }
                 }
               }

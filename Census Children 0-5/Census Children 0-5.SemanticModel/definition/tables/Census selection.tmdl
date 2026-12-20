@@ -1,0 +1,13 @@
+table 'Census selection'
+	lineageTag: 136368d0-9baf-5765-8ec7-0983c653bb1f
+
+	column 'Area'
+		lineageTag: 74cf9f0b-0f4e-5929-9435-93b1bfd3ec22
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Area]
+
+	partition 'Census selection' = calculated
+		mode: import
+		source =
+			DISTINCT ( SELECTCOLUMNS ( FILTER ( Province, NOT ISBLANK ( Province[Province Name] ) ), "Area", Province[Province Name] ) )

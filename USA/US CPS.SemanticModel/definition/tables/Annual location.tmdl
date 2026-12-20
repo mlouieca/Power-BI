@@ -1,0 +1,13 @@
+table 'Annual location'
+	lineageTag: ae47d022-a857-57de-8901-43d77ad29f02
+
+	column 'Region'
+		lineageTag: 36853af0-53bc-5889-b9ab-38943ecc31bf
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Region]
+
+	partition 'Annual location' = calculated
+		mode: import
+		source =
+			DISTINCT ( SELECTCOLUMNS ( VALUES ( 'Labour Force Comparison'[Country] ), "Region", 'Labour Force Comparison'[Country] ) )

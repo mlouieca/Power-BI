@@ -24,6 +24,14 @@ ref table 'Compare start'
 ref table 'Compare end'
 ref table 'Compare metric'
 ref table 'LFS Seasonal Month'
+ref table 'Monthly observations'
+ref table 'Monthly from'
+ref table 'Monthly until'
+ref table 'Monthly location'
+ref table 'Monthly peer'
+ref table 'Monthly coverage'
+ref table 'Monthly chart'
+ref table 'Review rows'
 
 ref cultureInfo en-CA
 

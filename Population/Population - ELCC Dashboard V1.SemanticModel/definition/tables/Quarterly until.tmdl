@@ -1,0 +1,19 @@
+table 'Quarterly until'
+	lineageTag: ad61693f-4abc-53cf-9f5d-9b6f28e2e641
+
+	column 'Point'
+		lineageTag: 1432ba0f-1cae-5252-bdda-4b72c0f781ce
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Point]
+
+	column 'Period'
+		lineageTag: 3894f282-f0c1-516b-a8dc-98805472b1a5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Period]
+
+	partition 'Quarterly until' = calculated
+		mode: import
+		source =
+			UNION ( SELECTCOLUMNS ( 'Quarterly observations', "Point", 'Quarterly observations'[Point], "Period", 'Quarterly observations'[Period] ), ROW ( "Point", MAX ( 'Quarterly observations'[Point] ), "Period", "Latest" ) )

@@ -20,6 +20,14 @@ ref table 'Compare start'
 ref table 'Compare end'
 ref table 'Compare metric'
 ref table 'LFS Labour Force Occupation'
+ref table 'Quarterly observations'
+ref table 'Quarterly from'
+ref table 'Quarterly until'
+ref table 'Quarterly location'
+ref table 'Quarterly peer'
+ref table 'Quarterly coverage'
+ref table 'Quarterly chart'
+ref table 'Review rows'
 
 ref cultureInfo en-CA
 

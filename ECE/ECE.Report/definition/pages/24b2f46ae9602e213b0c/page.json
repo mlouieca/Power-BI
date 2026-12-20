@@ -3,7 +3,7 @@
   "name": "24b2f46ae9602e213b0c",
   "displayName": "Monthly ECE Seasonal Adjustment",
   "displayOption": "FitToPage",
-  "height": 720,
+  "height": 758,
   "width": 1280,
   "objects": {
     "outspacePane": [
@@ -27,7 +27,7 @@
               "color": {
                 "expr": {
                   "Literal": {
-                    "Value": "'#F4F7FA'"
+                    "Value": "'#EDF3F8'"
                   }
                 }
               }

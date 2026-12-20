@@ -3,7 +3,7 @@
   "name": "b4f82c6d1a9e4037b251",
   "displayName": "Core-aged Mothers Seasonal Analysis",
   "displayOption": "FitToPage",
-  "height": 720,
+  "height": 758,
   "width": 1280,
   "objects": {
     "background": [
@@ -14,7 +14,7 @@
               "color": {
                 "expr": {
                   "Literal": {
-                    "Value": "'#F4F7FA'"
+                    "Value": "'#EDF3F8'"
                   }
                 }
               }

@@ -1,0 +1,21 @@
+table 'Monthly observations'
+	lineageTag: bc2e5e01-b8ed-58e3-b697-d457b739f461
+
+	column 'Point'
+		formatString: MMM yyyy
+		lineageTag: 4e8d5200-9a6d-5263-8ade-91a1ac0e4d83
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Point]
+
+	column 'Period'
+		lineageTag: 7dcd82fd-6ab6-578b-b509-a86ddbbba1ef
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Period]
+
+	partition 'Monthly observations' = calculated
+		mode: import
+		source =
+			VAR timePoints = ( DISTINCT ( SELECTCOLUMNS ( INTERSECT ( CALCULATETABLE ( VALUES ( 'Labour Force Comparison'[ReferenceMonth] ), 'Labour Force Comparison'[Country] = "Canada" ), CALCULATETABLE ( VALUES ( 'Labour Force Comparison'[ReferenceMonth] ), 'Labour Force Comparison'[Country] = "United States" ) ), "Point", 'Labour Force Comparison'[ReferenceMonth] ) ) )
+			RETURN ADDCOLUMNS ( timePoints, "Period", FORMAT ( [Point], "yyyy-MM" ) )

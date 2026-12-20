@@ -1,0 +1,13 @@
+table 'Quarterly chart'
+	lineageTag: be2668ef-2b38-5dd3-a9ea-9b32492eabce
+
+	column 'View'
+		lineageTag: 3f0d814e-ea65-5f3e-8090-0dc567899091
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [View]
+
+	partition 'Quarterly chart' = calculated
+		mode: import
+		source =
+			DATATABLE ( "View", STRING, { { "Growth (%)" }, { "Level" }, { "Rebased to 100" }, { "YoY (%)" } } )

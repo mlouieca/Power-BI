@@ -6,8 +6,8 @@
     "y": 680,
     "width": 1232,
     "height": 34,
-    "z": 20000,
-    "tabOrder": 30
+    "z": 14000,
+    "tabOrder": 14
   },
   "visual": {
     "visualType": "card",
@@ -81,7 +81,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E2F1F1'"
+                      "Value": "'#EDF3F8'"
                     }
                   }
                 }

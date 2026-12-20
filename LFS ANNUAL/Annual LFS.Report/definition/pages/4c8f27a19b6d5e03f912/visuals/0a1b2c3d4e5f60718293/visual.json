@@ -3,11 +3,11 @@
   "name": "0a1b2c3d4e5f60718293",
   "position": {
     "x": 24,
-    "y": 388,
-    "z": 7000,
-    "height": 310,
+    "y": 416,
+    "z": 15000,
+    "height": 282,
     "width": 1232,
-    "tabOrder": 7
+    "tabOrder": 15
   },
   "visual": {
     "visualType": "lineChart",
@@ -46,7 +46,8 @@
                 }
               },
               "queryRef": "LFS_Headline_14100327_Annual.Selected Headline Value (Annual)",
-              "nativeQueryRef": "Selected Headline Value (Annual)"
+              "nativeQueryRef": "Selected Headline Value (Annual)",
+              "displayName": "Annual estimate"
             }
           ]
         }
@@ -87,7 +88,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D9E2EC'"
+                      "Value": "'#D2DEE9'"
                     }
                   }
                 }
@@ -96,7 +97,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "6D"
+                  "Value": "7D"
                 }
               }
             }
@@ -163,7 +164,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#163553'"
+                      "Value": "'#152F48'"
                     }
                   }
                 }

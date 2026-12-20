@@ -1,0 +1,19 @@
+table 'Annual from'
+	lineageTag: c053da14-f840-5492-a691-b5f3598d891b
+
+	column 'Point'
+		lineageTag: 4545616f-8eb1-5507-a79e-d11f0e5827ff
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Point]
+
+	column 'Period'
+		lineageTag: 23142d3e-459d-55d3-bcc8-02dc1e0c4308
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Period]
+
+	partition 'Annual from' = calculated
+		mode: import
+		source =
+			UNION ( SELECTCOLUMNS ( 'Annual observations', "Point", 'Annual observations'[Point], "Period", 'Annual observations'[Period] ), ROW ( "Point", BLANK (), "Period", "Last 1 yr" ), ROW ( "Point", BLANK (), "Period", "Last 3 yrs" ), ROW ( "Point", BLANK (), "Period", "Last 5 yrs" ), ROW ( "Point", BLANK (), "Period", "Last 10 yrs" ) )

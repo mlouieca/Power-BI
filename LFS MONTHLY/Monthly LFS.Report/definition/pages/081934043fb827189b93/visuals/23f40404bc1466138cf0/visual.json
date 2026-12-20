@@ -135,7 +135,8 @@
                 }
               },
               "queryRef": "LFS_FamilyStructure_14100397.Selected LFS Value YoY Change",
-              "nativeQueryRef": "Selected LFS Value YoY Change"
+              "nativeQueryRef": "Selected LFS Value YoY Change",
+              "displayName": "One-year change"
             }
           ]
         }
@@ -202,7 +203,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D9E2EC'"
+                      "Value": "'#D2DEE9'"
                     }
                   }
                 }
@@ -211,7 +212,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "6D"
+                  "Value": "7D"
                 }
               }
             }
@@ -278,7 +279,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#163553'"
+                      "Value": "'#152F48'"
                     }
                   }
                 }

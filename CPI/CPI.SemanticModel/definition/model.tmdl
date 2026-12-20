@@ -35,6 +35,14 @@ ref table 'Lab window'
 ref table 'Lab watch'
 ref table 'Lab rows'
 ref table 'Lab milestone'
+ref table 'Annual observations'
+ref table 'Annual from'
+ref table 'Annual until'
+ref table 'Annual location'
+ref table 'Annual peer'
+ref table 'Annual coverage'
+ref table 'Annual chart'
+ref table 'Review rows'
 
 ref cultureInfo en-CA
 

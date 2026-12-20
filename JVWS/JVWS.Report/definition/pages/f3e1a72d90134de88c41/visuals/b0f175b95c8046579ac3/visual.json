@@ -3,11 +3,11 @@
   "name": "b0f175b95c8046579ac3",
   "position": {
     "x": 24,
-    "y": 326,
-    "z": 2000,
-    "height": 372,
+    "y": 278,
+    "z": 4000,
+    "height": 420,
     "width": 403,
-    "tabOrder": 3
+    "tabOrder": 4
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -62,6 +62,31 @@
                   "Value": "'Experience required for vacant ECE positions'"
                 }
               }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#152F48'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
             }
           }
         }
@@ -81,7 +106,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D9E2EC'"
+                      "Value": "'#D2DEE9'"
                     }
                   }
                 }
@@ -90,7 +115,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "6D"
+                  "Value": "7D"
                 }
               }
             }

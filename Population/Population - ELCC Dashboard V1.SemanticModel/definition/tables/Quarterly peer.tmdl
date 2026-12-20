@@ -1,0 +1,13 @@
+table 'Quarterly peer'
+	lineageTag: 2dc93945-e417-5907-a634-195f4d2be7d3
+
+	column 'Reference'
+		lineageTag: f30aa0b4-84c9-531d-a665-4d91f8531241
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Reference]
+
+	partition 'Quarterly peer' = calculated
+		mode: import
+		source =
+			DISTINCT ( SELECTCOLUMNS ( VALUES ( 'Pop_Quarterly'[GEO] ), "Reference", 'Pop_Quarterly'[GEO] ) )

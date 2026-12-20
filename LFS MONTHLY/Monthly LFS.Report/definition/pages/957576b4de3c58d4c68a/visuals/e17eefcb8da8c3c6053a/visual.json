@@ -3,11 +3,11 @@
   "name": "e17eefcb8da8c3c6053a",
   "position": {
     "x": 24,
-    "y": 290,
-    "z": 0,
-    "height": 408,
+    "y": 276,
+    "z": 6000,
+    "height": 422,
     "width": 1232,
-    "tabOrder": 3
+    "tabOrder": 6
   },
   "visual": {
     "visualType": "lineChart",
@@ -42,25 +42,12 @@
                       "Entity": "LFS_FamilyStructure_14100397"
                     }
                   },
-                  "Property": "LFPR Women Without Children<18 (Canada)"
-                }
-              },
-              "queryRef": "LFS_FamilyStructure_14100397.PR Women NoKids<18 (Canada)",
-              "nativeQueryRef": "LFPR Women Without Children<18 (Canada)"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "LFS_FamilyStructure_14100397"
-                    }
-                  },
                   "Property": "LFPR Mothers (Canada)"
                 }
               },
               "queryRef": "LFS_FamilyStructure_14100397.PR Mothers (Canada)",
-              "nativeQueryRef": "LFPR Mothers (Canada)"
+              "nativeQueryRef": "LFPR Mothers (Canada)",
+              "displayName": "Mothers · Canada"
             },
             {
               "field": {
@@ -74,7 +61,23 @@
                 }
               },
               "queryRef": "LFS_FamilyStructure_14100397.PR Mothers (Province)",
-              "nativeQueryRef": "LFPR Mothers (Quebec)"
+              "nativeQueryRef": "LFPR Mothers (Quebec)",
+              "displayName": "Mothers · Quebec"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "LFS_FamilyStructure_14100397"
+                    }
+                  },
+                  "Property": "LFPR Women Without Children<18 (Canada)"
+                }
+              },
+              "queryRef": "LFS_FamilyStructure_14100397.PR Women NoKids<18 (Canada)",
+              "nativeQueryRef": "LFPR Women Without Children<18 (Canada)",
+              "displayName": "Women without children under 18 · Canada"
             }
           ]
         }
@@ -94,8 +97,7 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": true
+        ]
       }
     },
     "objects": {
@@ -137,6 +139,100 @@
             }
           }
         }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#385AC1'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "LFS_FamilyStructure_14100397.PR Women NoKids<18 (Canada)"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#00776F'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "LFS_FamilyStructure_14100397.PR Mothers (Canada)"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#AD5B16'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "LFS_FamilyStructure_14100397.PR Mothers (Province)"
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#152F48'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -146,7 +242,39 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Labour force participation rates for core-aged mothers of young children'"
+                  "Value": "'Labour force participation by family group and region (%)'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#152F48'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
@@ -168,7 +296,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D9E2EC'"
+                      "Value": "'#D2DEE9'"
                     }
                   }
                 }
@@ -177,7 +305,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "6D"
+                  "Value": "7D"
                 }
               }
             }

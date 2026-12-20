@@ -1,0 +1,13 @@
+table 'Quarterly peer'
+	lineageTag: ab9dc25f-b559-5fd9-b107-b11b92df9415
+
+	column 'Reference'
+		lineageTag: 7653c3b2-1836-5a21-97e0-8509e52d5af3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Reference]
+
+	partition 'Quarterly peer' = calculated
+		mode: import
+		source =
+			DISTINCT ( SELECTCOLUMNS ( VALUES ( 'JVWS'[GEO] ), "Reference", 'JVWS'[GEO] ) )

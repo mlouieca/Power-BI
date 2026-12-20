@@ -1,0 +1,19 @@
+table 'Quarterly from'
+	lineageTag: 818bd8e0-4044-52da-a843-b245f95eec2e
+
+	column 'Point'
+		lineageTag: 72cc809b-ee84-50de-989b-1cac7e80ba17
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Point]
+
+	column 'Period'
+		lineageTag: a314cd7e-f200-5e59-9c84-058f88236173
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Period]
+
+	partition 'Quarterly from' = calculated
+		mode: import
+		source =
+			UNION ( SELECTCOLUMNS ( 'Quarterly observations', "Point", 'Quarterly observations'[Point], "Period", 'Quarterly observations'[Period] ), ROW ( "Point", BLANK (), "Period", "Last 1 yr" ), ROW ( "Point", BLANK (), "Period", "Last 3 yrs" ), ROW ( "Point", BLANK (), "Period", "Last 5 yrs" ), ROW ( "Point", BLANK (), "Period", "Last 10 yrs" ) )

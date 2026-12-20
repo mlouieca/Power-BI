@@ -4,10 +4,10 @@
   "position": {
     "x": 646,
     "y": 458,
-    "z": 1006,
+    "z": 8000,
     "height": 204,
     "width": 610,
-    "tabOrder": 1006
+    "tabOrder": 8
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -117,7 +117,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D9E2EC'"
+                      "Value": "'#D2DEE9'"
                     }
                   }
                 }
@@ -126,7 +126,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "6D"
+                  "Value": "7D"
                 }
               }
             }
@@ -196,7 +196,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#163553'"
+                      "Value": "'#152F48'"
                     }
                   }
                 }

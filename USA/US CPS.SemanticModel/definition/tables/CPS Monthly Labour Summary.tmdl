@@ -739,15 +739,7 @@ table 'CPS Monthly Labour Summary'
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(
-				        File.Contents("C:\\Users\\MLOUI\\OneDrive\\Work\\PBI\\PBI DATA FILES\\CPS_Monthly_Labour_Summary_2010_to_2026_05.csv"),
-				        [
-				            Delimiter = ",",
-				            Columns = 16,
-				            Encoding = 65001,
-				            QuoteStyle = QuoteStyle.Csv
-				        ]
-				    ),
+				    Source = Csv.Document(File.Contents("C:\Users\MLOUI\OneDrive\Work\PBI DATA FILES\CPS_Monthly_Labour_Summary_2010_to_2026_05.csv"),[Delimiter=",", Columns=16, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				
 				    PromotedHeaders =
 				        Table.PromoteHeaders(

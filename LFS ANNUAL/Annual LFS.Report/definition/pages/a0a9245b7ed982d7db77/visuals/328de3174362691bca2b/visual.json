@@ -3,11 +3,11 @@
   "name": "328de3174362691bca2b",
   "position": {
     "x": 24,
-    "y": 314,
-    "z": 0,
-    "height": 384,
+    "y": 276,
+    "z": 6000,
+    "height": 422,
     "width": 610,
-    "tabOrder": 3
+    "tabOrder": 6
   },
   "visual": {
     "visualType": "lineChart",
@@ -46,7 +46,8 @@
                 }
               },
               "queryRef": "LFS_FamilyStructure_14100396_Annual.Annual UR - Mothers (Canada)",
-              "nativeQueryRef": "Annual UR - Mothers (Canada)"
+              "nativeQueryRef": "Annual UR - Mothers (Canada)",
+              "displayName": "Unemployment rate (%)"
             }
           ]
         }
@@ -55,19 +56,18 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "LFS_FamilyStructure_14100396_Annual"
+                    "Entity": "YearTable"
                   }
                 },
-                "Property": "Annual UR - Mothers (Canada)"
+                "Property": "Year"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": true
+        ]
       }
     },
     "objects": {
@@ -110,6 +110,26 @@
             }
           }
         }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#00776F'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "LFS_FamilyStructure_14100396_Annual.Annual UR - Mothers (Canada)"
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -119,7 +139,39 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Unemployment rate of core-aged mothers with young children'"
+                  "Value": "'Unemployment rate of mothers in Canada (%)'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#152F48'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
@@ -141,7 +193,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D9E2EC'"
+                      "Value": "'#D2DEE9'"
                     }
                   }
                 }
@@ -150,7 +202,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "6D"
+                  "Value": "7D"
                 }
               }
             }

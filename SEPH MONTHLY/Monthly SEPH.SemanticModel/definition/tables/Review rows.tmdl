@@ -1,0 +1,13 @@
+table 'Review rows'
+	lineageTag: f5fb0e30-e022-5185-8ea1-3ac1cabaec4f
+
+	column 'Series'
+		lineageTag: af36a343-d3ef-5585-b756-5a25021f98ed
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Series]
+
+	partition 'Review rows' = calculated
+		mode: import
+		source =
+			DATATABLE ( "Series", STRING, { { "1   Selected" }, { "2   Benchmark" } } )

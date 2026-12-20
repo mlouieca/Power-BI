@@ -1,0 +1,19 @@
+table 'Monthly until'
+	lineageTag: 0f4959b0-225c-5762-bcf9-8f3000f2eac6
+
+	column 'Point'
+		lineageTag: 42403a88-a4f5-5e60-a430-9fce056655a2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Point]
+
+	column 'Period'
+		lineageTag: fd42a485-91a8-52a4-9697-2f81117ff60a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Period]
+
+	partition 'Monthly until' = calculated
+		mode: import
+		source =
+			UNION ( SELECTCOLUMNS ( 'Monthly observations', "Point", 'Monthly observations'[Point], "Period", 'Monthly observations'[Period] ), ROW ( "Point", MAX ( 'Monthly observations'[Point] ), "Period", "Latest" ) )

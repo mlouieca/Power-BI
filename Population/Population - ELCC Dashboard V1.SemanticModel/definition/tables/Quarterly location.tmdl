@@ -1,0 +1,13 @@
+table 'Quarterly location'
+	lineageTag: 6b6d842f-19c2-55f7-902e-54542707c896
+
+	column 'Region'
+		lineageTag: efc8e17b-b9a6-59d1-bf58-57ab14f75b2e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Region]
+
+	partition 'Quarterly location' = calculated
+		mode: import
+		source =
+			DISTINCT ( SELECTCOLUMNS ( VALUES ( 'Pop_Quarterly'[GEO] ), "Region", 'Pop_Quarterly'[GEO] ) )

@@ -3,7 +3,7 @@
   "name": "3f58a9a41814009ae638",
   "displayName": "Annual LFS by Family Composition",
   "displayOption": "FitToPage",
-  "height": 720,
+  "height": 758,
   "width": 1280,
   "objects": {
     "background": [
@@ -14,7 +14,7 @@
               "color": {
                 "expr": {
                   "Literal": {
-                    "Value": "'#F4F7FA'"
+                    "Value": "'#EDF3F8'"
                   }
                 }
               }
@@ -30,5 +30,42 @@
         }
       }
     ]
-  }
+  },
+  "visualInteractions": [
+    {
+      "source": "3aedceff1191be1f9750",
+      "target": "615b746ea7d203fcdb47",
+      "type": "NoFilter"
+    },
+    {
+      "source": "71eba5038c334996008f",
+      "target": "615b746ea7d203fcdb47",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d20a163832e423df96d6",
+      "target": "615b746ea7d203fcdb47",
+      "type": "NoFilter"
+    },
+    {
+      "source": "05d57598ead71ee72ac0",
+      "target": "615b746ea7d203fcdb47",
+      "type": "NoFilter"
+    },
+    {
+      "source": "35a17496477343640f9e",
+      "target": "615b746ea7d203fcdb47",
+      "type": "NoFilter"
+    },
+    {
+      "source": "a605b2fbe46cb152bb37",
+      "target": "615b746ea7d203fcdb47",
+      "type": "NoFilter"
+    },
+    {
+      "source": "587c6700004a758dc8ce",
+      "target": "615b746ea7d203fcdb47",
+      "type": "NoFilter"
+    }
+  ]
 }

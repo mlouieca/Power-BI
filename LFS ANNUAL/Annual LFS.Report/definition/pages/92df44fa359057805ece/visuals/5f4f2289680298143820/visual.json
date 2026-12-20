@@ -41,7 +41,8 @@
                 }
               },
               "queryRef": "LFS_FamilyStructure_14100396_Annual.Annual Pop - Mothers (Canada)",
-              "nativeQueryRef": "Annual Pop - Mothers (Canada)"
+              "nativeQueryRef": "Annual Pop - Mothers (Canada)",
+              "displayName": "Population (000s)"
             },
             {
               "field": {
@@ -55,7 +56,8 @@
                 }
               },
               "queryRef": "LFS_FamilyStructure_14100396_Annual.Annual Emp - Mothers (Canada)",
-              "nativeQueryRef": "Annual Emp - Mothers (Canada)"
+              "nativeQueryRef": "Annual Emp - Mothers (Canada)",
+              "displayName": "Employed (000s)"
             },
             {
               "field": {
@@ -69,7 +71,8 @@
                 }
               },
               "queryRef": "LFS_FamilyStructure_14100396_Annual.Annual LF - Mothers (Canada)",
-              "nativeQueryRef": "Annual LF - Mothers (Canada)"
+              "nativeQueryRef": "Annual LF - Mothers (Canada)",
+              "displayName": "Labour force (000s)"
             },
             {
               "field": {
@@ -83,7 +86,8 @@
                 }
               },
               "queryRef": "LFS_FamilyStructure_14100396_Annual.Annual UR - Mothers (Canada)",
-              "nativeQueryRef": "Annual UR - Mothers (Canada)"
+              "nativeQueryRef": "Annual UR - Mothers (Canada)",
+              "displayName": "Unemployment (%)"
             }
           ]
         }
@@ -92,13 +96,13 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "LFS_FamilyStructure_14100396_Annual"
+                    "Entity": "YearTable"
                   }
                 },
-                "Property": "Annual Emp - Mothers (Canada)"
+                "Property": "Year"
               }
             },
             "direction": "Descending"
@@ -117,6 +121,145 @@
                 }
               }
             }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E8F0F7'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#47647D'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontColorPrimary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#152F48'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontColorSecondary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#152F48'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColorSecondary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#F3F8FB'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "100D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "YearTable.Year"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "270D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "LFS_FamilyStructure_14100396_Annual.Annual Pop - Mothers (Canada)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "270D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "LFS_FamilyStructure_14100396_Annual.Annual Emp - Mothers (Canada)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "270D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "LFS_FamilyStructure_14100396_Annual.Annual LF - Mothers (Canada)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "270D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "LFS_FamilyStructure_14100396_Annual.Annual UR - Mothers (Canada)"
           }
         }
       ]
@@ -138,7 +281,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D9E2EC'"
+                      "Value": "'#D2DEE9'"
                     }
                   }
                 }
@@ -147,7 +290,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "6D"
+                  "Value": "7D"
                 }
               }
             }
@@ -179,6 +322,51 @@
               "expr": {
                 "Literal": {
                   "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Canada   /   Mothers aged 25–54 whose youngest child is aged 0–5'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#152F48'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
                 }
               }
             }

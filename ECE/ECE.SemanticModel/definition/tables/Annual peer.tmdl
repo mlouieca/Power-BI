@@ -1,0 +1,13 @@
+table 'Annual peer'
+	lineageTag: 5b0ece26-49ac-57ed-84fb-00c65432b095
+
+	column 'Reference'
+		lineageTag: f852cd10-2faa-550a-95a8-8d02df38af16
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Reference]
+
+	partition 'Annual peer' = calculated
+		mode: import
+		source =
+			DISTINCT ( SELECTCOLUMNS ( VALUES ( 'DimGeography'[Geography] ), "Reference", 'DimGeography'[Geography] ) )

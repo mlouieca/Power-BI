@@ -7,6 +7,704 @@ table 'Refresh log'
 			RETURN Detail & "     |     " & IF ( ISBLANK ( Stamp ), "Refresh required", "Model refreshed   " & FORMAT ( Stamp, "dd MMM yyyy  HH:mm" ) & " UTC" )
 		lineageTag: 405848dd-f90e-4930-847c-5a6d83701734
 
+	measure 'Analyst refresh' =
+			VAR dt = MAX ( 'Refresh log'[Captured UTC] )
+			RETURN IF ( ISBLANK ( dt ), "Refresh to load current data", "Refreshed    " & FORMAT ( dt, "dd MMM yyyy   HH:mm" ) & " UTC" )
+		displayFolder: Analysis\Analyst
+		lineageTag: cb10e3fe-e450-57e9-a61f-2a886ce09750
+
+	measure 'Monthly first' =
+			VAR choice = SELECTEDVALUE ( 'Monthly from'[Period] )
+			VAR d = [Monthly last]
+			RETURN SWITCH ( choice, "Last 1 yr", EDATE ( d, -12 ), "Last 3 yrs", EDATE ( d, -36 ), "Last 5 yrs", EDATE ( d, -60 ), "Last 10 yrs", EDATE ( d, -120 ), SELECTEDVALUE ( 'Monthly from'[Point] ) )
+		displayFolder: Analysis\Monthly
+		lineageTag: 25485576-ef64-5998-bffe-eb8b5b01722c
+
+	measure 'Monthly last' =
+			SELECTEDVALUE ( 'Monthly until'[Point] )
+		displayFolder: Analysis\Monthly
+		lineageTag: 6a3e99ba-162a-5083-844b-6ecde8803e2b
+
+	measure 'Monthly valid' =
+			NOT ISBLANK ( [Monthly first] ) && NOT ISBLANK ( [Monthly last] ) && [Monthly last] > [Monthly first]
+		displayFolder: Analysis\Monthly
+		lineageTag: c645176a-90f5-5611-a981-958487b832f7
+
+	measure 'Monthly place' =
+			SELECTEDVALUE ( 'Monthly coverage'[Place], SELECTEDVALUE ( 'Monthly location'[Region] ) )
+		displayFolder: Analysis\Monthly
+		lineageTag: 7a1dc130-d848-5a40-bb45-8a3bdab50502
+
+	measure 'Monthly reference' =
+			SELECTEDVALUE ( 'Monthly peer'[Reference] )
+		displayFolder: Analysis\Monthly
+		lineageTag: 56e8bf78-2508-5969-b394-6f92219f68a0
+
+	measure 'Monthly indicator' =
+			"Employment (persons)"
+		displayFolder: Analysis\Monthly
+		lineageTag: 2806fe26-62d8-5484-aefc-6f372cc892d0
+
+	measure 'Monthly context' =
+			[Monthly place] & "   /   " & [Monthly indicator] & "   /   " & SELECTEDVALUE ( 'ECE Monthly'[Occupation] )
+		displayFolder: Analysis\Monthly
+		lineageTag: 31751c5a-54b7-5fcd-b7e8-055b871459f0
+
+	measure 'Monthly heading' =
+			"Monthly    /    " & [Monthly place] & "    /    " & [Monthly indicator]
+		displayFolder: Analysis\Monthly
+		lineageTag: 6d30bedb-531e-5bed-8dea-e3d713410be2
+
+	measure 'Monthly as of' =
+			IF ( [Monthly valid], "END     " & FORMAT ( [Monthly last], "yyyy-MM" ), IF ( ISBLANK ( [Monthly last] ), "Refresh data", "Check range" ) )
+		displayFolder: Analysis\Monthly
+		lineageTag: b879bf88-6c4b-5b0d-b31c-5e24d376261b
+
+	measure 'Monthly period' =
+			IF ( [Monthly valid], FORMAT ( [Monthly first], "yyyy-MM" ) & "   –   " & FORMAT ( [Monthly last], "yyyy-MM" ), "Select an earlier start" )
+		displayFolder: Analysis\Monthly
+		lineageTag: 58b281b3-526d-5d51-852f-1750b4a7e6d2
+
+	measure 'Monthly coverage hint' =
+			"Use the slicers to carry your selection into Briefing."
+		displayFolder: Analysis\Monthly
+		lineageTag: 4cb22f5e-64e0-570a-a761-8c9024a20f2b
+
+	measure 'Monthly label' =
+			"Benchmark     /     " & [Monthly reference]
+		displayFolder: Analysis\Monthly
+		lineageTag: 08b38602-8199-5fa6-91c1-89ea24639d12
+
+	measure 'Monthly focus' =
+			VAR obs = SELECTEDVALUE ( 'Monthly observations'[Point] )
+			VAR currentItem = [Monthly indicator]
+			VAR whereName = [Monthly place]
+			VAR peerName = [Monthly reference]
+			RETURN IF ( NOT ISBLANK ( obs ) && NOT ISBLANK ( whereName ), CALCULATE ( CALCULATE ( SELECTEDVALUE ( 'ECE Monthly'[Estimate] ), 'ECE Monthly'[Variable] = "Employment", 'ECE Monthly'[Is Suppressed] <> TRUE (), 'ECE Monthly'[Estimate] > 0 ), 'ECE Monthly'[Province] = whereName, 'ECE Monthly'[Date] = obs ) )
+		formatString: #,0
+		displayFolder: Analysis\Monthly
+		lineageTag: 28959685-dff5-56ee-a373-563d7f3f4953
+
+	measure 'Monthly focus start' =
+			VAR d = [Monthly first]
+			RETURN IF ( [Monthly valid], CALCULATE ( [Monthly focus], REMOVEFILTERS ( 'Monthly observations' ), 'Monthly observations'[Point] = d ) )
+		formatString: #,0
+		displayFolder: Analysis\Monthly
+		lineageTag: c6d0bf98-3c74-5128-b77e-0b53ff53a1f1
+
+	measure 'Monthly focus end' =
+			VAR d = [Monthly last]
+			RETURN IF ( [Monthly valid], CALCULATE ( [Monthly focus], REMOVEFILTERS ( 'Monthly observations' ), 'Monthly observations'[Point] = d ) )
+		formatString: #,0
+		displayFolder: Analysis\Monthly
+		lineageTag: 6c788061-1e9a-5feb-a974-0d3141a5c131
+
+	measure 'Monthly focus prior' =
+			VAR d = EDATE ( [Monthly last], -1 )
+			RETURN IF ( [Monthly valid], CALCULATE ( [Monthly focus], REMOVEFILTERS ( 'Monthly observations' ), 'Monthly observations'[Point] = d ) )
+		formatString: #,0
+		displayFolder: Analysis\Monthly
+		lineageTag: a685833e-6e1f-5f99-b8c2-c25c5e2076e5
+
+	measure 'Monthly focus year' =
+			VAR d = EDATE ( [Monthly last], -12 )
+			RETURN IF ( [Monthly valid], CALCULATE ( [Monthly focus], REMOVEFILTERS ( 'Monthly observations' ), 'Monthly observations'[Point] = d ) )
+		formatString: #,0
+		displayFolder: Analysis\Monthly
+		lineageTag: 932f5b78-56e8-5148-99dc-9088d6b78079
+
+	measure 'Monthly focus change' =
+			VAR a = [Monthly focus end]
+			VAR b = [Monthly focus start]
+			RETURN IF ( NOT ISBLANK ( a ) && NOT ISBLANK ( b ), DIVIDE ( a - b, b ) )
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: Analysis\Monthly
+		lineageTag: f05fc9f4-dfcf-58b5-8a8c-5e7d13736591
+
+	measure 'Monthly focus recent' =
+			VAR a = [Monthly focus end]
+			VAR b = [Monthly focus prior]
+			RETURN IF ( NOT ISBLANK ( a ) && NOT ISBLANK ( b ), DIVIDE ( a - b, b ) )
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: Analysis\Monthly
+		lineageTag: 3cfd08de-0b36-5450-8c68-35fde2f1f52d
+
+	measure 'Monthly focus yoy' =
+			VAR a = [Monthly focus end]
+			VAR b = [Monthly focus year]
+			RETURN IF ( NOT ISBLANK ( a ) && NOT ISBLANK ( b ), DIVIDE ( a - b, b ) )
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: Analysis\Monthly
+		lineageTag: 71a18cdc-191e-58c6-9ad9-4d73ad9f59a5
+
+	measure 'Monthly focus path' =
+			VAR obs = SELECTEDVALUE ( 'Monthly observations'[Point] )
+			VAR plotMode = SELECTEDVALUE ( 'Monthly chart'[View], "Growth (%)" )
+			RETURN IF ( [Monthly valid] && obs >= [Monthly first] && obs <= [Monthly last],
+			    VAR a = [Monthly focus]
+			    VAR b = [Monthly focus start]
+			    RETURN SWITCH ( plotMode,
+			        "YoY (%)", 100 * [Monthly focus annual movement],
+			        "Level", a,
+			        "Rebased to 100", DIVIDE ( 100 * a, b ),
+			        100 * IF ( NOT ISBLANK ( a ) && NOT ISBLANK ( b ), DIVIDE ( a - b, b ) ) ) )
+		formatString: #,0.00
+		displayFolder: Analysis\Monthly
+		lineageTag: 5c7982ce-0e0e-544e-ac14-e0bbf0274821
+
+	measure 'Monthly focus annual movement' =
+			VAR obs = SELECTEDVALUE ( 'Monthly observations'[Point] )
+			VAR d = EDATE ( obs, -12 )
+			VAR a = [Monthly focus]
+			VAR b = CALCULATE ( [Monthly focus], REMOVEFILTERS ( 'Monthly observations' ), 'Monthly observations'[Point] = d )
+			RETURN IF ( [Monthly valid] && obs >= [Monthly first] && obs <= [Monthly last], IF ( NOT ISBLANK ( a ) && NOT ISBLANK ( b ), DIVIDE ( a - b, b ) ) )
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: Analysis\Monthly
+		lineageTag: 3fda27dc-a384-55d5-9a99-a450cb3ae095
+
+	measure 'Monthly comparison' =
+			VAR obs = SELECTEDVALUE ( 'Monthly observations'[Point] )
+			VAR currentItem = [Monthly indicator]
+			VAR whereName = [Monthly place]
+			VAR peerName = [Monthly reference]
+			RETURN IF ( NOT ISBLANK ( obs ) && NOT ISBLANK ( peerName ), CALCULATE ( CALCULATE ( SELECTEDVALUE ( 'ECE Monthly'[Estimate] ), 'ECE Monthly'[Variable] = "Employment", 'ECE Monthly'[Is Suppressed] <> TRUE (), 'ECE Monthly'[Estimate] > 0 ), 'ECE Monthly'[Province] = peerName, 'ECE Monthly'[Date] = obs ) )
+		formatString: #,0
+		displayFolder: Analysis\Monthly
+		lineageTag: 95105d9f-2a88-559b-9019-0aecd719a14b
+
+	measure 'Monthly comparison start' =
+			VAR d = [Monthly first]
+			RETURN IF ( [Monthly valid], CALCULATE ( [Monthly comparison], REMOVEFILTERS ( 'Monthly observations' ), 'Monthly observations'[Point] = d ) )
+		formatString: #,0
+		displayFolder: Analysis\Monthly
+		lineageTag: 74cd5575-4361-5c8d-9d2b-9f1d1ca1d58a
+
+	measure 'Monthly comparison end' =
+			VAR d = [Monthly last]
+			RETURN IF ( [Monthly valid], CALCULATE ( [Monthly comparison], REMOVEFILTERS ( 'Monthly observations' ), 'Monthly observations'[Point] = d ) )
+		formatString: #,0
+		displayFolder: Analysis\Monthly
+		lineageTag: fca38819-8d01-59cb-80f5-942b7fe5e899
+
+	measure 'Monthly comparison prior' =
+			VAR d = EDATE ( [Monthly last], -1 )
+			RETURN IF ( [Monthly valid], CALCULATE ( [Monthly comparison], REMOVEFILTERS ( 'Monthly observations' ), 'Monthly observations'[Point] = d ) )
+		formatString: #,0
+		displayFolder: Analysis\Monthly
+		lineageTag: 89531bc7-590c-525b-bd7d-b941489747c2
+
+	measure 'Monthly comparison year' =
+			VAR d = EDATE ( [Monthly last], -12 )
+			RETURN IF ( [Monthly valid], CALCULATE ( [Monthly comparison], REMOVEFILTERS ( 'Monthly observations' ), 'Monthly observations'[Point] = d ) )
+		formatString: #,0
+		displayFolder: Analysis\Monthly
+		lineageTag: c721d46e-3c4a-5df1-b3d2-17f6b5fc00a7
+
+	measure 'Monthly comparison change' =
+			VAR a = [Monthly comparison end]
+			VAR b = [Monthly comparison start]
+			RETURN IF ( NOT ISBLANK ( a ) && NOT ISBLANK ( b ), DIVIDE ( a - b, b ) )
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: Analysis\Monthly
+		lineageTag: 0e13a63e-550c-5f10-ae86-541eeffd3f1b
+
+	measure 'Monthly comparison recent' =
+			VAR a = [Monthly comparison end]
+			VAR b = [Monthly comparison prior]
+			RETURN IF ( NOT ISBLANK ( a ) && NOT ISBLANK ( b ), DIVIDE ( a - b, b ) )
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: Analysis\Monthly
+		lineageTag: c661589b-a92a-525d-baab-8891567418d1
+
+	measure 'Monthly comparison yoy' =
+			VAR a = [Monthly comparison end]
+			VAR b = [Monthly comparison year]
+			RETURN IF ( NOT ISBLANK ( a ) && NOT ISBLANK ( b ), DIVIDE ( a - b, b ) )
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: Analysis\Monthly
+		lineageTag: 74310301-00e8-5827-9b3c-0ec9b1fbc7f4
+
+	measure 'Monthly comparison path' =
+			VAR obs = SELECTEDVALUE ( 'Monthly observations'[Point] )
+			VAR plotMode = SELECTEDVALUE ( 'Monthly chart'[View], "Growth (%)" )
+			RETURN IF ( [Monthly valid] && obs >= [Monthly first] && obs <= [Monthly last],
+			    VAR a = [Monthly comparison]
+			    VAR b = [Monthly comparison start]
+			    RETURN SWITCH ( plotMode,
+			        "YoY (%)", 100 * [Monthly comparison annual movement],
+			        "Level", a,
+			        "Rebased to 100", DIVIDE ( 100 * a, b ),
+			        100 * IF ( NOT ISBLANK ( a ) && NOT ISBLANK ( b ), DIVIDE ( a - b, b ) ) ) )
+		formatString: #,0.00
+		displayFolder: Analysis\Monthly
+		lineageTag: 65b0ec8a-8b13-585f-bf91-46c32f020437
+
+	measure 'Monthly comparison annual movement' =
+			VAR obs = SELECTEDVALUE ( 'Monthly observations'[Point] )
+			VAR d = EDATE ( obs, -12 )
+			VAR a = [Monthly comparison]
+			VAR b = CALCULATE ( [Monthly comparison], REMOVEFILTERS ( 'Monthly observations' ), 'Monthly observations'[Point] = d )
+			RETURN IF ( [Monthly valid] && obs >= [Monthly first] && obs <= [Monthly last], IF ( NOT ISBLANK ( a ) && NOT ISBLANK ( b ), DIVIDE ( a - b, b ) ) )
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: Analysis\Monthly
+		lineageTag: 959e0b11-5071-50af-9183-ed548c936440
+
+	measure 'Monthly gap' =
+			VAR a = [Monthly focus change]
+			VAR b = [Monthly comparison change]
+			RETURN IF ( NOT ISBLANK ( a ) && NOT ISBLANK ( b ), 100 * ( a - b ) )
+		formatString: +0.00" pp";-0.00" pp";0.00" pp"
+		displayFolder: Analysis\Monthly
+		lineageTag: 7d389052-4657-5250-a2b6-2d1e7f4dd0d6
+
+	measure 'Monthly review start' =
+			SWITCH ( SELECTEDVALUE ( 'Review rows'[Series] ), "1   Selected", [Monthly focus start], "2   Benchmark", [Monthly comparison start] )
+		formatString: #,0
+		displayFolder: Analysis\Monthly
+		lineageTag: c7570b19-37e4-59c6-a824-26a1c71f9fa4
+
+	measure 'Monthly review end' =
+			SWITCH ( SELECTEDVALUE ( 'Review rows'[Series] ), "1   Selected", [Monthly focus end], "2   Benchmark", [Monthly comparison end] )
+		formatString: #,0
+		displayFolder: Analysis\Monthly
+		lineageTag: 9975cdd3-e8de-5a89-88b1-293a79120698
+
+	measure 'Monthly review change' =
+			SWITCH ( SELECTEDVALUE ( 'Review rows'[Series] ), "1   Selected", [Monthly focus change], "2   Benchmark", [Monthly comparison change] )
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: Analysis\Monthly
+		lineageTag: 27ec14d5-b55c-5d80-bd30-2bf45985ae17
+
+	measure 'Monthly cagr' =
+			VAR ch = [Monthly focus change]
+			VAR monthsInRange = DATEDIFF ( [Monthly first], [Monthly last], MONTH )
+			RETURN IF ( NOT ISBLANK ( ch ) && monthsInRange >= 12 && ch >= -1, POWER ( 1 + ch, 12 / monthsInRange ) - 1 )
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: Analysis\Monthly
+		lineageTag: 03493735-ff56-5fd4-8aff-8301bafe5c74
+
+	measure 'Monthly readout' =
+			IF ( NOT ISBLANK ( [Monthly focus end] ), FORMAT ( [Monthly focus end], IF ( CONTAINSSTRING ( [Monthly indicator], "$" ), "$#,0.00", IF ( CONTAINSSTRING ( [Monthly indicator], "thousands" ), "#,0.0", "#,0" ) ) ), "—" )
+		displayFolder: Analysis\Monthly
+		lineageTag: 22d94bd7-396a-5c28-8dc2-a22e5531bd81
+
+	measure 'Monthly summary' =
+			VAR a = [Monthly focus end]
+			VAR b = [Monthly focus start]
+			VAR changeValue = [Monthly focus change]
+			VAR y = [Monthly focus yoy]
+			VAR indicatorText = IF ( CONTAINSSTRING ( [Monthly indicator], "wage" ), "the average hourly wage", "employment" )
+			RETURN SWITCH ( TRUE (),
+			    ISBLANK ( [Monthly last] ), "Refresh the model to load observations, then select an end period.",
+			    NOT [Monthly valid], "Select a start period before the end period.",
+			    ISBLANK ( a ), "No reportable end value for this selection. Try another period or geography.",
+			    ISBLANK ( b ), "The start value is missing or suppressed. Choose another start period.",
+			    "From " & FORMAT ( [Monthly first], "MMMM yyyy" ) & " to " & FORMAT ( [Monthly last], "MMMM yyyy" ) & ", " & indicatorText & " " &
+			    IF ( ISBLANK ( changeValue ), "moved", IF ( ROUND ( changeValue, 8 ) = 0, "was unchanged", IF ( changeValue < 0, "fell ", "rose " ) & FORMAT ( ABS ( changeValue ), "0.00%" ) ) ) & " from " & FORMAT ( b, IF ( CONTAINSSTRING ( [Monthly indicator], "$" ), "$#,0.00", IF ( CONTAINSSTRING ( [Monthly indicator], "thousands" ), "#,0.0", "#,0" ) ) ) & " to " & FORMAT ( a, IF ( CONTAINSSTRING ( [Monthly indicator], "$" ), "$#,0.00", IF ( CONTAINSSTRING ( [Monthly indicator], "thousands" ), "#,0.0", "#,0" ) ) ) & "." &
+			    IF ( NOT ISBLANK ( y ) && DATEDIFF ( [Monthly first], [Monthly last], MONTH ) <> 12, " Compared with a year earlier, it " & IF ( ROUND ( y, 8 ) = 0, "was unchanged", IF ( y < 0, "fell ", "rose " ) & FORMAT ( ABS ( y ), "0.00%" ) ) & "." ) )
+		displayFolder: Analysis\Monthly
+		lineageTag: 2fa0d861-5398-5dc9-8cbc-06549db28f83
+
+	measure 'Monthly distribution' =
+			VAR d1 = [Monthly first]
+			VAR d2 = [Monthly last]
+			VAR seriesData = ADDCOLUMNS ( FILTER ( ALL ( 'Monthly observations' ), 'Monthly observations'[Point] >= d1 && 'Monthly observations'[Point] <= d2 ), "Reading", [Monthly focus] )
+			VAR obsCount = COUNTX ( seriesData, [Reading] )
+			VAR lowValue = MINX ( seriesData, [Reading] )
+			VAR highValue = MAXX ( seriesData, [Reading] )
+			VAR lowDate = MINX ( FILTER ( seriesData, NOT ISBLANK ( [Reading] ) && [Reading] = lowValue ), 'Monthly observations'[Point] )
+			VAR highDate = MINX ( FILTER ( seriesData, [Reading] = highValue ), 'Monthly observations'[Point] )
+			VAR expectedN = 1 + DIVIDE ( DATEDIFF ( d1, d2, MONTH ), 1 )
+			RETURN IF ( [Monthly valid] && obsCount > 1,
+			    IF ( lowValue = highValue, "All reported observations were equal.",
+			        "The highest reported value was " & FORMAT ( highValue, IF ( CONTAINSSTRING ( [Monthly indicator], "$" ), "$#,0.00", IF ( CONTAINSSTRING ( [Monthly indicator], "thousands" ), "#,0.0", "#,0" ) ) ) & " (" & FORMAT ( highDate, "yyyy-MM" ) & ") and the lowest was " & FORMAT ( lowValue, IF ( CONTAINSSTRING ( [Monthly indicator], "$" ), "$#,0.00", IF ( CONTAINSSTRING ( [Monthly indicator], "thousands" ), "#,0.0", "#,0" ) ) ) & " (" & FORMAT ( lowDate, "yyyy-MM" ) & ")." ) &
+			    IF ( obsCount < expectedN, " Only " & obsCount & " of " & expectedN & " periods have observations. Missing values are excluded." ) )
+		displayFolder: Analysis\Monthly
+		lineageTag: 11631ab6-4552-56a7-8373-9fee68f21089
+
+	measure 'Monthly largest move' =
+			VAR d1 = [Monthly first]
+			VAR d2 = [Monthly last]
+			VAR moves = ADDCOLUMNS ( FILTER ( ALL ( 'Monthly observations' ), 'Monthly observations'[Point] > d1 && 'Monthly observations'[Point] <= d2 ), "StepChange",
+			    VAR a = [Monthly focus]
+			    VAR prevDate = EDATE ( 'Monthly observations'[Point], -1 )
+			    VAR b = CALCULATE ( [Monthly focus], REMOVEFILTERS ( 'Monthly observations' ), 'Monthly observations'[Point] = prevDate )
+			    RETURN IF ( NOT ISBLANK ( a ) && NOT ISBLANK ( b ), DIVIDE ( a - b, b ) ) )
+			VAR extreme = MAXX ( moves, ABS ( [StepChange] ) )
+			VAR firstHit = MINX ( FILTER ( moves, ABS ( [StepChange] ) = extreme ), 'Monthly observations'[Point] )
+			VAR v = MAXX ( FILTER ( moves, 'Monthly observations'[Point] = firstHit ), [StepChange] )
+			RETURN IF ( [Monthly valid] && extreme > 0 && COUNTX ( moves, [StepChange] ) > 1, "The largest monthly move occurred in " & FORMAT ( firstHit, "yyyy-MM" ) & ", when the series " & IF ( ROUND ( v, 8 ) = 0, "was unchanged", IF ( v < 0, "fell ", "rose " ) & FORMAT ( ABS ( v ), "0.00%" ) ) & "." )
+		displayFolder: Analysis\Monthly
+		lineageTag: 40d072e8-2276-5223-b237-deb0e1fd9af2
+
+	measure 'Monthly benchmark text' =
+			VAR peerValue = [Monthly comparison end]
+			VAR ch = [Monthly comparison change]
+			VAR gapValue = [Monthly gap]
+			RETURN IF ( ISBLANK ( peerValue ), "The benchmark is unavailable for the end period.",
+			    "The benchmark (" & [Monthly reference] & ") ended at " & FORMAT ( peerValue, IF ( CONTAINSSTRING ( [Monthly indicator], "$" ), "$#,0.00", IF ( CONTAINSSTRING ( [Monthly indicator], "thousands" ), "#,0.0", "#,0" ) ) ) & IF ( NOT ISBLANK ( ch ), " and " & IF ( ROUND ( ch, 8 ) = 0, "was unchanged", IF ( ch < 0, "fell ", "rose " ) & FORMAT ( ABS ( ch ), "0.00%" ) ) & " over the full period", "" ) & "." &
+			    IF ( NOT ISBLANK ( gapValue ), " The cumulative growth rate was " & IF ( ROUND ( gapValue, 2 ) = 0, "the same for both.", FORMAT ( ABS ( gapValue ), "0.00" ) & " percentage points " & IF ( gapValue < 0, "below", "above" ) & " the benchmark." ) ) )
+		displayFolder: Analysis\Monthly
+		lineageTag: 94b27e5c-4c8b-578c-98d1-8568dd1a65fe
+
+	measure 'Monthly note' =
+			VAR br = UNICHAR ( 10 ) & UNICHAR ( 10 )
+			RETURN [Monthly context] & br & [Monthly summary] &
+			IF ( [Monthly valid] && NOT ISBLANK ( [Monthly focus end] ) && NOT ISBLANK ( [Monthly focus start] ),
+			    IF ( NOT ISBLANK ( [Monthly cagr] ) && DATEDIFF ( [Monthly first], [Monthly last], MONTH ) > 12, " Annualized growth was " & FORMAT ( [Monthly cagr], "0.00%" ) & "." ) & br & [Monthly benchmark text] & br & [Monthly distribution] & " " & [Monthly largest move] ) &
+			br & "Source: Monthly LFS custom estimates   /   Table 3   •   Employment in persons, unadjusted   •   Zero and suppressed entries excluded."
+		displayFolder: Analysis\Monthly
+		lineageTag: 0801efae-10ca-5b81-8efb-c874d35a30ea
+
+	measure 'Annual first' =
+			VAR choice = SELECTEDVALUE ( 'Annual from'[Period] )
+			VAR d = [Annual last]
+			RETURN SWITCH ( choice, "Last 1 yr", EDATE ( d, -12 ), "Last 3 yrs", EDATE ( d, -36 ), "Last 5 yrs", EDATE ( d, -60 ), "Last 10 yrs", EDATE ( d, -120 ), SELECTEDVALUE ( 'Annual from'[Point] ) )
+		displayFolder: Analysis\Annual
+		lineageTag: f28d4763-24aa-5e8c-a246-22becd57a1f2
+
+	measure 'Annual last' =
+			SELECTEDVALUE ( 'Annual until'[Point] )
+		displayFolder: Analysis\Annual
+		lineageTag: 2548a034-e500-5088-88d5-150b791157ce
+
+	measure 'Annual valid' =
+			NOT ISBLANK ( [Annual first] ) && NOT ISBLANK ( [Annual last] ) && [Annual last] > [Annual first]
+		displayFolder: Analysis\Annual
+		lineageTag: 16c74827-da0b-598c-bd13-abe8a25d6c27
+
+	measure 'Annual place' =
+			SELECTEDVALUE ( 'Annual coverage'[Place], SELECTEDVALUE ( 'Annual location'[Region] ) )
+		displayFolder: Analysis\Annual
+		lineageTag: ab6d5b97-1261-5011-92a3-2b893c4a6852
+
+	measure 'Annual reference' =
+			SELECTEDVALUE ( 'Annual peer'[Reference] )
+		displayFolder: Analysis\Annual
+		lineageTag: 1babd59c-06f6-501e-a0b9-5041bb34a569
+
+	measure 'Annual indicator' =
+			SELECTEDVALUE ( 'Compare metric'[Indicator] )
+		displayFolder: Analysis\Annual
+		lineageTag: 888507ca-f26c-5ae0-bcb9-83406e111a9c
+
+	measure 'Annual context' =
+			[Annual place] & "   /   " & [Annual indicator] & "   /   " & SELECTEDVALUE ( 'DimOccupation'[Occupation Name] )
+		displayFolder: Analysis\Annual
+		lineageTag: 52ab9edb-f256-571d-bdee-03b046043f44
+
+	measure 'Annual heading' =
+			"Annual    /    " & [Annual place] & "    /    " & [Annual indicator]
+		displayFolder: Analysis\Annual
+		lineageTag: 4dc284cf-cc1c-5fc6-b885-95b27e520ddd
+
+	measure 'Annual as of' =
+			IF ( [Annual valid], "END     " & FORMAT ( [Annual last], "yyyy" ), IF ( ISBLANK ( [Annual last] ), "Refresh data", "Check range" ) )
+		displayFolder: Analysis\Annual
+		lineageTag: 4bc95988-9f2e-5fe7-8af7-53d010f50f3f
+
+	measure 'Annual period' =
+			IF ( [Annual valid], FORMAT ( [Annual first], "yyyy" ) & "   –   " & FORMAT ( [Annual last], "yyyy" ), "Select an earlier start" )
+		displayFolder: Analysis\Annual
+		lineageTag: d2a10a3b-643d-5e8a-b8ee-94d7e41f0e5c
+
+	measure 'Annual coverage hint' =
+			"Use the slicers to carry your selection into Briefing."
+		displayFolder: Analysis\Annual
+		lineageTag: 6074a8ab-0f33-519b-bb22-12bf6fac7402
+
+	measure 'Annual label' =
+			"Benchmark     /     " & [Annual reference]
+		displayFolder: Analysis\Annual
+		lineageTag: f109a760-7260-5308-8fd2-4927c3379bb5
+
+	measure 'Annual focus' =
+			VAR obs = SELECTEDVALUE ( 'Annual observations'[Point] )
+			VAR currentItem = [Annual indicator]
+			VAR whereName = [Annual place]
+			VAR peerName = [Annual reference]
+			RETURN IF ( NOT ISBLANK ( obs ) && NOT ISBLANK ( whereName ), CALCULATE ( [Comparison value], 'DimGeography'[Geography] = whereName, 'Annual ECE'[Year] = YEAR ( obs ) ) )
+		formatString: #,0.00
+		displayFolder: Analysis\Annual
+		lineageTag: 44b55959-0ea3-5e48-a934-7fb2d5418081
+
+	measure 'Annual focus start' =
+			VAR d = [Annual first]
+			RETURN IF ( [Annual valid], CALCULATE ( [Annual focus], REMOVEFILTERS ( 'Annual observations' ), 'Annual observations'[Point] = d ) )
+		formatString: #,0.00
+		displayFolder: Analysis\Annual
+		lineageTag: d7034b8b-3437-5bb0-b23a-6d4f18848915
+
+	measure 'Annual focus end' =
+			VAR d = [Annual last]
+			RETURN IF ( [Annual valid], CALCULATE ( [Annual focus], REMOVEFILTERS ( 'Annual observations' ), 'Annual observations'[Point] = d ) )
+		formatString: #,0.00
+		displayFolder: Analysis\Annual
+		lineageTag: 940a10f4-6046-50c3-b7ce-5f8ba9ffa0b0
+
+	measure 'Annual focus prior' =
+			VAR d = EDATE ( [Annual last], -12 )
+			RETURN IF ( [Annual valid], CALCULATE ( [Annual focus], REMOVEFILTERS ( 'Annual observations' ), 'Annual observations'[Point] = d ) )
+		formatString: #,0.00
+		displayFolder: Analysis\Annual
+		lineageTag: 3ef8d630-baf3-5272-a219-5e1007759552
+
+	measure 'Annual focus year' =
+			VAR d = EDATE ( [Annual last], -12 )
+			RETURN IF ( [Annual valid], CALCULATE ( [Annual focus], REMOVEFILTERS ( 'Annual observations' ), 'Annual observations'[Point] = d ) )
+		formatString: #,0.00
+		displayFolder: Analysis\Annual
+		lineageTag: 0ddad681-8afc-5c1c-91ae-bae2021ca090
+
+	measure 'Annual focus change' =
+			VAR a = [Annual focus end]
+			VAR b = [Annual focus start]
+			RETURN IF ( NOT ISBLANK ( a ) && NOT ISBLANK ( b ), DIVIDE ( a - b, b ) )
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: Analysis\Annual
+		lineageTag: c6e8ece2-bf3f-5de7-b817-f6c1abf3bc55
+
+	measure 'Annual focus recent' =
+			VAR a = [Annual focus end]
+			VAR b = [Annual focus prior]
+			RETURN IF ( NOT ISBLANK ( a ) && NOT ISBLANK ( b ), DIVIDE ( a - b, b ) )
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: Analysis\Annual
+		lineageTag: 2d3c6185-74cf-5bc7-ae96-398f67a1910c
+
+	measure 'Annual focus yoy' =
+			VAR a = [Annual focus end]
+			VAR b = [Annual focus year]
+			RETURN IF ( NOT ISBLANK ( a ) && NOT ISBLANK ( b ), DIVIDE ( a - b, b ) )
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: Analysis\Annual
+		lineageTag: 2b90b1d0-642e-5e02-a79e-62370560b24d
+
+	measure 'Annual focus path' =
+			VAR obs = SELECTEDVALUE ( 'Annual observations'[Point] )
+			VAR plotMode = SELECTEDVALUE ( 'Annual chart'[View], "Growth (%)" )
+			RETURN IF ( [Annual valid] && obs >= [Annual first] && obs <= [Annual last],
+			    VAR a = [Annual focus]
+			    VAR b = [Annual focus start]
+			    RETURN SWITCH ( plotMode,
+			        "YoY (%)", 100 * [Annual focus annual movement],
+			        "Level", a,
+			        "Rebased to 100", DIVIDE ( 100 * a, b ),
+			        100 * IF ( NOT ISBLANK ( a ) && NOT ISBLANK ( b ), DIVIDE ( a - b, b ) ) ) )
+		formatString: #,0.00
+		displayFolder: Analysis\Annual
+		lineageTag: f2107762-4338-5a0a-a771-2acc5119829d
+
+	measure 'Annual focus annual movement' =
+			VAR obs = SELECTEDVALUE ( 'Annual observations'[Point] )
+			VAR d = EDATE ( obs, -12 )
+			VAR a = [Annual focus]
+			VAR b = CALCULATE ( [Annual focus], REMOVEFILTERS ( 'Annual observations' ), 'Annual observations'[Point] = d )
+			RETURN IF ( [Annual valid] && obs >= [Annual first] && obs <= [Annual last], IF ( NOT ISBLANK ( a ) && NOT ISBLANK ( b ), DIVIDE ( a - b, b ) ) )
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: Analysis\Annual
+		lineageTag: 0b66da39-03cf-54dd-ad49-2e4795e2da4a
+
+	measure 'Annual comparison' =
+			VAR obs = SELECTEDVALUE ( 'Annual observations'[Point] )
+			VAR currentItem = [Annual indicator]
+			VAR whereName = [Annual place]
+			VAR peerName = [Annual reference]
+			RETURN IF ( NOT ISBLANK ( obs ) && NOT ISBLANK ( peerName ), CALCULATE ( [Comparison value], 'DimGeography'[Geography] = peerName, 'Annual ECE'[Year] = YEAR ( obs ) ) )
+		formatString: #,0.00
+		displayFolder: Analysis\Annual
+		lineageTag: 4f0513ba-1e2b-5706-8897-0a0d6d56f7b6
+
+	measure 'Annual comparison start' =
+			VAR d = [Annual first]
+			RETURN IF ( [Annual valid], CALCULATE ( [Annual comparison], REMOVEFILTERS ( 'Annual observations' ), 'Annual observations'[Point] = d ) )
+		formatString: #,0.00
+		displayFolder: Analysis\Annual
+		lineageTag: 93fb2281-89ce-535a-b010-34ef7174ba88
+
+	measure 'Annual comparison end' =
+			VAR d = [Annual last]
+			RETURN IF ( [Annual valid], CALCULATE ( [Annual comparison], REMOVEFILTERS ( 'Annual observations' ), 'Annual observations'[Point] = d ) )
+		formatString: #,0.00
+		displayFolder: Analysis\Annual
+		lineageTag: 11214bee-ec1d-5983-a126-1ed1fd684a4f
+
+	measure 'Annual comparison prior' =
+			VAR d = EDATE ( [Annual last], -12 )
+			RETURN IF ( [Annual valid], CALCULATE ( [Annual comparison], REMOVEFILTERS ( 'Annual observations' ), 'Annual observations'[Point] = d ) )
+		formatString: #,0.00
+		displayFolder: Analysis\Annual
+		lineageTag: c247b277-9351-5346-9670-e2ce057636c1
+
+	measure 'Annual comparison year' =
+			VAR d = EDATE ( [Annual last], -12 )
+			RETURN IF ( [Annual valid], CALCULATE ( [Annual comparison], REMOVEFILTERS ( 'Annual observations' ), 'Annual observations'[Point] = d ) )
+		formatString: #,0.00
+		displayFolder: Analysis\Annual
+		lineageTag: 91ae96b2-2d0e-50a4-9862-773194fe53a1
+
+	measure 'Annual comparison change' =
+			VAR a = [Annual comparison end]
+			VAR b = [Annual comparison start]
+			RETURN IF ( NOT ISBLANK ( a ) && NOT ISBLANK ( b ), DIVIDE ( a - b, b ) )
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: Analysis\Annual
+		lineageTag: e1bbf541-773c-5bf7-a283-fec37198ce47
+
+	measure 'Annual comparison recent' =
+			VAR a = [Annual comparison end]
+			VAR b = [Annual comparison prior]
+			RETURN IF ( NOT ISBLANK ( a ) && NOT ISBLANK ( b ), DIVIDE ( a - b, b ) )
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: Analysis\Annual
+		lineageTag: 8321480b-cb5e-57f4-8e36-58b912487dd2
+
+	measure 'Annual comparison yoy' =
+			VAR a = [Annual comparison end]
+			VAR b = [Annual comparison year]
+			RETURN IF ( NOT ISBLANK ( a ) && NOT ISBLANK ( b ), DIVIDE ( a - b, b ) )
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: Analysis\Annual
+		lineageTag: 664d4718-5090-5ced-8dc4-5027a5d7f4f4
+
+	measure 'Annual comparison path' =
+			VAR obs = SELECTEDVALUE ( 'Annual observations'[Point] )
+			VAR plotMode = SELECTEDVALUE ( 'Annual chart'[View], "Growth (%)" )
+			RETURN IF ( [Annual valid] && obs >= [Annual first] && obs <= [Annual last],
+			    VAR a = [Annual comparison]
+			    VAR b = [Annual comparison start]
+			    RETURN SWITCH ( plotMode,
+			        "YoY (%)", 100 * [Annual comparison annual movement],
+			        "Level", a,
+			        "Rebased to 100", DIVIDE ( 100 * a, b ),
+			        100 * IF ( NOT ISBLANK ( a ) && NOT ISBLANK ( b ), DIVIDE ( a - b, b ) ) ) )
+		formatString: #,0.00
+		displayFolder: Analysis\Annual
+		lineageTag: b599995d-e820-56e9-be80-5ab2c5edaf90
+
+	measure 'Annual comparison annual movement' =
+			VAR obs = SELECTEDVALUE ( 'Annual observations'[Point] )
+			VAR d = EDATE ( obs, -12 )
+			VAR a = [Annual comparison]
+			VAR b = CALCULATE ( [Annual comparison], REMOVEFILTERS ( 'Annual observations' ), 'Annual observations'[Point] = d )
+			RETURN IF ( [Annual valid] && obs >= [Annual first] && obs <= [Annual last], IF ( NOT ISBLANK ( a ) && NOT ISBLANK ( b ), DIVIDE ( a - b, b ) ) )
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: Analysis\Annual
+		lineageTag: 0d375063-ae52-5795-b4ed-4c66e8ab478b
+
+	measure 'Annual gap' =
+			VAR a = [Annual focus change]
+			VAR b = [Annual comparison change]
+			RETURN IF ( NOT ISBLANK ( a ) && NOT ISBLANK ( b ), 100 * ( a - b ) )
+		formatString: +0.00" pp";-0.00" pp";0.00" pp"
+		displayFolder: Analysis\Annual
+		lineageTag: fc8290c9-2018-59e8-9501-a86d3986579f
+
+	measure 'Annual review start' =
+			SWITCH ( SELECTEDVALUE ( 'Review rows'[Series] ), "1   Selected", [Annual focus start], "2   Benchmark", [Annual comparison start] )
+		formatString: #,0.00
+		displayFolder: Analysis\Annual
+		lineageTag: 60d0eb52-8b54-57ef-be8a-8f8014a899b5
+
+	measure 'Annual review end' =
+			SWITCH ( SELECTEDVALUE ( 'Review rows'[Series] ), "1   Selected", [Annual focus end], "2   Benchmark", [Annual comparison end] )
+		formatString: #,0.00
+		displayFolder: Analysis\Annual
+		lineageTag: bca73bd6-e2bd-5011-a816-abd5fdc9183b
+
+	measure 'Annual review change' =
+			SWITCH ( SELECTEDVALUE ( 'Review rows'[Series] ), "1   Selected", [Annual focus change], "2   Benchmark", [Annual comparison change] )
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: Analysis\Annual
+		lineageTag: 338cfa36-c448-563a-9f9e-ea0a7ca0a9a6
+
+	measure 'Annual cagr' =
+			VAR ch = [Annual focus change]
+			VAR monthsInRange = DATEDIFF ( [Annual first], [Annual last], MONTH )
+			RETURN IF ( NOT ISBLANK ( ch ) && monthsInRange >= 12 && ch >= -1, POWER ( 1 + ch, 12 / monthsInRange ) - 1 )
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: Analysis\Annual
+		lineageTag: fc0f2a04-e180-5d25-a402-a9a485aef338
+
+	measure 'Annual readout' =
+			IF ( NOT ISBLANK ( [Annual focus end] ), FORMAT ( [Annual focus end], IF ( CONTAINSSTRING ( [Annual indicator], "$" ), "$#,0.00", IF ( CONTAINSSTRING ( [Annual indicator], "thousands" ), "#,0.0", "#,0" ) ) ), "—" )
+		displayFolder: Analysis\Annual
+		lineageTag: 4c9a8ff2-6eb1-5e80-bff3-2be6e3ded226
+
+	measure 'Annual summary' =
+			VAR a = [Annual focus end]
+			VAR b = [Annual focus start]
+			VAR changeValue = [Annual focus change]
+			VAR y = [Annual focus yoy]
+			VAR indicatorText = IF ( CONTAINSSTRING ( [Annual indicator], "wage" ), "the average hourly wage", "employment" )
+			RETURN SWITCH ( TRUE (),
+			    ISBLANK ( [Annual last] ), "Refresh the model to load observations, then select an end period.",
+			    NOT [Annual valid], "Select a start period before the end period.",
+			    ISBLANK ( a ), "No reportable end value for this selection. Try another period or geography.",
+			    ISBLANK ( b ), "The start value is missing or suppressed. Choose another start period.",
+			    "From " & FORMAT ( [Annual first], "yyyy" ) & " to " & FORMAT ( [Annual last], "yyyy" ) & ", " & indicatorText & " " &
+			    IF ( ISBLANK ( changeValue ), "moved", IF ( ROUND ( changeValue, 8 ) = 0, "was unchanged", IF ( changeValue < 0, "fell ", "rose " ) & FORMAT ( ABS ( changeValue ), "0.00%" ) ) ) & " from " & FORMAT ( b, IF ( CONTAINSSTRING ( [Annual indicator], "$" ), "$#,0.00", IF ( CONTAINSSTRING ( [Annual indicator], "thousands" ), "#,0.0", "#,0" ) ) ) & " to " & FORMAT ( a, IF ( CONTAINSSTRING ( [Annual indicator], "$" ), "$#,0.00", IF ( CONTAINSSTRING ( [Annual indicator], "thousands" ), "#,0.0", "#,0" ) ) ) & "." &
+			    IF ( NOT ISBLANK ( y ) && DATEDIFF ( [Annual first], [Annual last], MONTH ) <> 12, " Compared with a year earlier, it " & IF ( ROUND ( y, 8 ) = 0, "was unchanged", IF ( y < 0, "fell ", "rose " ) & FORMAT ( ABS ( y ), "0.00%" ) ) & "." ) )
+		displayFolder: Analysis\Annual
+		lineageTag: 091acf78-e25e-5162-92fb-5b8c69cf9086
+
+	measure 'Annual distribution' =
+			VAR d1 = [Annual first]
+			VAR d2 = [Annual last]
+			VAR seriesData = ADDCOLUMNS ( FILTER ( ALL ( 'Annual observations' ), 'Annual observations'[Point] >= d1 && 'Annual observations'[Point] <= d2 ), "Reading", [Annual focus] )
+			VAR obsCount = COUNTX ( seriesData, [Reading] )
+			VAR lowValue = MINX ( seriesData, [Reading] )
+			VAR highValue = MAXX ( seriesData, [Reading] )
+			VAR lowDate = MINX ( FILTER ( seriesData, NOT ISBLANK ( [Reading] ) && [Reading] = lowValue ), 'Annual observations'[Point] )
+			VAR highDate = MINX ( FILTER ( seriesData, [Reading] = highValue ), 'Annual observations'[Point] )
+			VAR expectedN = 1 + DIVIDE ( DATEDIFF ( d1, d2, MONTH ), 12 )
+			RETURN IF ( [Annual valid] && obsCount > 1,
+			    IF ( lowValue = highValue, "All reported observations were equal.",
+			        "The highest reported value was " & FORMAT ( highValue, IF ( CONTAINSSTRING ( [Annual indicator], "$" ), "$#,0.00", IF ( CONTAINSSTRING ( [Annual indicator], "thousands" ), "#,0.0", "#,0" ) ) ) & " (" & FORMAT ( highDate, "yyyy" ) & ") and the lowest was " & FORMAT ( lowValue, IF ( CONTAINSSTRING ( [Annual indicator], "$" ), "$#,0.00", IF ( CONTAINSSTRING ( [Annual indicator], "thousands" ), "#,0.0", "#,0" ) ) ) & " (" & FORMAT ( lowDate, "yyyy" ) & ")." ) &
+			    IF ( obsCount < expectedN, " Only " & obsCount & " of " & expectedN & " periods have observations. Missing values are excluded." ) )
+		displayFolder: Analysis\Annual
+		lineageTag: 3035a564-4832-5119-bd76-3efaa643c5bd
+
+	measure 'Annual largest move' =
+			VAR d1 = [Annual first]
+			VAR d2 = [Annual last]
+			VAR moves = ADDCOLUMNS ( FILTER ( ALL ( 'Annual observations' ), 'Annual observations'[Point] > d1 && 'Annual observations'[Point] <= d2 ), "StepChange",
+			    VAR a = [Annual focus]
+			    VAR prevDate = EDATE ( 'Annual observations'[Point], -12 )
+			    VAR b = CALCULATE ( [Annual focus], REMOVEFILTERS ( 'Annual observations' ), 'Annual observations'[Point] = prevDate )
+			    RETURN IF ( NOT ISBLANK ( a ) && NOT ISBLANK ( b ), DIVIDE ( a - b, b ) ) )
+			VAR extreme = MAXX ( moves, ABS ( [StepChange] ) )
+			VAR firstHit = MINX ( FILTER ( moves, ABS ( [StepChange] ) = extreme ), 'Annual observations'[Point] )
+			VAR v = MAXX ( FILTER ( moves, 'Annual observations'[Point] = firstHit ), [StepChange] )
+			RETURN IF ( [Annual valid] && extreme > 0 && COUNTX ( moves, [StepChange] ) > 1, "The largest annual move occurred in " & FORMAT ( firstHit, "yyyy" ) & ", when the series " & IF ( ROUND ( v, 8 ) = 0, "was unchanged", IF ( v < 0, "fell ", "rose " ) & FORMAT ( ABS ( v ), "0.00%" ) ) & "." )
+		displayFolder: Analysis\Annual
+		lineageTag: fed5c729-bd97-5358-aaf4-5d3465d2026a
+
+	measure 'Annual benchmark text' =
+			VAR peerValue = [Annual comparison end]
+			VAR ch = [Annual comparison change]
+			VAR gapValue = [Annual gap]
+			RETURN IF ( ISBLANK ( peerValue ), "The benchmark is unavailable for the end period.",
+			    "The benchmark (" & [Annual reference] & ") ended at " & FORMAT ( peerValue, IF ( CONTAINSSTRING ( [Annual indicator], "$" ), "$#,0.00", IF ( CONTAINSSTRING ( [Annual indicator], "thousands" ), "#,0.0", "#,0" ) ) ) & IF ( NOT ISBLANK ( ch ), " and " & IF ( ROUND ( ch, 8 ) = 0, "was unchanged", IF ( ch < 0, "fell ", "rose " ) & FORMAT ( ABS ( ch ), "0.00%" ) ) & " over the full period", "" ) & "." &
+			    IF ( NOT ISBLANK ( gapValue ), " The cumulative growth rate was " & IF ( ROUND ( gapValue, 2 ) = 0, "the same for both.", FORMAT ( ABS ( gapValue ), "0.00" ) & " percentage points " & IF ( gapValue < 0, "below", "above" ) & " the benchmark." ) ) )
+		displayFolder: Analysis\Annual
+		lineageTag: ad126867-399e-5f08-816c-cf2994eaf8a2
+
+	measure 'Annual note' =
+			VAR br = UNICHAR ( 10 ) & UNICHAR ( 10 )
+			RETURN [Annual context] & br & [Annual summary] &
+			IF ( [Annual valid] && NOT ISBLANK ( [Annual focus end] ) && NOT ISBLANK ( [Annual focus start] ),
+			    IF ( NOT ISBLANK ( [Annual cagr] ) && DATEDIFF ( [Annual first], [Annual last], MONTH ) > 12, " Annualized growth was " & FORMAT ( [Annual cagr], "0.00%" ) & "." ) & br & [Annual benchmark text] & br & [Annual distribution] & " " & [Annual largest move] ) &
+			br & "Source: Annual LFS custom estimates   •   Employment in thousands   /   Hourly wages for employees   •   Suppressed values excluded."
+		displayFolder: Analysis\Annual
+		lineageTag: 5ec1dde4-328e-5202-9d61-ac564d2bfd54
+
+	measure 'Detail Latest Month' =
+			[Latest Month]
+		formatString: MMM yyyy
+		displayFolder: Analysis\Detail
+		lineageTag: 4f6b8fcb-cfb4-50cc-9add-8bc53a837ff0
+
 	column 'Captured UTC'
 		dataType: dateTime
 		isHidden

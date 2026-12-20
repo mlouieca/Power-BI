@@ -1,0 +1,19 @@
+table 'Annual until'
+	lineageTag: eb790a1a-c7ca-562b-9406-9608f915c441
+
+	column 'Point'
+		lineageTag: e9f2fd9a-a523-57b5-9d5c-b3f971683cd3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Point]
+
+	column 'Period'
+		lineageTag: c44b69fb-4a56-5ca1-974e-f41d3d83fccb
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Period]
+
+	partition 'Annual until' = calculated
+		mode: import
+		source =
+			UNION ( SELECTCOLUMNS ( 'Annual observations', "Point", 'Annual observations'[Point], "Period", 'Annual observations'[Period] ), ROW ( "Point", MAX ( 'Annual observations'[Point] ), "Period", "Latest" ) )

@@ -3,11 +3,11 @@
   "name": "ec24638f82e9152358eb",
   "position": {
     "x": 646,
-    "y": 306,
-    "z": 2000,
-    "height": 392,
+    "y": 276,
+    "z": 7000,
+    "height": 422,
     "width": 610,
-    "tabOrder": 4
+    "tabOrder": 7
   },
   "visual": {
     "visualType": "areaChart",
@@ -46,7 +46,8 @@
                 }
               },
               "queryRef": "LFS_FamilyStructure_14100396_Annual.Annual Gap vs Quebec (pp)",
-              "nativeQueryRef": "Annual Gap vs Quebec (pp)"
+              "nativeQueryRef": "Annual Gap vs Quebec (pp)",
+              "displayName": "Quebec minus Canada (pp)"
             }
           ]
         }
@@ -55,19 +56,18 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "LFS_FamilyStructure_14100396_Annual"
+                    "Entity": "YearTable"
                   }
                 },
-                "Property": "Annual Gap vs Quebec (pp)"
+                "Property": "Year"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": true
+        ]
       }
     },
     "objects": {
@@ -96,6 +96,26 @@
             }
           }
         }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#385AC1'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "LFS_FamilyStructure_14100396_Annual.Annual Gap vs Quebec (pp)"
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -105,7 +125,39 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'LFPR of Quebec vs. Canada'"
+                  "Value": "'Mothers in Quebec minus mothers in Canada (pp)'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#152F48'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
@@ -127,7 +179,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D9E2EC'"
+                      "Value": "'#D2DEE9'"
                     }
                   }
                 }
@@ -136,7 +188,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "6D"
+                  "Value": "7D"
                 }
               }
             }
