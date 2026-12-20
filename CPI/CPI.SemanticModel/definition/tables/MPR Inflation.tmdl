@@ -20,6 +20,70 @@ table 'MPR Inflation'
 			    IF ( ISBLANK ( ReleaseDate ), "Refresh MPR data", ReleaseDate & "  vs  " & PriorDate )
 		lineageTag: 55029b0d-ed93-43d3-9a1b-c50e41e333b4
 
+	measure 'Current Canada GDP' = SELECTEDVALUE ( 'MPR Inflation'[CanadaCurrent] )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 12059798-f237-4d64-8fd0-2d0e6398d8b6
+
+	measure 'Prior Canada GDP' = SELECTEDVALUE ( 'MPR Inflation'[CanadaPrior] )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: fa8a837e-f916-4767-9eea-b937394dc72e
+
+	measure 'Revision Canada GDP' = IF ( NOT ISBLANK ( [Current Canada GDP] ) && NOT ISBLANK ( [Prior Canada GDP] ), ROUND ( 100 * ( [Current Canada GDP] - [Prior Canada GDP] ), 1 ) )
+		formatString: +0.0;-0.0;0.0
+		lineageTag: 633ea580-ed3c-4fb0-89f1-050f34cf8b35
+
+	measure 'Current World GDP' = SELECTEDVALUE ( 'MPR Inflation'[WorldCurrent] )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 5882f8d6-0289-4fb8-8147-f98eaf6034d0
+
+	measure 'Prior World GDP' = SELECTEDVALUE ( 'MPR Inflation'[WorldPrior] )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 5c7e2015-5510-43ae-95ce-4401e905877b
+
+	measure 'Revision World GDP' = IF ( NOT ISBLANK ( [Current World GDP] ) && NOT ISBLANK ( [Prior World GDP] ), ROUND ( 100 * ( [Current World GDP] - [Prior World GDP] ), 1 ) )
+		formatString: +0.0;-0.0;0.0
+		lineageTag: 44e3a95e-3cc6-470f-ba32-b23460457c59
+
+	measure 'Inflation target' = IF ( NOT ISBLANK ( [Current MPR] ), 0.02 )
+		formatString: 0%
+		lineageTag: 2b8f474d-dbb3-4f4d-9a40-4c88c96d8076
+
+	column Frequency
+		dataType: string
+		lineageTag: 65a8b6b7-a68f-4ba5-a302-496465315714
+		summarizeBy: none
+		sourceColumn: Frequency
+
+	column Period
+		dataType: string
+		lineageTag: 7ec47822-09a3-4d8a-847b-8f4e0409d38d
+		summarizeBy: none
+		sourceColumn: Period
+
+	column CanadaCurrent
+		dataType: double
+		lineageTag: a10c4e19-27dc-45ea-84f0-85ca6ff95753
+		summarizeBy: none
+		sourceColumn: CanadaCurrent
+
+	column CanadaPrior
+		dataType: double
+		lineageTag: 55a8ab34-87aa-4711-8702-91a62c1ec80f
+		summarizeBy: none
+		sourceColumn: CanadaPrior
+
+	column WorldCurrent
+		dataType: double
+		lineageTag: 3172915b-23c8-4ba1-9dce-f0021135a469
+		summarizeBy: none
+		sourceColumn: WorldCurrent
+
+	column WorldPrior
+		dataType: double
+		lineageTag: a9f63fc3-7d10-4204-b3a3-09413c144209
+		summarizeBy: none
+		sourceColumn: WorldPrior
+
 	column Year
 		dataType: int64
 		formatString: 0
@@ -72,29 +136,51 @@ table 'MPR Inflation'
 				    Issue = Issues{0},
 				    PreviousIssue = Issues{1},
 				    Path = "publications/mpr/mpr-" & Date.ToText(Issue, "yyyy-MM-dd", "en-CA") & "/projections/",
-				    // Match the annual CPI row by label, excluding the quarterly year-over-year row.
-				    Cells = List.Transform({1..5}, (i) => {"C" & Text.From(i), "th:nth-child(" & Text.From(i) & "), td:nth-child(" & Text.From(i) & ")"}),
-				    Rows = Table.ToRows(Html.Table(GetPage(Path), Cells, [RowSelector="table tr"])),
-				    Clean = (s as nullable text) as text => if s = null then "" else Text.Trim(Text.Replace(Text.Replace(s, Character.FromNumber(160), " "), "−", "-")),
-				    Labels = List.Transform(Rows, each Text.Lower(Clean(_{0}))),
-				    Index = List.PositionOf(Labels, "cpi inflation"),
-				    Data = if Index < 0 then error "Annual CPI inflation row missing in the latest Bank of Canada MPR." else List.Skip(Rows{Index}),
-				    Headers = List.Transform(List.FirstN(Rows, Index), each List.Transform(List.Skip(_), (s) => try Number.FromText(Clean(s), "en-CA") otherwise null)),
-				    YearRows = List.Select(Headers, each List.NonNullCount(_) = 4 and _{0} >= 2000 and _{3} = _{0}+3 and _{2} = _{0}+2 and _{1} = _{0}+1),
-				    Years = if List.IsEmpty(YearRows) then error "Annual MPR year headings changed." else List.Last(YearRows),
+				    // Tables 2 to 4 use different header spans and a spacer before the Q4 series.
+				    Cells = List.Transform({1..10}, (i) => {"C" & Text.From(i), "th:nth-child(" & Text.From(i) & "), td:nth-child(" & Text.From(i) & ")"}),
+				    Clean = (s as nullable text) as text =>
+				        if s = null then "" else Text.Trim(Text.Replace(Text.Replace(Text.Replace(s, Character.FromNumber(160), " "), Character.FromNumber(8722), "-"), Character.FromNumber(8209), "-")),
+				    Rows = List.Buffer(List.Transform(Table.ToRows(Html.Table(GetPage(Path), Cells, [RowSelector="table tr"])), each List.Transform(_, Clean))),
+				    Labels = List.Transform(Rows, each Text.Lower(_{0})),
+				    Find = (label as text) as number =>
+				        let ix = List.PositionOf(Labels, label)
+				        in if ix < 0 then error ("MPR row missing: " & label) else ix,
+				    Annual = Find("cpi inflation"),
+				    AnnualGDP = Find("gdp"),
+				    World = Find("world"),
+				    Quarterly = Find("cpi inflation (year-over-year percentage change)"),
+				    QuarterlyGDP = Find("real gdp (year-over-year percentage change)"),
+				    Numbers = (row as list) as list => List.RemoveNulls(List.Transform(row, each try Number.FromText(_, "en-CA") otherwise null)),
+				    YearsBefore = (ix as number) as list =>
+				        let headers = List.Transform(List.FirstN(Rows, ix), Numbers),
+				            candidates = List.Select(headers, each List.Count(_) = 4 and _{0} >= 2000 and List.Numbers(_{0}, 4) = _)
+				        in if List.IsEmpty(candidates) then error "Missing MPR years." else List.Last(candidates),
+				    Years = YearsBefore(Annual),
+				    WorldYears = YearsBefore(World),
+				    Quarters = List.Range(Rows{Quarterly-1}, 1, 4),
+				    StartYear = List.First(Numbers(Rows{Quarterly-2})),
+				    StartQ = Number.FromText(Text.End(Quarters{0}, 1)),
+				    QuarterDates = List.Transform({0..3}, each Date.AddQuarters(#date(StartYear, 3 * StartQ - 2, 1), _)),
+				    QuarterLabels = List.Transform(QuarterDates, each "Q" & Text.From(Date.QuarterOfYear(_))),
 				    ParseRate = (s as text) as number =>
 				        let n = Number.FromText(Text.Trim(Text.Replace(s, "%", "")), "en-CA")
-				        in if n = null or Number.Abs(n) > 50 then error "Unexpected annual inflation value." else n / 100,
-				    Results = List.Transform({0..3}, (i) =>
-				        let
-				            raw = Clean(Data{i}),
-				            current = ParseRate(Text.BeforeDelimiter(raw, "(")),
-				            prior = if Text.Contains(raw, "(") then ParseRate(Text.BetweenDelimiters(raw, "(", ")")) else null
-				        in {Years{i}, current, prior, Date.ToText(Issue, "dd MMM yyyy", "en-CA"), Date.ToText(PreviousIssue, "dd MMM yyyy", "en-CA"), "https://www.bankofcanada.ca/" & Path}),
-				    Output = #table(type table [Year=Int64.Type, CurrentRate=number, PriorRate=nullable number, Issue=text, PriorIssue=text, SourceURL=text], Results),
-				    Validated = if List.Contains(Years, Date.Year(Issue)) and List.Max(Years) > Date.Year(Issue) and List.NonNullCount(Output[PriorRate]) >= 2 then Output else error "Check the latest MPR annual comparison table."
+				        in if n = null or Number.Abs(n) > 50 then error "Unexpected MPR growth rate." else n / 100,
+				    Rates = (s as text) as list =>
+				        let prior = if Text.Contains(s, "(") then Text.Trim(Text.BetweenDelimiters(s, "(", ")")) else ""
+				        in {ParseRate(Text.BeforeDelimiter(s, "(")), if List.Contains({"", "-", "—", "–"}, prior) then null else ParseRate(prior)},
+				    Release = {Date.ToText(Issue, "dd MMM yyyy", "en-CA"), Date.ToText(PreviousIssue, "dd MMM yyyy", "en-CA"), "https://www.bankofcanada.ca/" & Path},
+				    AnnualRows = List.Transform({0..3}, (i) =>
+				        {Years{i}, Text.From(Years{i}), "Annual"} & Rates(Rows{Annual}{i+1}) & Rates(Rows{AnnualGDP}{i+1}) & Rates(Rows{World}{i+2}) & Release),
+				    // The first four quarters are consecutive. The remaining Q4 columns are a separate horizon.
+				    QuarterlyRows = List.Transform({0..3}, (i) =>
+				        let yr = Date.Year(QuarterDates{i})
+				        in {yr, Text.From(yr) & " " & Quarters{i}, "Quarterly"} & Rates(Rows{Quarterly}{i+1}) & Rates(Rows{QuarterlyGDP}{i+1}) & {null, null} & Release),
+				    Output = #table(type table [Year=Int64.Type, Period=text, Frequency=text, CurrentRate=number, PriorRate=nullable number, CanadaCurrent=number, CanadaPrior=nullable number, WorldCurrent=nullable number, WorldPrior=nullable number, Issue=text, PriorIssue=text, SourceURL=text], AnnualRows & QuarterlyRows),
+				    Validated = if Years = WorldYears and List.Contains(Years, Date.Year(Issue)) and List.Max(Years) > Date.Year(Issue)
+				        and Quarters = QuarterLabels and List.Contains(QuarterDates, Date.StartOfQuarter(Issue))
+				        and List.NonNullCount(Output[PriorRate]) >= 4 and List.NonNullCount(Output[WorldPrior]) >= 2
+				        then Output else error "Check MPR periods and prior projections."
 				in
 				    Validated
 
 	annotation PBI_ResultType = Table
-

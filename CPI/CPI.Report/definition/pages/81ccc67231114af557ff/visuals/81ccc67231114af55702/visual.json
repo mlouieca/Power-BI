@@ -3,9 +3,9 @@
   "name": "81ccc67231114af55702",
   "position": {
     "x": 24,
-    "y": 72,
-    "width": 1232,
-    "height": 352,
+    "y": 94,
+    "width": 404,
+    "height": 328,
     "z": 2000,
     "tabOrder": 2
   },
@@ -23,12 +23,12 @@
                       "Entity": "MPR Inflation"
                     }
                   },
-                  "Property": "Year"
+                  "Property": "Period"
                 }
               },
-              "queryRef": "MPR Inflation.Year",
-              "nativeQueryRef": "Year",
-              "displayName": "Year",
+              "queryRef": "MPR Inflation.Period",
+              "nativeQueryRef": "Period",
+              "displayName": "Period",
               "active": true
             }
           ]
@@ -48,7 +48,7 @@
               },
               "queryRef": "MPR Inflation.Current MPR",
               "nativeQueryRef": "Current MPR",
-              "displayName": "Current MPR"
+              "displayName": "Current"
             },
             {
               "field": {
@@ -63,7 +63,22 @@
               },
               "queryRef": "MPR Inflation.Previous MPR",
               "nativeQueryRef": "Previous MPR",
-              "displayName": "Previous MPR"
+              "displayName": "Prior"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MPR Inflation"
+                    }
+                  },
+                  "Property": "Inflation target"
+                }
+              },
+              "queryRef": "MPR Inflation.Inflation target",
+              "nativeQueryRef": "Inflation target",
+              "displayName": "2% target"
             }
           ]
         }
@@ -78,7 +93,7 @@
                     "Entity": "MPR Inflation"
                   }
                 },
-                "Property": "Year"
+                "Property": "Period"
               }
             },
             "direction": "Ascending"
@@ -93,7 +108,7 @@
             "titleText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Year'"
+                  "Value": "'Period'"
                 }
               }
             },
@@ -219,7 +234,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "10D"
                 }
               }
             },
@@ -273,6 +288,24 @@
           "selector": {
             "metadata": "MPR Inflation.Previous MPR"
           }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#BD6516'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "MPR Inflation.Inflation target"
+          }
         }
       ],
       "lineStyles": [
@@ -293,6 +326,34 @@
               }
             }
           }
+        },
+        {
+          "selector": {
+            "metadata": "MPR Inflation.Inflation target"
+          },
+          "properties": {
+            "showMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "lineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'dashed'"
+                }
+              }
+            },
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            }
+          }
         }
       ],
       "labels": [
@@ -301,7 +362,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -330,7 +391,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Canada   |   Annual average all-items CPI inflation (%)'"
+                  "Value": "'Canada  |  CPI inflation'"
                 }
               }
             },

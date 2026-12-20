@@ -3,8 +3,8 @@
   "name": "81ccc67231114af55700",
   "position": {
     "x": 24,
-    "y": 11,
-    "width": 774,
+    "y": 10,
+    "width": 660,
     "height": 50,
     "z": 0,
     "tabOrder": 0
@@ -27,7 +27,7 @@
                     }
                   },
                   {
-                    "value": "Canadian inflation outlook",
+                    "value": "Inflation and GDP outlook",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "23pt",
