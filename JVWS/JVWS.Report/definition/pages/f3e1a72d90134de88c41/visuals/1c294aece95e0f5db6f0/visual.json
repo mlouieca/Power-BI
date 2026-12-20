@@ -4,9 +4,9 @@
   "position": {
     "x": 0,
     "y": 0,
-    "z": 0,
-    "height": 56,
     "width": 1280,
+    "height": 56,
+    "z": 0,
     "tabOrder": 0
   },
   "visual": {
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "JVWS   /   EXPLORATORY      ",
+                    "value": "JVWS   /   NOC 42202      ",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "12pt",
@@ -27,7 +27,7 @@
                     }
                   },
                   {
-                    "value": "Experience, duration and work schedule",
+                    "value": "Early childhood educators and assistants   /   Vacancy details",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "19pt",

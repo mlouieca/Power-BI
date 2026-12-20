@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
   "name": "183393e3245ce45ef02d",
   "position": {
-    "x": 646,
-    "y": 174,
-    "z": 4000,
-    "height": 94,
+    "x": 335,
+    "y": 160,
     "width": 299,
-    "tabOrder": 4
+    "height": 92,
+    "z": 6000,
+    "tabOrder": 6
   },
   "visual": {
     "visualType": "card",
@@ -31,7 +31,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "23D"
+                  "Value": "21D"
                 }
               }
             },
@@ -40,7 +40,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#00776F'"
+                      "Value": "'#152F48'"
                     }
                   }
                 }
@@ -180,7 +180,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'UNEMPLOYED · NOC 422'"
+                  "Value": "'UNEMPLOYED  ·  NOC 422'"
                 }
               }
             },
@@ -194,7 +194,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "10D"
                 }
               }
             },
@@ -203,7 +203,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#152F48'"
+                      "Value": "'#47647D'"
                     }
                   }
                 }
@@ -238,69 +238,11 @@
               },
               "queryRef": "LFS Labour Force Occupation.Unemployed Persons (NOC 422 Latest)",
               "nativeQueryRef": "Unemployed Persons (NOC 422 Latest)",
-              "displayName": "Unemployed · NOC 422"
+              "displayName": "UNEMPLOYED  ·  NOC 422"
             }
           ]
         }
       }
     }
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "fc8e5edbe7e80e3fb1a9",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "LFS Labour Force Occupation"
-              }
-            },
-            "Property": "GEO"
-          }
-        },
-        "type": "Categorical",
-        "filter": {
-          "Version": 2,
-          "From": [
-            {
-              "Name": "l",
-              "Entity": "LFS Labour Force Occupation",
-              "Type": 0
-            }
-          ],
-          "Where": [
-            {
-              "Condition": {
-                "In": {
-                  "Expressions": [
-                    {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Source": "l"
-                          }
-                        },
-                        "Property": "GEO"
-                      }
-                    }
-                  ],
-                  "Values": [
-                    [
-                      {
-                        "Literal": {
-                          "Value": "'Canada'"
-                        }
-                      }
-                    ]
-                  ]
-                }
-              }
-            }
-          ]
-        },
-        "howCreated": "User"
-      }
-    ]
   }
 }

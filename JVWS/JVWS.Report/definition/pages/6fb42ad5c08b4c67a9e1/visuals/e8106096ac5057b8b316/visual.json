@@ -6,8 +6,8 @@
     "y": 708,
     "width": 884,
     "height": 38,
-    "z": 8000,
-    "tabOrder": 8
+    "z": 11000,
+    "tabOrder": 11
   },
   "visual": {
     "visualType": "textbox",
@@ -19,10 +19,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "The numerator covers the broader NOC 422 group. The vacancy count covers NOC 42202 only.",
+                    "value": "Quarterly LFS average ÷ JVWS vacancies. No seasonal adjustment. JVWS unavailable in Q2 and Q3 2020.",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "11pt",
+                      "fontSize": "10pt",
                       "color": "#152F48"
                     }
                   }

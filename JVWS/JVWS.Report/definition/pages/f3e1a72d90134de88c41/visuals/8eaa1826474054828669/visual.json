@@ -6,8 +6,8 @@
     "y": 708,
     "width": 884,
     "height": 38,
-    "z": 7000,
-    "tabOrder": 7
+    "z": 12000,
+    "tabOrder": 12
   },
   "visual": {
     "visualType": "textbox",
@@ -19,10 +19,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Each breakdown describes the same vacancies. Compare categories within each panel separately.",
+                    "value": "YoY (pp) = annual share change in percentage points.   E = use with caution.   F = unreliable.   x = suppressed.   — = unavailable.",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "11pt",
+                      "fontSize": "10pt",
                       "color": "#152F48"
                     }
                   }
