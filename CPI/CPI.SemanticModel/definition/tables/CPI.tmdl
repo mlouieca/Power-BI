@@ -210,6 +210,94 @@ table CPI
 		formatString: 0
 		lineageTag: 14804af0-eb8d-4f64-866d-d65e425415d5
 
+	measure 'Monthly comparison start index' =
+			VAR SelectedKey = SELECTEDVALUE ( 'CPI Start Month'[MonthKey] )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( SelectedKey ) && HASONEVALUE ( CPI[GEO] )
+			            && HASONEVALUE ( CPI[Products and product groups] ),
+			        CALCULATE ( [CPI Index], REMOVEFILTERS ( CPI[REF_DATE], CPI[MonthStart] ), CPI[YearMonthKey] = SelectedKey )
+			    )
+		formatString: 0.0
+		displayFolder: Monthly comparison
+		lineageTag: 9f7c7025-4d8f-4c39-896d-b6c5c9002759
+
+	measure 'Monthly comparison end index' =
+			VAR SelectedKey = SELECTEDVALUE ( 'CPI End Month'[MonthKey] )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( SelectedKey ) && HASONEVALUE ( CPI[GEO] )
+			            && HASONEVALUE ( CPI[Products and product groups] ),
+			        CALCULATE ( [CPI Index], REMOVEFILTERS ( CPI[REF_DATE], CPI[MonthStart] ), CPI[YearMonthKey] = SelectedKey )
+			    )
+		formatString: 0.0
+		displayFolder: Monthly comparison
+		lineageTag: f7d96748-0dad-4a1f-b4e9-7c0c2197fa25
+
+	measure 'Monthly comparison months' =
+			VAR StartKey = SELECTEDVALUE ( 'CPI Start Month'[MonthKey] )
+			VAR EndKey = SELECTEDVALUE ( 'CPI End Month'[MonthKey] )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( StartKey ) && EndKey > StartKey,
+			        ( INT ( EndKey / 100 ) - INT ( StartKey / 100 ) ) * 12 + MOD ( EndKey, 100 ) - MOD ( StartKey, 100 )
+			    )
+		formatString: 0
+		displayFolder: Monthly comparison
+		lineageTag: 47393a22-96f6-4a38-a3ef-0d7ac0cce9e4
+
+	measure 'Monthly comparison period' =
+			VAR StartKey = SELECTEDVALUE ( 'CPI Start Month'[MonthKey] )
+			VAR EndKey = SELECTEDVALUE ( 'CPI End Month'[MonthKey] )
+			VAR SpanMonths = [Monthly comparison months]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( StartKey ) || ISBLANK ( EndKey ), "Select both months",
+			        ISBLANK ( SpanMonths ), "Choose a later end month",
+			        NOT HASONEVALUE ( CPI[GEO] ), "Select one region",
+			        FORMAT ( DATE ( INT ( StartKey / 100 ), MOD ( StartKey, 100 ), 1 ), "MMM yyyy" ) & " to " &
+			        FORMAT ( DATE ( INT ( EndKey / 100 ), MOD ( EndKey, 100 ), 1 ), "MMM yyyy" ) &
+			        "  |  " & SpanMonths & IF ( SpanMonths = 1, " month", " months" )
+			    )
+		displayFolder: Monthly comparison
+		lineageTag: c6ce143c-53c4-4588-ae25-dc87ec0f6b95
+
+	measure 'Monthly comparison total change' =
+			VAR BaseIndex = [Monthly comparison start index]
+			VAR FinalIndex = [Monthly comparison end index]
+			RETURN
+			    IF ( [Monthly comparison months] > 0 && BaseIndex > 0 && NOT ISBLANK ( FinalIndex ),
+			        DIVIDE ( FinalIndex - BaseIndex, BaseIndex ) )
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: Monthly comparison
+		lineageTag: 3594036f-b94b-4df7-9007-1313569307b8
+
+	measure 'Monthly comparison annualized change' =
+			VAR Growth = [Monthly comparison total change]
+			VAR SpanMonths = [Monthly comparison months]
+			RETURN
+			    IF ( SpanMonths >= 12 && NOT ISBLANK ( Growth ), POWER ( 1 + Growth, DIVIDE ( 12, SpanMonths ) ) - 1 )
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: Monthly comparison
+		lineageTag: 1533ca86-92e0-4520-b3ab-e3b903ac18f8
+
+	measure 'Monthly comparison change to date' =
+			VAR StartKey = SELECTEDVALUE ( 'CPI Start Month'[MonthKey] )
+			VAR EndKey = SELECTEDVALUE ( 'CPI End Month'[MonthKey] )
+			VAR AxisKey = SELECTEDVALUE ( CPI[YearMonthKey] )
+			VAR BaseIndex = [Monthly comparison start index]
+			VAR CurrentIndex = [CPI Index]
+			RETURN
+			    IF (
+			        AxisKey >= StartKey && AxisKey <= EndKey && EndKey > StartKey && BaseIndex > 0
+			            && NOT ISBLANK ( CurrentIndex ) && NOT ISBLANK ( [Monthly comparison end index] ),
+			        DIVIDE ( CurrentIndex - BaseIndex, BaseIndex )
+			    )
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: Monthly comparison
+		lineageTag: 7850dd7b-5e3e-48dc-86ac-62218821c9b8
+
 	column REF_DATE
 		dataType: dateTime
 		formatString: Long Date

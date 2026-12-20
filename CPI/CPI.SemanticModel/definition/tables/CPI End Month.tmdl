@@ -1,0 +1,24 @@
+table 'CPI End Month'
+	lineageTag: 19d242a1-7697-42fd-999f-2ff7727cc433
+
+	column Period
+		lineageTag: af56d0a0-afb8-467c-932d-121a9e738b3e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Period]
+
+	column MonthKey
+		isHidden
+		formatString: 0
+		lineageTag: 4d3cfaab-b0d8-4581-8b14-7ba57cac5dfa
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MonthKey]
+
+	partition 'CPI End Month' = calculated
+		mode: import
+		source =
+				VAR Months = DISTINCT ( SELECTCOLUMNS ( CPI, "Period", FORMAT ( CPI[REF_DATE], "yyyy-MM" ), "MonthKey", CPI[YearMonthKey] ) )
+				RETURN
+				    UNION ( Months, ROW ( "Period", "Latest", "MonthKey", MAXX ( Months, [MonthKey] ) ) )
+

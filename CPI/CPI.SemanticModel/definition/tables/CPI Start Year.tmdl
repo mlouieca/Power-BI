@@ -1,0 +1,14 @@
+table 'CPI Start Year'
+	lineageTag: 27098435-c537-4af9-8279-549d0ec4f864
+
+	column Year
+		formatString: 0
+		lineageTag: 65d4a9d4-4412-4eb9-9d97-57e299040d8d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year]
+
+	partition 'CPI Start Year' = calculated
+		mode: import
+		source = DISTINCT ( SELECTCOLUMNS ( 'CPI Annual', "Year", YEAR ( 'CPI Annual'[REF_DATE] ) ) )
+

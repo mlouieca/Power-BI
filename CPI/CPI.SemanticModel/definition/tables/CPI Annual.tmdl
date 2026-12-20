@@ -200,6 +200,94 @@ table 'CPI Annual'
 	measure LatestDateTimeText = FORMAT([LatestDateTime], "yyyy-MM-dd")
 		lineageTag: f5c97ef7-e46e-4777-b5fc-29a2af52e0f1
 
+	measure 'Comparison start index' =
+			VAR ChosenYear = SELECTEDVALUE ( 'CPI Start Year'[Year] )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( ChosenYear ) && HASONEVALUE ( 'CPI Annual'[GEO] )
+			            && HASONEVALUE ( 'CPI Annual'[Products and product groups] ),
+			        CALCULATE (
+			            [CPI Annual Index],
+			            REMOVEFILTERS ( 'Annual Dates' ),
+			            'CPI Annual'[REF_DATE] = DATE ( ChosenYear, 1, 1 )
+			        )
+			    )
+		formatString: 0.0
+		displayFolder: Annual comparison
+		lineageTag: 1ed2e5c1-4a10-4a58-b254-a64a6e629223
+
+	measure 'Comparison end index' =
+			VAR ChosenYear = SELECTEDVALUE ( 'CPI End Year'[Year] )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( ChosenYear ) && HASONEVALUE ( 'CPI Annual'[GEO] )
+			            && HASONEVALUE ( 'CPI Annual'[Products and product groups] ),
+			        CALCULATE (
+			            [CPI Annual Index],
+			            REMOVEFILTERS ( 'Annual Dates' ),
+			            'CPI Annual'[REF_DATE] = DATE ( ChosenYear, 1, 1 )
+			        )
+			    )
+		formatString: 0.0
+		displayFolder: Annual comparison
+		lineageTag: d6a8c63e-f6ce-4329-b57e-073e1143a11b
+
+	measure 'Comparison period' =
+			VAR FirstYear = SELECTEDVALUE ( 'CPI Start Year'[Year] )
+			VAR LastYear = SELECTEDVALUE ( 'CPI End Year'[Year] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( FirstYear ) || ISBLANK ( LastYear ), "Select both years",
+			        LastYear <= FirstYear, "Choose a later end year",
+			        NOT HASONEVALUE ( 'CPI Annual'[GEO] ), "Select one region",
+			        FORMAT ( FirstYear, "0" ) & " to " & FORMAT ( LastYear, "0" ) & "   |   " &
+			            FORMAT ( LastYear - FirstYear, "0" ) & IF ( LastYear - FirstYear = 1, " year", " years" )
+			    )
+		displayFolder: Annual comparison
+		lineageTag: d2fa5e8c-c44d-4f29-b522-39d7fc99393a
+
+	measure 'Comparison total change' =
+			VAR FirstYear = SELECTEDVALUE ( 'CPI Start Year'[Year] )
+			VAR LastYear = SELECTEDVALUE ( 'CPI End Year'[Year] )
+			VAR InitialIndex = [Comparison start index]
+			VAR FinalIndex = [Comparison end index]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( FirstYear ) && LastYear > FirstYear
+			            && InitialIndex > 0 && NOT ISBLANK ( FinalIndex ),
+			        DIVIDE ( FinalIndex - InitialIndex, InitialIndex )
+			    )
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: Annual comparison
+		lineageTag: 927a870e-4a7a-4602-a50e-72690a5c1eb0
+
+	measure 'Comparison annualized change' =
+			VAR FirstYear = SELECTEDVALUE ( 'CPI Start Year'[Year] )
+			VAR LastYear = SELECTEDVALUE ( 'CPI End Year'[Year] )
+			VAR Growth = [Comparison total change]
+			RETURN
+			    IF ( NOT ISBLANK ( Growth ), POWER ( 1 + Growth, DIVIDE ( 1, LastYear - FirstYear ) ) - 1 )
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: Annual comparison
+		lineageTag: 5637c94f-d21c-4d8c-8299-87c489d1e02c
+
+	measure 'Comparison change to date' =
+			VAR FirstYear = SELECTEDVALUE ( 'CPI Start Year'[Year] )
+			VAR LastYear = SELECTEDVALUE ( 'CPI End Year'[Year] )
+			VAR AxisYear = YEAR ( SELECTEDVALUE ( 'CPI Annual'[REF_DATE] ) )
+			VAR InitialIndex = [Comparison start index]
+			VAR CurrentIndex = [CPI Annual Index]
+			RETURN
+			    IF (
+			        LastYear > FirstYear && AxisYear >= FirstYear && AxisYear <= LastYear
+			            && InitialIndex > 0 && NOT ISBLANK ( CurrentIndex ) && NOT ISBLANK ( [Comparison end index] ),
+			        DIVIDE ( CurrentIndex - InitialIndex, InitialIndex )
+			    )
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: Annual comparison
+		lineageTag: cc126152-3786-4d53-a3fc-ca396733527f
+
 	column GEO
 		dataType: string
 		lineageTag: 8c434b04-f73c-4e25-91f6-f01a132029a7
