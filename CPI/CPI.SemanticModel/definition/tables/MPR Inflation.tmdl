@@ -127,20 +127,25 @@ table 'MPR Inflation'
 		mode: import
 		source =
 				let
-				    // Restrict discovery and downloads to the Bank's fixed public origin.
-				    GetPage = (path as text) as binary =>
-				        Binary.Buffer(Web.Contents("https://www.bankofcanada.ca", [RelativePath = path, Timeout = #duration(0,0,0,40)])),
-				    Links = Html.Table(GetPage("publications/mpr/"), {{"Href", "a[href*='/publications/mpr/mpr-']", each [Attributes][href]}}),
-				    Dates = List.Transform(Links[Href], each try Date.FromText(Text.Start(Text.AfterDelimiter(_, "/mpr/mpr-"), 10), [Format="yyyy-MM-dd", Culture="en-CA"]) otherwise null),
-				    Issues = List.Buffer(List.Sort(List.Distinct(List.RemoveNulls(Dates)), Order.Descending)),
-				    Issue = Issues{0},
-				    PreviousIssue = Issues{1},
-				    Path = "publications/mpr/mpr-" & Date.ToText(Issue, "yyyy-MM-dd", "en-CA") & "/projections/",
+				    // Keep both Bank requests in a single step for the Power Query privacy firewall.
+				    Source =
+				        let
+				            GetPage = (path as text) as binary =>
+				                Binary.Buffer(Web.Contents("https://www.bankofcanada.ca", [RelativePath = path, Timeout = #duration(0,0,0,40)])),
+				            Links = Html.Table(GetPage("publications/mpr/"), {{"Href", "a[href*='/publications/mpr/mpr-']", each [Attributes][href]}}),
+				            Dates = List.Transform(Links[Href], each try Date.FromText(Text.Start(Text.AfterDelimiter(_, "/mpr/mpr-"), 10), [Format="yyyy-MM-dd", Culture="en-CA"]) otherwise null),
+				            Issues = List.Buffer(List.Sort(List.Distinct(List.RemoveNulls(Dates)), Order.Descending)),
+				            LatestPath = "publications/mpr/mpr-" & Date.ToText(Issues{0}, "yyyy-MM-dd", "en-CA") & "/projections/"
+				        in
+				            [Issue = Issues{0}, PreviousIssue = Issues{1}, Path = LatestPath, Page = GetPage(LatestPath)],
+				    Issue = Source[Issue],
+				    PreviousIssue = Source[PreviousIssue],
+				    Path = Source[Path],
 				    // Tables 2 to 4 use different header spans and a spacer before the Q4 series.
 				    Cells = List.Transform({1..10}, (i) => {"C" & Text.From(i), "th:nth-child(" & Text.From(i) & "), td:nth-child(" & Text.From(i) & ")"}),
 				    Clean = (s as nullable text) as text =>
 				        if s = null then "" else Text.Trim(Text.Replace(Text.Replace(Text.Replace(s, Character.FromNumber(160), " "), Character.FromNumber(8722), "-"), Character.FromNumber(8209), "-")),
-				    Rows = List.Buffer(List.Transform(Table.ToRows(Html.Table(GetPage(Path), Cells, [RowSelector="table tr"])), each List.Transform(_, Clean))),
+				    Rows = List.Buffer(List.Transform(Table.ToRows(Html.Table(Source[Page], Cells, [RowSelector="table tr"])), each List.Transform(_, Clean))),
 				    Labels = List.Transform(Rows, each Text.Lower(_{0})),
 				    Find = (label as text) as number =>
 				        let ix = List.PositionOf(Labels, label)
