@@ -459,7 +459,7 @@
               },
               "queryRef": "Refresh log.Monthly focus change",
               "nativeQueryRef": "Monthly focus change",
-              "displayName": "Period"
+              "displayName": "Change"
             }
           ]
         }

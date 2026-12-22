@@ -345,7 +345,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Year-over-year change (percentage points)'"
+                  "Value": "'Year-over-year change in people or percentage points'"
                 }
               }
             },

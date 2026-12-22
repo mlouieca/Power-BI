@@ -61,11 +61,11 @@
                       "Entity": "LFS_FamilyStructure_14100397"
                     }
                   },
-                  "Property": "Base Value"
+                  "Property": "Family regional estimate"
                 }
               },
-              "queryRef": "LFS_FamilyStructure_14100397.Base Value",
-              "nativeQueryRef": "Base Value",
+              "queryRef": "LFS_FamilyStructure_14100397.Family regional estimate",
+              "nativeQueryRef": "Family regional estimate",
               "displayName": "Selected estimate"
             }
           ]
@@ -138,7 +138,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Selected indicator by family composition'"
+                  "Value": "'Selected estimate   /   Rates in percent and counts in thousands'"
                 }
               }
             },
@@ -310,10 +310,10 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "LFS_FamilyStructure_14100397"
+                "Entity": "Monthly location"
               }
             },
-            "Property": "GEO"
+            "Property": "Region"
           }
         },
         "type": "Categorical",

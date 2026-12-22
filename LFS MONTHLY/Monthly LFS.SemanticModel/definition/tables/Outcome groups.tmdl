@@ -1,0 +1,40 @@
+table 'Outcome groups'
+	lineageTag: 4a65203f-dba4-57c6-b510-ae20f744db1f
+
+	column 'Group'
+		lineageTag: 0c2a83eb-f81e-5973-aa0b-1ec6c08e9113
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Group]
+
+	column 'Gender'
+		lineageTag: 2dc5713f-5139-5281-9080-6263a424fd05
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Gender]
+
+	column 'Family'
+		lineageTag: a1767dd9-3cfc-5c0b-b10d-b16003f7942e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Family]
+
+	column 'Area'
+		lineageTag: 150c22ec-1a6d-5ffc-9b3d-bc76db4c3167
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Area]
+
+	partition 'Outcome groups' = calculated
+		mode: import
+		source =
+			DATATABLE (
+			    "Group", STRING, "Gender", STRING, "Family", STRING, "Area", STRING,
+			    {
+			        { "Mothers · selected region", "Women+", "Youngest child 0 to 5 years", "Selected" },
+			        { "Fathers · selected region", "Men+", "Youngest child 0 to 5 years", "Selected" },
+			        { "Women · no children under 18", "Women+", "Without children less than 18 years", "Selected" },
+			        { "Mothers · Quebec", "Women+", "Youngest child 0 to 5 years", "Quebec" },
+			        { "Mothers · Canada excluding Quebec", "Women+", "Youngest child 0 to 5 years", "Canada excluding Quebec" }
+			    }
+			)

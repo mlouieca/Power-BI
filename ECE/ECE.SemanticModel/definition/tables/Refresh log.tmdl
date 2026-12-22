@@ -66,8 +66,7 @@ table 'Refresh log'
 		lineageTag: 58b281b3-526d-5d51-852f-1750b4a7e6d2
 
 	measure 'Monthly coverage hint' =
-			"Use the slicers to carry your selection into Briefing."
-		displayFolder: Analysis\Monthly
+			"Canada excluding Quebec requires both monthly counts."
 		lineageTag: 4cb22f5e-64e0-570a-a761-8c9024a20f2b
 
 	measure 'Monthly label' =
@@ -76,11 +75,20 @@ table 'Refresh log'
 		lineageTag: 08b38602-8199-5fa6-91c1-89ea24639d12
 
 	measure 'Monthly focus' =
-			VAR obs = SELECTEDVALUE ( 'Monthly observations'[Point] )
-			VAR currentItem = [Monthly indicator]
-			VAR whereName = [Monthly place]
-			VAR peerName = [Monthly reference]
-			RETURN IF ( NOT ISBLANK ( obs ) && NOT ISBLANK ( whereName ), CALCULATE ( CALCULATE ( SELECTEDVALUE ( 'ECE Monthly'[Estimate] ), 'ECE Monthly'[Variable] = "Employment", 'ECE Monthly'[Is Suppressed] <> TRUE (), 'ECE Monthly'[Estimate] > 0 ), 'ECE Monthly'[Province] = whereName, 'ECE Monthly'[Date] = obs ) )
+			VAR area = [Monthly place]
+			VAR chosenOccupation = SELECTEDVALUE ( 'ECE Monthly'[Occupation] )
+			RETURN
+			    IF ( NOT ISBLANK ( SELECTEDVALUE ( 'Monthly observations'[Point] ) )
+			            && NOT ISBLANK ( area ) && NOT ISBLANK ( chosenOccupation ),
+			        IF ( area = "Canada excluding Quebec",
+			            CALCULATE ( SELECTEDVALUE ( 'Monthly outside Quebec'[Estimate] ), 'Monthly outside Quebec'[Occupation] = chosenOccupation ),
+			            CALCULATE (
+			                [Monthly reported count],
+			                'ECE Monthly'[Province] = IF ( area = "Canada", "Total", area ),
+			                USERELATIONSHIP ( 'ECE Monthly'[Date], 'Monthly observations'[Point] )
+			            )
+			        )
+			    )
 		formatString: #,0
 		displayFolder: Analysis\Monthly
 		lineageTag: 28959685-dff5-56ee-a373-563d7f3f4953
@@ -163,11 +171,11 @@ table 'Refresh log'
 		lineageTag: 3fda27dc-a384-55d5-9a99-a450cb3ae095
 
 	measure 'Monthly comparison' =
-			VAR obs = SELECTEDVALUE ( 'Monthly observations'[Point] )
-			VAR currentItem = [Monthly indicator]
-			VAR whereName = [Monthly place]
-			VAR peerName = [Monthly reference]
-			RETURN IF ( NOT ISBLANK ( obs ) && NOT ISBLANK ( peerName ), CALCULATE ( CALCULATE ( SELECTEDVALUE ( 'ECE Monthly'[Estimate] ), 'ECE Monthly'[Variable] = "Employment", 'ECE Monthly'[Is Suppressed] <> TRUE (), 'ECE Monthly'[Estimate] > 0 ), 'ECE Monthly'[Province] = peerName, 'ECE Monthly'[Date] = obs ) )
+			VAR benchmark = [Monthly reference]
+			RETURN
+			    IF ( NOT ISBLANK ( benchmark ),
+			        CALCULATE ( [Monthly focus], 'Monthly coverage'[Place] = benchmark )
+			    )
 		formatString: #,0
 		displayFolder: Analysis\Monthly
 		lineageTag: 95105d9f-2a88-559b-9019-0aecd719a14b
@@ -352,7 +360,7 @@ table 'Refresh log'
 			RETURN [Monthly context] & br & [Monthly summary] &
 			IF ( [Monthly valid] && NOT ISBLANK ( [Monthly focus end] ) && NOT ISBLANK ( [Monthly focus start] ),
 			    IF ( NOT ISBLANK ( [Monthly cagr] ) && DATEDIFF ( [Monthly first], [Monthly last], MONTH ) > 12, " Annualized growth was " & FORMAT ( [Monthly cagr], "0.00%" ) & "." ) & br & [Monthly benchmark text] & br & [Monthly distribution] & " " & [Monthly largest move] ) &
-			br & "Source: Monthly LFS custom estimates   /   Table 3   •   Employment in persons, unadjusted   •   Zero and suppressed entries excluded."
+			br & "Source: Monthly LFS custom estimates   /   Table 3   •   Employment in persons, unadjusted   •   Canada excluding Quebec is derived. Zero and suppressed entries excluded."
 		displayFolder: Analysis\Monthly
 		lineageTag: 0801efae-10ca-5b81-8efb-c874d35a30ea
 
@@ -409,8 +417,9 @@ table 'Refresh log'
 		lineageTag: d2a10a3b-643d-5e8a-b8ee-94d7e41f0e5c
 
 	measure 'Annual coverage hint' =
-			"Use the slicers to carry your selection into Briefing."
-		displayFolder: Analysis\Annual
+			IF ( [Annual indicator] = "Hourly wage ($)",
+			    "Wages are unavailable for Canada excluding Quebec.",
+			    "Canada excluding Quebec equals Canada less Quebec." )
 		lineageTag: 6074a8ab-0f33-519b-bb22-12bf6fac7402
 
 	measure 'Annual label' =
@@ -419,11 +428,21 @@ table 'Refresh log'
 		lineageTag: f109a760-7260-5308-8fd2-4927c3379bb5
 
 	measure 'Annual focus' =
-			VAR obs = SELECTEDVALUE ( 'Annual observations'[Point] )
-			VAR currentItem = [Annual indicator]
-			VAR whereName = [Annual place]
-			VAR peerName = [Annual reference]
-			RETURN IF ( NOT ISBLANK ( obs ) && NOT ISBLANK ( whereName ), CALCULATE ( [Comparison value], 'DimGeography'[Geography] = whereName, 'Annual ECE'[Year] = YEAR ( obs ) ) )
+			VAR area = [Annual place]
+			VAR chosenOccupation = SELECTEDVALUE ( DimOccupation[Occupation Name] )
+			RETURN
+			    IF ( NOT ISBLANK ( SELECTEDVALUE ( 'Annual observations'[Point] ) )
+			            && NOT ISBLANK ( area ) && NOT ISBLANK ( chosenOccupation ),
+			        IF ( area = "Canada excluding Quebec",
+			            IF ( [Annual indicator] = "Employment (thousands)",
+			                CALCULATE ( SELECTEDVALUE ( 'Annual outside Quebec'[Estimate] ), 'Annual outside Quebec'[Occupation] = chosenOccupation ) ),
+			            CALCULATE (
+			                [Comparison value],
+			                DimGeography[Geography] = area,
+			                USERELATIONSHIP ( 'Annual ECE'[Year], 'Annual observations'[Year] )
+			            )
+			        )
+			    )
 		formatString: #,0.00
 		displayFolder: Analysis\Annual
 		lineageTag: 44b55959-0ea3-5e48-a934-7fb2d5418081
@@ -506,11 +525,11 @@ table 'Refresh log'
 		lineageTag: 0b66da39-03cf-54dd-ad49-2e4795e2da4a
 
 	measure 'Annual comparison' =
-			VAR obs = SELECTEDVALUE ( 'Annual observations'[Point] )
-			VAR currentItem = [Annual indicator]
-			VAR whereName = [Annual place]
-			VAR peerName = [Annual reference]
-			RETURN IF ( NOT ISBLANK ( obs ) && NOT ISBLANK ( peerName ), CALCULATE ( [Comparison value], 'DimGeography'[Geography] = peerName, 'Annual ECE'[Year] = YEAR ( obs ) ) )
+			VAR benchmark = [Annual reference]
+			RETURN
+			    IF ( NOT ISBLANK ( benchmark ),
+			        CALCULATE ( [Annual focus], 'Annual coverage'[Place] = benchmark )
+			    )
 		formatString: #,0.00
 		displayFolder: Analysis\Annual
 		lineageTag: 4f0513ba-1e2b-5706-8897-0a0d6d56f7b6
@@ -638,6 +657,7 @@ table 'Refresh log'
 			VAR y = [Annual focus yoy]
 			VAR indicatorText = IF ( CONTAINSSTRING ( [Annual indicator], "wage" ), "the average hourly wage", "employment" )
 			RETURN SWITCH ( TRUE (),
+			    [Annual place] = "Canada excluding Quebec" && [Annual indicator] = "Hourly wage ($)", "Canada excluding Quebec is available for employment only. Select a different region for hourly wages.",
 			    ISBLANK ( [Annual last] ), "Refresh the model to load observations, then select an end period.",
 			    NOT [Annual valid], "Select a start period before the end period.",
 			    ISBLANK ( a ), "No reportable end value for this selection. Try another period or geography.",
@@ -695,7 +715,7 @@ table 'Refresh log'
 			RETURN [Annual context] & br & [Annual summary] &
 			IF ( [Annual valid] && NOT ISBLANK ( [Annual focus end] ) && NOT ISBLANK ( [Annual focus start] ),
 			    IF ( NOT ISBLANK ( [Annual cagr] ) && DATEDIFF ( [Annual first], [Annual last], MONTH ) > 12, " Annualized growth was " & FORMAT ( [Annual cagr], "0.00%" ) & "." ) & br & [Annual benchmark text] & br & [Annual distribution] & " " & [Annual largest move] ) &
-			br & "Source: Annual LFS custom estimates   •   Employment in thousands   /   Hourly wages for employees   •   Suppressed values excluded."
+			br & "Source: Annual LFS custom estimates   •   Employment in thousands   /   Hourly wages for employees   •   Canada excluding Quebec is derived for employment only."
 		displayFolder: Analysis\Annual
 		lineageTag: 5ec1dde4-328e-5202-9d61-ac564d2bfd54
 
@@ -704,6 +724,16 @@ table 'Refresh log'
 		formatString: MMM yyyy
 		displayFolder: Analysis\Detail
 		lineageTag: 4f6b8fcb-cfb4-50cc-9add-8bc53a837ff0
+
+	measure 'Monthly reported count' =
+			CALCULATE (
+			    SELECTEDVALUE ( 'ECE Monthly'[Estimate] ),
+			    'ECE Monthly'[Variable] = "Employment",
+			    'ECE Monthly'[Is Suppressed] <> TRUE (),
+			    'ECE Monthly'[Estimate] > 0
+			)
+		formatString: #,0
+		lineageTag: ce943523-6240-5cb3-a918-7ec81d20db0a
 
 	column 'Captured UTC'
 		dataType: dateTime

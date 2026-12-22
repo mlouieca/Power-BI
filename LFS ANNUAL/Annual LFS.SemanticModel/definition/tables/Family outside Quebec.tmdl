@@ -1,0 +1,127 @@
+table 'Family outside Quebec'
+	isHidden
+	lineageTag: f9d755ef-8647-58d8-a3f5-330108752517
+
+	column 'REF_DATE'
+		lineageTag: 7828f7ff-d342-5bed-a704-1038f1c2dfa0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [REF_DATE]
+
+	column 'Age'
+		lineageTag: 8cb3ae27-e701-5967-bcde-1ae3d8c343d5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Age]
+
+	column 'Gender'
+		lineageTag: 2498d537-b517-55ae-bca4-53416a504283
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Gender]
+
+	column 'Family type'
+		lineageTag: 62780267-e4fa-58a1-8857-1165105aa152
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Family type]
+
+	column 'Family age composition'
+		lineageTag: dc1155b5-9fa8-57c4-8c72-81bd39790d79
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Family age composition]
+
+	column 'Population'
+		lineageTag: e196dd9d-08f0-5142-a3a6-a5c4587fef31
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Population]
+
+	column 'Labour force'
+		lineageTag: 502df019-f0e8-5e6f-813e-d6c1a3b7ba54
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Labour force]
+
+	column 'Employment'
+		lineageTag: 3dcb90d1-3747-5f77-a79c-39e7c2171143
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Employment]
+
+	column 'Full-time employment'
+		lineageTag: 383c2e5b-4c69-5438-8bd2-6e2dfd712c7a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Full-time employment]
+
+	column 'Part-time employment'
+		lineageTag: e49238e3-b1be-5217-897d-c3efe579c791
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Part-time employment]
+
+	column 'Unemployment'
+		lineageTag: 90dec42a-9c69-50cf-bfac-c3ab014d2f0d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Unemployment]
+
+	column 'Not in labour force'
+		lineageTag: 0eee3eb4-4a27-5a4d-8dc2-dde69c85be73
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Not in labour force]
+
+	column 'Participation rate'
+		lineageTag: ef38fd92-246e-56a8-bf25-3e614f999dd1
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Participation rate]
+
+	column 'Employment rate'
+		lineageTag: ac9bd266-1b29-53cb-9576-e47ec98ef3c6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Employment rate]
+
+	column 'Unemployment rate'
+		lineageTag: e6558633-e440-5130-9af1-f3149d46723d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Unemployment rate]
+
+	partition 'Family outside Quebec' = calculated
+		mode: import
+		source =
+			// Materialize matched Canada-minus-Quebec counts once at refresh. Never subtract rates.
+			VAR countsByGroup =
+			    SUMMARIZECOLUMNS (
+			        LFS_FamilyStructure_14100396_Annual[REF_DATE],
+			        LFS_FamilyStructure_14100396_Annual[Age],
+			        LFS_FamilyStructure_14100396_Annual[Gender],
+			        LFS_FamilyStructure_14100396_Annual[Family type],
+			        LFS_FamilyStructure_14100396_Annual[Family age composition],
+			        TREATAS ( { "Canada", "Quebec" }, LFS_FamilyStructure_14100396_Annual[GEO] ),
+			        "Population", CALCULATE ( [Outside Quebec count], LFS_FamilyStructure_14100396_Annual[Labour force characteristics] = "Population" ),
+			        "Labour force", CALCULATE ( [Outside Quebec count], LFS_FamilyStructure_14100396_Annual[Labour force characteristics] = "Labour force" ),
+			        "Employment", CALCULATE ( [Outside Quebec count], LFS_FamilyStructure_14100396_Annual[Labour force characteristics] = "Employment" ),
+			        "Full-time employment", CALCULATE ( [Outside Quebec count], LFS_FamilyStructure_14100396_Annual[Labour force characteristics] = "Full-time employment" ),
+			        "Part-time employment", CALCULATE ( [Outside Quebec count], LFS_FamilyStructure_14100396_Annual[Labour force characteristics] = "Part-time employment" ),
+			        "Unemployment", CALCULATE ( [Outside Quebec count], LFS_FamilyStructure_14100396_Annual[Labour force characteristics] = "Unemployment" ),
+			        "Not in labour force", CALCULATE ( [Outside Quebec count], LFS_FamilyStructure_14100396_Annual[Labour force characteristics] = "Not in labour force" )
+			    )
+			RETURN
+			    ADDCOLUMNS (
+			        countsByGroup,
+			        "Participation rate",
+			            IF ( NOT ISBLANK ( [Labour force] ) && [Population] > 0 && [Labour force] <= [Population],
+			                ROUND ( DIVIDE ( 100 * [Labour force], [Population] ), 1 ) ),
+			        "Employment rate",
+			            IF ( NOT ISBLANK ( [Employment] ) && [Population] > 0 && [Employment] <= [Population],
+			                ROUND ( DIVIDE ( 100 * [Employment], [Population] ), 1 ) ),
+			        "Unemployment rate",
+			            IF ( NOT ISBLANK ( [Unemployment] ) && [Labour force] > 0 && [Unemployment] <= [Labour force],
+			                ROUND ( DIVIDE ( 100 * [Unemployment], [Labour force] ), 1 ) )
+			    )

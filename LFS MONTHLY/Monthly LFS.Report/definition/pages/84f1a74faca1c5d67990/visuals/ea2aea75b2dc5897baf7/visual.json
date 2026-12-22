@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Select regions with the same family, age and gender filters. Small samples can increase volatility.",
+                    "value": "Canada excluding Quebec uses differences in counts to derive rates. Unadjusted monthly estimates.",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "11pt",

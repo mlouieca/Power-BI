@@ -31,5 +31,10 @@ ref table 'Annual coverage'
 ref table 'Annual chart'
 ref table 'Review rows'
 
+ref table 'Participation lines'
+ref table 'Outcome period'
+ref table 'Outcome groups'
+ref table 'Family outside Quebec'
+
 ref cultureInfo en-CA
 

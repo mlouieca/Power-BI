@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Monthly LFS custom estimates   /   Table 3   •   Employment in persons, unadjusted   •   Zero and suppressed entries excluded",
+                    "value": "Monthly LFS custom estimates   •   Unadjusted counts   •   Missing, suppressed and zero values are excluded.",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "11pt",

@@ -10,4 +10,4 @@ table 'Annual location'
 	partition 'Annual location' = calculated
 		mode: import
 		source =
-			DISTINCT ( SELECTCOLUMNS ( VALUES ( 'LFS_FamilyStructure_14100396_Annual'[GEO] ), "Region", 'LFS_FamilyStructure_14100396_Annual'[GEO] ) )
+			UNION ( DISTINCT ( SELECTCOLUMNS ( VALUES ( 'LFS_FamilyStructure_14100396_Annual'[GEO] ), "Region", 'LFS_FamilyStructure_14100396_Annual'[GEO] ) ), ROW ( "Region", "Canada excluding Quebec" ) )

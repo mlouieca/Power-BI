@@ -17,5 +17,5 @@ table 'Quarterly observations'
 	partition 'Quarterly observations' = calculated
 		mode: import
 		source =
-			VAR timePoints = ( DISTINCT ( SELECTCOLUMNS ( FILTER ( VALUES ( 'JVWS'[Date] ), NOT ISBLANK ( 'JVWS'[Date] ) ), "Point", 'JVWS'[Date] ) ) )
+			VAR timePoints = ( DISTINCT ( SELECTCOLUMNS ( FILTER ( DISTINCT ( 'JVWS'[Date] ), NOT ISBLANK ( 'JVWS'[Date] ) ), "Point", 'JVWS'[Date] ) ) )
 			RETURN ADDCOLUMNS ( timePoints, "Period", FORMAT ( [Point], "yyyy" ) & " Q" & QUARTER ( [Point] ) )

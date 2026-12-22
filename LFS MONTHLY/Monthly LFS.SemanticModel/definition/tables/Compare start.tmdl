@@ -20,4 +20,4 @@ table 'Compare start'
 				VAR Points = FILTER ( VALUES ( 'LFS_FamilyStructure_14100397'[REF_DATE] ), NOT ISBLANK ( 'LFS_FamilyStructure_14100397'[REF_DATE] ) )
 				VAR Periods = SELECTCOLUMNS ( Points, "Period", FORMAT ( 'LFS_FamilyStructure_14100397'[REF_DATE], "yyyy-MM" ), "Point", 'LFS_FamilyStructure_14100397'[REF_DATE] )
 				RETURN
-				    Periods
+				    UNION ( Periods, ROW ( "Period", "Same mo. 2019", "Point", BLANK () ) )

@@ -2,16 +2,19 @@ table 'LFS Seasonal Month'
 	lineageTag: 72d74552-da48-4571-a7db-a269c65e1fc0
 
 	measure 'Selected Seasonal Factor (pp)' = ```
-			VAR _MonthNumber = SELECTEDVALUE ( 'LFS Seasonal Month'[Month Number] )
+			VAR MonthNumber = SELECTEDVALUE ( 'LFS Seasonal Month'[Month Number] )
 			RETURN
-			    CALCULATE (
-			        MAX ( 'LFS Family Seasonally Adjusted'[Seasonal Factor Value] ),
-			        REMOVEFILTERS ( DateTable ),
-			        REMOVEFILTERS ( 'LFS Family Seasonally Adjusted'[Date] ),
-			        TREATAS ( { _MonthNumber }, 'LFS Family Seasonally Adjusted'[Month] )
+			    IF (
+			        [One seasonal series] && NOT ISBLANK ( MonthNumber ),
+			        CALCULATE (
+			            SELECTEDVALUE ( 'LFS Family Seasonally Adjusted'[Seasonal Factor Value] ),
+			            REMOVEFILTERS ( DateTable ),
+			            REMOVEFILTERS ( 'LFS Family Seasonally Adjusted'[Date] ),
+			            'LFS Family Seasonally Adjusted'[Month] = MonthNumber
+			        )
 			    )
 			```
-		formatString: 0.00;-0.00;0.00
+		formatString: 0.0;-0.0;0.0
 		lineageTag: 20852d70-0c4a-4395-bcff-b705a6a7502a
 
 	column Month

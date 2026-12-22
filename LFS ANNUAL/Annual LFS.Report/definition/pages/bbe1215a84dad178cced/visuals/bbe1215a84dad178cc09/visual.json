@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "LFS_FamilyStructure_14100396_Annual"
+                      "Entity": "Annual location"
                     }
                   },
-                  "Property": "GEO"
+                  "Property": "Region"
                 }
               },
-              "queryRef": "LFS_FamilyStructure_14100396_Annual.GEO",
-              "nativeQueryRef": "GEO",
+              "queryRef": "Annual location.Region",
+              "nativeQueryRef": "Region",
               "displayName": "Region",
               "active": true
             }
@@ -48,7 +48,7 @@
               },
               "queryRef": "Compare metric.Endpoint change",
               "nativeQueryRef": "Endpoint change",
-              "displayName": "Change (pp)"
+              "displayName": "Change"
             }
           ]
         }
@@ -182,7 +182,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Change in percentage points'"
+                  "Value": "'Change in people or percentage points'"
                 }
               }
             },

@@ -10,4 +10,4 @@ table 'Monthly peer'
 	partition 'Monthly peer' = calculated
 		mode: import
 		source =
-			DISTINCT ( SELECTCOLUMNS ( VALUES ( 'ECE Monthly'[Province] ), "Reference", 'ECE Monthly'[Province] ) )
+			SELECTCOLUMNS ( 'Monthly location', "Reference", 'Monthly location'[Region] )

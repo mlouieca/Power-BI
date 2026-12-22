@@ -1,0 +1,46 @@
+table 'Annual outside Quebec'
+	isHidden
+	lineageTag: 659f70db-aa95-59d4-9d51-dd659bef203d
+
+	column Point
+		lineageTag: 8a113c24-0897-5fcd-9d41-ee349ccac43b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Point]
+
+	column Occupation
+		lineageTag: 466a9a7e-21e0-598f-b9a5-3e16f4f90b41
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Occupation]
+
+	column Estimate
+		lineageTag: db4129ce-5d74-5dbe-bdad-0c9649700e18
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Estimate]
+
+	partition 'Annual outside Quebec' = calculated
+		mode: import
+		source =
+			VAR pairs =
+			    CALCULATETABLE (
+			        ADDCOLUMNS (
+			            SUMMARIZE ( 'Annual ECE', 'Annual ECE'[Year], 'Annual ECE'[Occupation_Name] ),
+			            "@Canada", CALCULATE ( SELECTEDVALUE ( 'Annual ECE'[Value] ), 'Annual ECE'[Geography] = "Canada" ),
+			            "@Quebec", CALCULATE ( SELECTEDVALUE ( 'Annual ECE'[Value] ), 'Annual ECE'[Geography] = "Quebec" )
+			        ),
+			        'Annual ECE'[Geography] IN { "Canada", "Quebec" },
+			        'Annual ECE'[Characteristic] = "Total, employment",
+			        'Annual ECE'[Statistics] = "Estimates",
+			        'Annual ECE'[Is_Suppressed] <> TRUE ()
+			    )
+			RETURN
+			    SELECTCOLUMNS (
+			        FILTER ( pairs,
+			            NOT ISBLANK ( [@Canada] ) && NOT ISBLANK ( [@Quebec] ) && [@Quebec] > 0
+			                && [@Canada] >= [@Quebec] ),
+			        "Point", DATE ( 'Annual ECE'[Year], 1, 1 ),
+			        "Occupation", 'Annual ECE'[Occupation_Name],
+			        "Estimate", [@Canada] - [@Quebec]
+			    )

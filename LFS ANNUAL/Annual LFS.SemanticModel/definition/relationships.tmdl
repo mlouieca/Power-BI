@@ -10,3 +10,6 @@ relationship 1b6a59f8-d987-4d40-9bbf-7f7e53f4c91c
 	fromColumn: LFS_GenderWageGap_14100062.REF_DATE
 	toColumn: YearTable.Year
 
+relationship 6d1bf84c-dab0-5fdc-b6cf-ef5e0af45c50
+	fromColumn: LFS_FamilyStructure_14100396_Annual.REF_DATE
+	toColumn: 'Annual observations'.'Year key'

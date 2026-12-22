@@ -668,10 +668,25 @@ table CPI
 			VAR itemName = SELECTEDVALUE ( 'Lab watch'[Component] )
 			VAR loc = [Lab area]
 			VAR dt = [Lab latest]
-			VAR seriesValues = ADDCOLUMNS ( GENERATESERIES ( 0, 11 ), "@idx", VAR d = EDATE ( dt, [Value] - 11 ) RETURN CALCULATE ( SELECTEDVALUE ( CPI[VALUE] ), REMOVEFILTERS ( CPI ), CPI[GEO] = loc, CPI[Products and product groups] = itemName, CPI[REF_DATE] = d ) )
+			VAR monthsToShow = SELECTCOLUMNS ( GENERATESERIES ( 0, 11 ), "@month", EDATE ( dt, [Value] - 11 ) )
+			VAR recentValues =
+			    CALCULATETABLE (
+			        SUMMARIZE ( CPI, CPI[REF_DATE], CPI[VALUE] ),
+			        REMOVEFILTERS ( CPI ),
+			        CPI[GEO] = loc,
+			        CPI[Products and product groups] = itemName,
+			        TREATAS ( monthsToShow, CPI[REF_DATE] )
+			    )
+			VAR seriesValues =
+			    ADDCOLUMNS (
+			        monthsToShow, "@idx",
+			        VAR monthDate = [@month]
+			        VAR matchingRows = FILTER ( recentValues, CPI[REF_DATE] = monthDate )
+			        RETURN IF ( COUNTROWS ( matchingRows ) = 1, MAXX ( matchingRows, CPI[VALUE] ) )
+			    )
 			VAR lowPoint = MINX ( seriesValues, [@idx] )
 			VAR highPoint = MAXX ( seriesValues, [@idx] )
-			RETURN CONCATENATEX ( seriesValues, IF ( ISBLANK ( [@idx] ), "·", UNICHAR ( 9601 + ROUND ( DIVIDE ( 7 * ( [@idx] - lowPoint ), highPoint - lowPoint, 0 ), 0 ) ) ), "", [Value], ASC )
+			RETURN CONCATENATEX ( seriesValues, IF ( ISBLANK ( [@idx] ), "·", UNICHAR ( 9601 + ROUND ( DIVIDE ( 7 * ( [@idx] - lowPoint ), highPoint - lowPoint, 0 ), 0 ) ) ), "", [@month], ASC )
 		displayFolder: CPI Lab
 		lineageTag: fc1367ba-f963-5879-8aed-02a2538355fd
 
@@ -833,10 +848,25 @@ table CPI
 			VAR itemName = SELECTEDVALUE ( CPI[Products and product groups] )
 			VAR loc = [Lab area]
 			VAR dt = [Lab latest]
-			VAR seriesValues = ADDCOLUMNS ( GENERATESERIES ( 0, 11 ), "@idx", VAR d = EDATE ( dt, [Value] - 11 ) RETURN CALCULATE ( SELECTEDVALUE ( CPI[VALUE] ), REMOVEFILTERS ( CPI ), CPI[GEO] = loc, CPI[Products and product groups] = itemName, CPI[REF_DATE] = d ) )
+			VAR monthsToShow = SELECTCOLUMNS ( GENERATESERIES ( 0, 11 ), "@month", EDATE ( dt, [Value] - 11 ) )
+			VAR recentValues =
+			    CALCULATETABLE (
+			        SUMMARIZE ( CPI, CPI[REF_DATE], CPI[VALUE] ),
+			        REMOVEFILTERS ( CPI ),
+			        CPI[GEO] = loc,
+			        CPI[Products and product groups] = itemName,
+			        TREATAS ( monthsToShow, CPI[REF_DATE] )
+			    )
+			VAR seriesValues =
+			    ADDCOLUMNS (
+			        monthsToShow, "@idx",
+			        VAR monthDate = [@month]
+			        VAR matchingRows = FILTER ( recentValues, CPI[REF_DATE] = monthDate )
+			        RETURN IF ( COUNTROWS ( matchingRows ) = 1, MAXX ( matchingRows, CPI[VALUE] ) )
+			    )
 			VAR lowPoint = MINX ( seriesValues, [@idx] )
 			VAR highPoint = MAXX ( seriesValues, [@idx] )
-			RETURN CONCATENATEX ( seriesValues, IF ( ISBLANK ( [@idx] ), "·", UNICHAR ( 9601 + ROUND ( DIVIDE ( 7 * ( [@idx] - lowPoint ), highPoint - lowPoint, 0 ), 0 ) ) ), "", [Value], ASC )
+			RETURN CONCATENATEX ( seriesValues, IF ( ISBLANK ( [@idx] ), "·", UNICHAR ( 9601 + ROUND ( DIVIDE ( 7 * ( [@idx] - lowPoint ), highPoint - lowPoint, 0 ), 0 ) ) ), "", [@month], ASC )
 		displayFolder: CPI Lab
 		lineageTag: ff4ac5f2-789c-5e27-9eb8-dc67d23ee4a3
 
@@ -844,7 +874,22 @@ table CPI
 			VAR itemName = SELECTEDVALUE ( CPI[Products and product groups] )
 			VAR loc = [Lab area]
 			VAR dt = [Lab latest]
-			VAR seriesValues = ADDCOLUMNS ( GENERATESERIES ( 0, 11 ), "@idx", VAR d = EDATE ( dt, [Value] - 11 ) RETURN CALCULATE ( SELECTEDVALUE ( CPI[VALUE] ), REMOVEFILTERS ( CPI ), CPI[GEO] = loc, CPI[Products and product groups] = itemName, CPI[REF_DATE] = d ) )
+			VAR monthsToShow = SELECTCOLUMNS ( GENERATESERIES ( 0, 11 ), "@month", EDATE ( dt, [Value] - 11 ) )
+			VAR recentValues =
+			    CALCULATETABLE (
+			        SUMMARIZE ( CPI, CPI[REF_DATE], CPI[VALUE] ),
+			        REMOVEFILTERS ( CPI ),
+			        CPI[GEO] = loc,
+			        CPI[Products and product groups] = itemName,
+			        TREATAS ( monthsToShow, CPI[REF_DATE] )
+			    )
+			VAR seriesValues =
+			    ADDCOLUMNS (
+			        monthsToShow, "@idx",
+			        VAR monthDate = [@month]
+			        VAR matchingRows = FILTER ( recentValues, CPI[REF_DATE] = monthDate )
+			        RETURN IF ( COUNTROWS ( matchingRows ) = 1, MAXX ( matchingRows, CPI[VALUE] ) )
+			    )
 			RETURN IF ( NOT ISBLANK ( [Rank current] ), MAXX ( seriesValues, [@idx] ) )
 		formatString: 0.0
 		displayFolder: CPI Lab
@@ -854,7 +899,22 @@ table CPI
 			VAR itemName = SELECTEDVALUE ( CPI[Products and product groups] )
 			VAR loc = [Lab area]
 			VAR dt = [Lab latest]
-			VAR seriesValues = ADDCOLUMNS ( GENERATESERIES ( 0, 11 ), "@idx", VAR d = EDATE ( dt, [Value] - 11 ) RETURN CALCULATE ( SELECTEDVALUE ( CPI[VALUE] ), REMOVEFILTERS ( CPI ), CPI[GEO] = loc, CPI[Products and product groups] = itemName, CPI[REF_DATE] = d ) )
+			VAR monthsToShow = SELECTCOLUMNS ( GENERATESERIES ( 0, 11 ), "@month", EDATE ( dt, [Value] - 11 ) )
+			VAR recentValues =
+			    CALCULATETABLE (
+			        SUMMARIZE ( CPI, CPI[REF_DATE], CPI[VALUE] ),
+			        REMOVEFILTERS ( CPI ),
+			        CPI[GEO] = loc,
+			        CPI[Products and product groups] = itemName,
+			        TREATAS ( monthsToShow, CPI[REF_DATE] )
+			    )
+			VAR seriesValues =
+			    ADDCOLUMNS (
+			        monthsToShow, "@idx",
+			        VAR monthDate = [@month]
+			        VAR matchingRows = FILTER ( recentValues, CPI[REF_DATE] = monthDate )
+			        RETURN IF ( COUNTROWS ( matchingRows ) = 1, MAXX ( matchingRows, CPI[VALUE] ) )
+			    )
 			RETURN IF ( NOT ISBLANK ( [Rank current] ), MINX ( seriesValues, [@idx] ) )
 		formatString: 0.0
 		displayFolder: CPI Lab

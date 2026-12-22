@@ -310,14 +310,25 @@ table 'Refresh log'
 	measure 'Quarterly distribution' =
 			VAR d1 = [Quarterly first]
 			VAR d2 = [Quarterly last]
-			VAR seriesData = ADDCOLUMNS ( FILTER ( ALL ( 'Quarterly observations' ), 'Quarterly observations'[Point] >= d1 && 'Quarterly observations'[Point] <= d2 ), "Reading", [Quarterly focus] )
-			VAR obsCount = COUNTX ( seriesData, [Reading] )
-			VAR lowValue = MINX ( seriesData, [Reading] )
-			VAR highValue = MAXX ( seriesData, [Reading] )
-			VAR lowDate = MINX ( FILTER ( seriesData, NOT ISBLANK ( [Reading] ) && [Reading] = lowValue ), 'Quarterly observations'[Point] )
-			VAR highDate = MINX ( FILTER ( seriesData, [Reading] = highValue ), 'Quarterly observations'[Point] )
+			VAR placeName = [Quarterly place]
+			VAR selectedPeriods =
+			    SELECTCOLUMNS (
+			        FILTER ( ALL ( 'Quarterly observations' ), 'Quarterly observations'[Point] >= d1 && 'Quarterly observations'[Point] <= d2 ),
+			        "@period", 'Quarterly observations'[Point]
+			    )
+			VAR seriesData =
+			    CALCULATETABLE (
+			        ADDCOLUMNS ( VALUES ( 'Pop_Quarterly'[Date] ), "@reading", [Population (Quarterly)] ),
+			        'Pop_Quarterly'[GEO] = placeName,
+			        TREATAS ( selectedPeriods, 'Pop_Quarterly'[Date] )
+			    )
+			VAR obsCount = COUNTX ( seriesData, [@reading] )
+			VAR lowValue = MINX ( seriesData, [@reading] )
+			VAR highValue = MAXX ( seriesData, [@reading] )
+			VAR lowDate = MINX ( FILTER ( seriesData, NOT ISBLANK ( [@reading] ) && [@reading] = lowValue ), 'Pop_Quarterly'[Date] )
+			VAR highDate = MINX ( FILTER ( seriesData, [@reading] = highValue ), 'Pop_Quarterly'[Date] )
 			VAR expectedN = 1 + DIVIDE ( DATEDIFF ( d1, d2, MONTH ), 3 )
-			RETURN IF ( [Quarterly valid] && obsCount > 1,
+			RETURN IF ( [Quarterly valid] && NOT ISBLANK ( placeName ) && obsCount > 1,
 			    IF ( lowValue = highValue, "All reported observations were equal.",
 			        "The highest reported value was " & FORMAT ( highValue, IF ( CONTAINSSTRING ( [Quarterly indicator], "$" ), "$#,0.00", IF ( CONTAINSSTRING ( [Quarterly indicator], "thousands" ), "#,0.0", "#,0" ) ) ) & " (" & FORMAT ( highDate, "yyyy" ) & " Q" & QUARTER ( highDate ) & ") and the lowest was " & FORMAT ( lowValue, IF ( CONTAINSSTRING ( [Quarterly indicator], "$" ), "$#,0.00", IF ( CONTAINSSTRING ( [Quarterly indicator], "thousands" ), "#,0.0", "#,0" ) ) ) & " (" & FORMAT ( lowDate, "yyyy" ) & " Q" & QUARTER ( lowDate ) & ")." ) &
 			    IF ( obsCount < expectedN, " Only " & obsCount & " of " & expectedN & " periods have observations. Missing values are excluded." ) )
@@ -327,15 +338,30 @@ table 'Refresh log'
 	measure 'Quarterly largest move' =
 			VAR d1 = [Quarterly first]
 			VAR d2 = [Quarterly last]
-			VAR moves = ADDCOLUMNS ( FILTER ( ALL ( 'Quarterly observations' ), 'Quarterly observations'[Point] > d1 && 'Quarterly observations'[Point] <= d2 ), "StepChange",
-			    VAR a = [Quarterly focus]
-			    VAR prevDate = EDATE ( 'Quarterly observations'[Point], -3 )
-			    VAR b = CALCULATE ( [Quarterly focus], REMOVEFILTERS ( 'Quarterly observations' ), 'Quarterly observations'[Point] = prevDate )
-			    RETURN IF ( NOT ISBLANK ( a ) && NOT ISBLANK ( b ), DIVIDE ( a - b, b ) ) )
+			VAR placeName = [Quarterly place]
+			VAR selectedPeriods =
+			    SELECTCOLUMNS (
+			        FILTER ( ALL ( 'Quarterly observations' ), 'Quarterly observations'[Point] >= d1 && 'Quarterly observations'[Point] <= d2 ),
+			        "@period", 'Quarterly observations'[Point]
+			    )
+			VAR seriesData =
+			    CALCULATETABLE (
+			        ADDCOLUMNS ( VALUES ( 'Pop_Quarterly'[Date] ), "@reading", [Population (Quarterly)] ),
+			        'Pop_Quarterly'[GEO] = placeName,
+			        TREATAS ( selectedPeriods, 'Pop_Quarterly'[Date] )
+			    )
+			VAR moves =
+			    ADDCOLUMNS (
+			        FILTER ( seriesData, 'Pop_Quarterly'[Date] > d1 ), "StepChange",
+			        VAR a = [@reading]
+			        VAR prevDate = EDATE ( 'Pop_Quarterly'[Date], -3 )
+			        VAR b = MAXX ( FILTER ( seriesData, 'Pop_Quarterly'[Date] = prevDate ), [@reading] )
+			        RETURN IF ( NOT ISBLANK ( a ) && NOT ISBLANK ( b ), DIVIDE ( a - b, b ) )
+			    )
 			VAR extreme = MAXX ( moves, ABS ( [StepChange] ) )
-			VAR firstHit = MINX ( FILTER ( moves, ABS ( [StepChange] ) = extreme ), 'Quarterly observations'[Point] )
-			VAR v = MAXX ( FILTER ( moves, 'Quarterly observations'[Point] = firstHit ), [StepChange] )
-			RETURN IF ( [Quarterly valid] && extreme > 0 && COUNTX ( moves, [StepChange] ) > 1, "The largest quarterly move occurred in " & FORMAT ( firstHit, "yyyy" ) & " Q" & QUARTER ( firstHit ) & ", when the series " & IF ( ROUND ( v, 8 ) = 0, "was unchanged", IF ( v < 0, "fell ", "rose " ) & FORMAT ( ABS ( v ), "0.00%" ) ) & "." )
+			VAR firstHit = MINX ( FILTER ( moves, ABS ( [StepChange] ) = extreme ), 'Pop_Quarterly'[Date] )
+			VAR v = MAXX ( FILTER ( moves, 'Pop_Quarterly'[Date] = firstHit ), [StepChange] )
+			RETURN IF ( [Quarterly valid] && NOT ISBLANK ( placeName ) && extreme > 0 && COUNTX ( moves, [StepChange] ) > 1, "The largest quarterly move occurred in " & FORMAT ( firstHit, "yyyy" ) & " Q" & QUARTER ( firstHit ) & ", when the series " & IF ( ROUND ( v, 8 ) = 0, "was unchanged", IF ( v < 0, "fell ", "rose " ) & FORMAT ( ABS ( v ), "0.00%" ) ) & "." )
 		displayFolder: Analysis\Quarterly
 		lineageTag: 8c743718-0765-59f0-9978-a9ac159cba5c
 

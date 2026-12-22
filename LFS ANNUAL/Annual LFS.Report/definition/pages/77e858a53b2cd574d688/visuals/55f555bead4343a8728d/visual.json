@@ -42,11 +42,11 @@
                       "Entity": "LFS_FamilyStructure_14100396_Annual"
                     }
                   },
-                  "Property": "Selected LFS Value YoY Change (Annual)"
+                  "Property": "Regional estimate change"
                 }
               },
-              "queryRef": "LFS_FamilyStructure_14100396_Annual.Selected LFS Value YoY Change (Annual)",
-              "nativeQueryRef": "Selected LFS Value YoY Change (Annual)",
+              "queryRef": "LFS_FamilyStructure_14100396_Annual.Regional estimate change",
+              "nativeQueryRef": "Regional estimate change",
               "displayName": "One-year change"
             }
           ]
@@ -62,7 +62,7 @@
                     "Entity": "LFS_FamilyStructure_14100396_Annual"
                   }
                 },
-                "Property": "Selected LFS Value YoY Change (Annual)"
+                "Property": "Regional estimate change"
               }
             },
             "direction": "Descending"
@@ -185,7 +185,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Change from one year earlier'"
+                  "Value": "'Year-over-year change   /   Rates in percentage points and counts in thousands'"
                 }
               }
             },

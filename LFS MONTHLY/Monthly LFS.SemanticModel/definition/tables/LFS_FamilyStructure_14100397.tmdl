@@ -3,7 +3,7 @@ table LFS_FamilyStructure_14100397
 
 	measure 'Base Value' = ```
 			
-			SUM ( 'LFS_FamilyStructure_14100397'[VALUE] )
+			SELECTEDVALUE ( 'LFS_FamilyStructure_14100397'[VALUE] )
 			
 			```
 		lineageTag: db3bd5ce-6bfc-4c1e-a8cc-6d2c9ca28f40
@@ -13,8 +13,8 @@ table LFS_FamilyStructure_14100397
 	measure 'Latest Date' = ```
 			
 			CALCULATE (
-			    MAX ( DateTable[Date] ),
-			    REMOVEFILTERS ( DateTable )
+			    MAX ( LFS_FamilyStructure_14100397[REF_DATE] ),
+			    REMOVEFILTERS ( LFS_FamilyStructure_14100397 )
 			)
 			
 			```
@@ -314,7 +314,7 @@ table LFS_FamilyStructure_14100397
 
 	measure 'Series Value (Monthly)' =
 			
-			MAX ( 'LFS_FamilyStructure_14100397'[VALUE] )
+			SELECTEDVALUE ( 'LFS_FamilyStructure_14100397'[VALUE] )
 		lineageTag: aabb2f20-44cd-4be5-8e18-8fa1a1971f89
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -338,7 +338,7 @@ table LFS_FamilyStructure_14100397
 			VAR PreviousYearPR =
 			    CALCULATE(
 			        [Participation Rate (Monthly)],
-			        DATEADD(DateTable[Date], -1, YEAR)
+			        TREATAS ( SELECTCOLUMNS ( VALUES ( DateTable[Date] ), "Prior", EDATE ( DateTable[Date], -12 ) ), DateTable[Date] )
 			    )
 			RETURN
 			IF(
@@ -352,7 +352,7 @@ table LFS_FamilyStructure_14100397
 
 	measure 'Selected LFS Value (Monthly)' =
 			
-			MAX ( 'LFS_FamilyStructure_14100397'[VALUE] )
+			SELECTEDVALUE ( 'LFS_FamilyStructure_14100397'[VALUE] )
 		lineageTag: c2b416d0-fefb-49ad-8943-b55f56d4633c
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -364,7 +364,7 @@ table LFS_FamilyStructure_14100397
 			VAR PreviousYearValue =
 			    CALCULATE(
 			        [Selected LFS Value (Monthly)],
-			        DATEADD(DateTable[Date], -1, YEAR)
+			        TREATAS ( SELECTCOLUMNS ( VALUES ( DateTable[Date] ), "Prior", EDATE ( DateTable[Date], -12 ) ), DateTable[Date] )
 			    )
 			RETURN
 			IF(
@@ -375,6 +375,286 @@ table LFS_FamilyStructure_14100397
 		lineageTag: d46ccc74-e3bb-4511-90d7-71a67a4e14b0
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Outside Quebec count' =
+			VAR nationalCount =
+			    CALCULATE ( IF ( COUNTROWS ( LFS_FamilyStructure_14100397 ) = 1, MAX ( LFS_FamilyStructure_14100397[VALUE] ) ), LFS_FamilyStructure_14100397[GEO] = "Canada" )
+			VAR quebecCount =
+			    CALCULATE ( IF ( COUNTROWS ( LFS_FamilyStructure_14100397 ) = 1, MAX ( LFS_FamilyStructure_14100397[VALUE] ) ), LFS_FamilyStructure_14100397[GEO] = "Quebec" )
+			VAR remainder = ROUND ( nationalCount - quebecCount, 1 )
+			RETURN
+			    IF ( NOT ISBLANK ( nationalCount ) && NOT ISBLANK ( quebecCount ) && remainder >= 1.5, remainder )
+		formatString: #,0.0
+		displayFolder: Family analysis\Regional comparisons
+		lineageTag: 06faf821-d918-52aa-b308-324e3e2f54a5
+
+	measure 'Family regional estimate' =
+			VAR placeName = [Monthly place]
+			RETURN
+			    IF ( NOT ISBLANK ( placeName ),
+			        IF ( placeName = "Canada excluding Quebec",
+			            VAR itemName = SELECTEDVALUE ( LFS_FamilyStructure_14100397[Labour force characteristics] )
+			            // Check the source key before suppressed groups disappear from the derived table.
+			            VAR singleGroup = CALCULATE ( COUNTROWS ( LFS_FamilyStructure_14100397 ), LFS_FamilyStructure_14100397[GEO] = "Canada" ) = 1
+			            RETURN
+			                CALCULATE (
+			                    IF ( singleGroup && COUNTROWS ( 'Family outside Quebec' ) = 1,
+			                        SWITCH ( itemName,
+			                            "Population", MAX ( 'Family outside Quebec'[Population] ),
+			                            "Labour force", MAX ( 'Family outside Quebec'[Labour force] ),
+			                            "Employment", MAX ( 'Family outside Quebec'[Employment] ),
+			                            "Full-time employment", MAX ( 'Family outside Quebec'[Full-time employment] ),
+			                            "Part-time employment", MAX ( 'Family outside Quebec'[Part-time employment] ),
+			                            "Unemployment", MAX ( 'Family outside Quebec'[Unemployment] ),
+			                            "Not in labour force", MAX ( 'Family outside Quebec'[Not in labour force] ),
+			                            "Participation rate", MAX ( 'Family outside Quebec'[Participation rate] ),
+			                            "Employment rate", MAX ( 'Family outside Quebec'[Employment rate] ),
+			                            "Unemployment rate", MAX ( 'Family outside Quebec'[Unemployment rate] )
+			                        )
+			                    ),
+			                    TREATAS ( VALUES ( LFS_FamilyStructure_14100397[REF_DATE] ), 'Family outside Quebec'[REF_DATE] ),
+			                    TREATAS ( VALUES ( LFS_FamilyStructure_14100397[Age] ), 'Family outside Quebec'[Age] ),
+			                    TREATAS ( VALUES ( LFS_FamilyStructure_14100397[Gender] ), 'Family outside Quebec'[Gender] ),
+			                    TREATAS ( VALUES ( LFS_FamilyStructure_14100397[Family type] ), 'Family outside Quebec'[Family type] ),
+			                    TREATAS ( VALUES ( LFS_FamilyStructure_14100397[Family age composition] ), 'Family outside Quebec'[Family age composition] )
+			                ),
+			            // A single published observation is identified by the complete series key and period.
+			            CALCULATE (
+			                IF ( COUNTROWS ( LFS_FamilyStructure_14100397 ) = 1, MAX ( LFS_FamilyStructure_14100397[VALUE] ) ),
+			                LFS_FamilyStructure_14100397[GEO] = placeName
+			            )
+			        )
+			    )
+		formatString: #,0.0
+		displayFolder: Family analysis\Regional comparisons
+		lineageTag: 5ac80000-45d8-500f-a9e7-12e94deb6b7b
+
+	measure 'Participation by group' =
+			VAR areaName = SELECTEDVALUE ( 'Participation lines'[Area] )
+			VAR familyName = SELECTEDVALUE ( 'Participation lines'[Family] )
+			RETURN CALCULATE ( [Family regional estimate],
+			    'Monthly location'[Region] = areaName, LFS_FamilyStructure_14100397[Gender] = "Women+", LFS_FamilyStructure_14100397[Age] = "25 to 54 years",
+			    LFS_FamilyStructure_14100397[Family type] = "Total, all reference persons and their spouses",
+			    LFS_FamilyStructure_14100397[Family age composition] = familyName, LFS_FamilyStructure_14100397[Labour force characteristics] = "Participation rate" )
+		formatString: 0.0"%"
+		displayFolder: Family analysis\Regional comparisons
+		lineageTag: c0e72eeb-0064-519b-9730-d689cf47f6ac
+
+	measure 'Regional participation change' =
+			VAR chosenDate = SELECTEDVALUE ( LFS_FamilyStructure_14100397[REF_DATE] )
+			VAR priorMonth = IF ( NOT ISBLANK ( chosenDate ), EDATE ( chosenDate, -12 ) )
+			VAR nowRate = CALCULATE ( [Family regional estimate], LFS_FamilyStructure_14100397[Labour force characteristics] = "Participation rate" )
+			VAR thenRate =
+			    IF ( NOT ISBLANK ( priorMonth ),
+			        CALCULATE ( [Family regional estimate],
+			            REMOVEFILTERS ( DateTable ),
+			            LFS_FamilyStructure_14100397[REF_DATE] = priorMonth,
+			            LFS_FamilyStructure_14100397[Labour force characteristics] = "Participation rate"
+			        )
+			    )
+			RETURN IF ( NOT ISBLANK ( nowRate ) && NOT ISBLANK ( thenRate ), ROUND ( nowRate - thenRate, 1 ) )
+		formatString: +0.0" pp";-0.0" pp";0.0" pp"
+		displayFolder: Family analysis\Regional comparisons
+		lineageTag: a48343b2-2d62-5a89-a27e-a6eacc98a0e6
+
+	measure 'Regional estimate change' =
+			VAR refPeriod = SELECTEDVALUE ( DateTable[Date] )
+			VAR nowValue = [Family regional estimate]
+			VAR thenValue = CALCULATE ( [Family regional estimate], REMOVEFILTERS ( DateTable ), DateTable[Date] = EDATE ( refPeriod, -12 ) )
+			RETURN IF ( NOT ISBLANK ( nowValue ) && NOT ISBLANK ( thenValue ), ROUND ( nowValue - thenValue, 1 ) )
+		formatString: +#,0.0;-#,0.0;0.0
+		displayFolder: Family analysis\Regional comparisons
+		lineageTag: f9d208d3-3456-5282-b2ab-7849a7fbff4e
+
+	measure 'Outcome end' =
+			SELECTEDVALUE ( 'Outcome period'[Point] )
+		formatString: MMM yyyy
+		displayFolder: Family analysis\Outcomes
+		lineageTag: 1ab74768-ba0c-50d9-a303-aba4ac3ed0c8
+
+	measure 'Outcome baseline' =
+			IF ( NOT ISBLANK ( [Outcome end] ), DATE ( 2019, MONTH ( [Outcome end] ), 1 ) )
+		formatString: MMM yyyy
+		displayFolder: Family analysis\Outcomes
+		lineageTag: b30b12bf-3228-5a16-b268-a5386143d5e2
+
+	measure 'Outcome window' =
+			VAR periodEnd = [Outcome end]
+			RETURN IF ( ISBLANK ( periodEnd ), "Choose one end period",
+			    FORMAT ( [Outcome baseline], "MMM yyyy" ) & "   to   " & FORMAT ( periodEnd, "MMM yyyy" ) )
+		displayFolder: Family analysis\Outcomes
+		lineageTag: 09a2c20a-4e5e-5281-9162-caa96511c177
+
+	measure 'Outcome region' =
+			SELECTEDVALUE ( 'Monthly location'[Region], "Choose one region" )
+		displayFolder: Family analysis\Outcomes
+		lineageTag: 4c9ccc35-697a-5d9b-bd6b-884a4513f565
+
+	measure 'Outcome group estimate' =
+			VAR peerGender = SELECTEDVALUE ( 'Outcome groups'[Gender], "Women+" )
+			VAR peerFamily = SELECTEDVALUE ( 'Outcome groups'[Family], "Youngest child 0 to 5 years" )
+			VAR peerArea = SELECTEDVALUE ( 'Outcome groups'[Area], "Selected" )
+			VAR chosenArea = IF ( peerArea = "Selected", [Outcome region], peerArea )
+			RETURN
+			    CALCULATE (
+			        [Family regional estimate],
+			        'Monthly location'[Region] = chosenArea,
+			        LFS_FamilyStructure_14100397[Gender] = peerGender,
+			        LFS_FamilyStructure_14100397[Family type] = "Total, all reference persons and their spouses",
+			        LFS_FamilyStructure_14100397[Age] = "25 to 54 years",
+			        LFS_FamilyStructure_14100397[Family age composition] = peerFamily
+			    )
+		isHidden
+		displayFolder: Family analysis\Outcomes
+		lineageTag: c15bc2b7-0db8-5565-af65-5f320550f19e
+
+	measure 'Outcome observation' =
+			VAR endPoint = [Outcome end]
+			VAR chartDate = SELECTEDVALUE ( 'Monthly observations'[Point], endPoint )
+			RETURN
+			    IF ( chartDate >= DATE ( 2019, 1, 1 ) && chartDate <= endPoint,
+			        IF ( HASONEVALUE ( 'Monthly observations'[Point] ),
+			            [Outcome group estimate],
+			            CALCULATE ( [Outcome group estimate], 'Monthly observations'[Point] = endPoint )
+			        )
+			    )
+		displayFolder: Family analysis\Outcomes
+		lineageTag: 90996337-e574-50db-8bad-2482247029d0
+
+	measure 'Outcome employed' =
+			CALCULATE ( [Outcome observation], LFS_FamilyStructure_14100397[Labour force characteristics] = "Employment" ) * 1000
+		formatString: #,0
+		displayFolder: Family analysis\Outcomes
+		lineageTag: e19c03cc-d9b4-5df3-83e6-05e7dbccd087
+
+	measure 'Outcome employed change' =
+			VAR basePeriod = [Outcome baseline]
+			VAR endValue = [Outcome employed]
+			VAR startValue = CALCULATE ( [Outcome employed], REMOVEFILTERS ( 'Monthly observations' ), 'Monthly observations'[Point] = basePeriod )
+			RETURN IF ( NOT ISBLANK ( endValue ) && NOT ISBLANK ( startValue ), ROUND ( endValue - startValue, 0 ) )
+		formatString: +#,0;-#,0;0
+		displayFolder: Family analysis\Outcomes
+		lineageTag: 2c7d3041-3742-537f-9917-d9ce321b12d9
+
+	measure 'Outcome full time' =
+			CALCULATE ( [Outcome observation], LFS_FamilyStructure_14100397[Labour force characteristics] = "Full-time employment" ) * 1000
+		formatString: #,0
+		displayFolder: Family analysis\Outcomes
+		lineageTag: c7e63fb0-1405-526c-ac70-71db3af22916
+
+	measure 'Outcome full time change' =
+			VAR basePeriod = [Outcome baseline]
+			VAR endValue = [Outcome full time]
+			VAR startValue = CALCULATE ( [Outcome full time], REMOVEFILTERS ( 'Monthly observations' ), 'Monthly observations'[Point] = basePeriod )
+			RETURN IF ( NOT ISBLANK ( endValue ) && NOT ISBLANK ( startValue ), ROUND ( endValue - startValue, 0 ) )
+		formatString: +#,0;-#,0;0
+		displayFolder: Family analysis\Outcomes
+		lineageTag: ab0fd969-bd7d-5931-8f12-77896073fe34
+
+	measure 'Outcome part time' =
+			CALCULATE ( [Outcome observation], LFS_FamilyStructure_14100397[Labour force characteristics] = "Part-time employment" ) * 1000
+		formatString: #,0
+		displayFolder: Family analysis\Outcomes
+		lineageTag: 9e137db4-bec7-5841-ab58-f5f3a560c033
+
+	measure 'Outcome part time change' =
+			VAR basePeriod = [Outcome baseline]
+			VAR endValue = [Outcome part time]
+			VAR startValue = CALCULATE ( [Outcome part time], REMOVEFILTERS ( 'Monthly observations' ), 'Monthly observations'[Point] = basePeriod )
+			RETURN IF ( NOT ISBLANK ( endValue ) && NOT ISBLANK ( startValue ), ROUND ( endValue - startValue, 0 ) )
+		formatString: +#,0;-#,0;0
+		displayFolder: Family analysis\Outcomes
+		lineageTag: 0c1a7d8c-49f3-58c5-a0fc-d81734e14a84
+
+	measure 'Outcome employment rate' =
+			CALCULATE ( [Outcome observation], LFS_FamilyStructure_14100397[Labour force characteristics] = "Employment rate" )
+		formatString: 0.0"%"
+		displayFolder: Family analysis\Outcomes
+		lineageTag: 509de38b-d6c6-5626-9983-4b5e24c16c2b
+
+	measure 'Outcome employment rate change' =
+			VAR basePeriod = [Outcome baseline]
+			VAR endValue = [Outcome employment rate]
+			VAR startValue = CALCULATE ( [Outcome employment rate], REMOVEFILTERS ( 'Monthly observations' ), 'Monthly observations'[Point] = basePeriod )
+			RETURN IF ( NOT ISBLANK ( endValue ) && NOT ISBLANK ( startValue ), ROUND ( endValue - startValue, 1 ) )
+		formatString: +0.0" pp";-0.0" pp";0.0" pp"
+		displayFolder: Family analysis\Outcomes
+		lineageTag: f9976528-70ff-56d4-bbde-c2029060dd40
+
+	measure 'Outcome employment rate fathers' =
+			CALCULATE ( [Outcome employment rate], 'Outcome groups'[Group] = "Fathers · selected region" )
+		formatString: 0.0"%"
+		displayFolder: Family analysis\Outcomes
+		lineageTag: 7a00776f-53d0-52a3-a7c4-fce7ded59108
+
+	measure 'Outcome employment rate women' =
+			CALCULATE ( [Outcome employment rate], 'Outcome groups'[Group] = "Women · no children under 18" )
+		formatString: 0.0"%"
+		displayFolder: Family analysis\Outcomes
+		lineageTag: 4e26d766-7048-51ee-a004-0c7309a3bbea
+
+	measure 'Outcome participation' =
+			CALCULATE ( [Outcome observation], LFS_FamilyStructure_14100397[Labour force characteristics] = "Participation rate" )
+		formatString: 0.0"%"
+		displayFolder: Family analysis\Outcomes
+		lineageTag: 018cc110-ad71-5bec-a5cc-a965c1c03da3
+
+	measure 'Outcome participation change' =
+			VAR basePeriod = [Outcome baseline]
+			VAR endValue = [Outcome participation]
+			VAR startValue = CALCULATE ( [Outcome participation], REMOVEFILTERS ( 'Monthly observations' ), 'Monthly observations'[Point] = basePeriod )
+			RETURN IF ( NOT ISBLANK ( endValue ) && NOT ISBLANK ( startValue ), ROUND ( endValue - startValue, 1 ) )
+		formatString: +0.0" pp";-0.0" pp";0.0" pp"
+		displayFolder: Family analysis\Outcomes
+		lineageTag: 473aac54-d1ab-5780-8377-05cc74fe5e0d
+
+	measure 'Outcome unemployment' =
+			CALCULATE ( [Outcome observation], LFS_FamilyStructure_14100397[Labour force characteristics] = "Unemployment rate" )
+		formatString: 0.0"%"
+		displayFolder: Family analysis\Outcomes
+		lineageTag: 6d1ee2e5-3a17-5c8d-a3c4-a8283416e910
+
+	measure 'Outcome full-time share' =
+			VAR fullTime = [Outcome full time]
+			VAR employedCount = [Outcome employed]
+			RETURN IF ( NOT ISBLANK ( fullTime ) && fullTime <= employedCount, DIVIDE ( 100 * fullTime, employedCount ) )
+		formatString: 0.0"%"
+		displayFolder: Family analysis\Outcomes
+		lineageTag: a67f19e6-d93c-5597-b7c9-42b9cb76d8d4
+
+	measure 'Outcome full-time share change' =
+			VAR basePeriod = [Outcome baseline]
+			VAR endValue = [Outcome full-time share]
+			VAR startValue = CALCULATE ( [Outcome full-time share], REMOVEFILTERS ( 'Monthly observations' ), 'Monthly observations'[Point] = basePeriod )
+			RETURN IF ( NOT ISBLANK ( endValue ) && NOT ISBLANK ( startValue ), ROUND ( endValue - startValue, 1 ) )
+		formatString: +0.0" pp";-0.0" pp";0.0" pp"
+		displayFolder: Family analysis\Outcomes
+		lineageTag: e5e9313e-e1f2-572c-8bc2-f993dcefe9be
+
+	measure 'Outcome full-time share fathers' =
+			CALCULATE ( [Outcome full-time share], 'Outcome groups'[Group] = "Fathers · selected region" )
+		formatString: 0.0"%"
+		displayFolder: Family analysis\Outcomes
+		lineageTag: 90773504-0e6f-57a3-9231-20f41c8c87c7
+
+	measure 'Outcome full-time share women' =
+			CALCULATE ( [Outcome full-time share], 'Outcome groups'[Group] = "Women · no children under 18" )
+		formatString: 0.0"%"
+		displayFolder: Family analysis\Outcomes
+		lineageTag: 0a16715d-dea1-5769-9406-d98e4d03f278
+
+	measure 'Work mix summary' =
+			VAR fullMove = [Outcome full time change]
+			VAR partMove = [Outcome part time change]
+			VAR shareMove = [Outcome full-time share change]
+			VAR rateMove = [Outcome employment rate change]
+			RETURN
+			    IF ( ISBLANK ( fullMove ) || ISBLANK ( partMove ) || ISBLANK ( shareMove ) || ISBLANK ( rateMove ),
+			        "Some estimates are unavailable. A blank means that a comparison cannot be made.",
+			        "The employment rate " & IF ( rateMove = 0, "was unchanged", IF ( rateMove > 0, "rose ", "fell " ) & FORMAT ( ABS ( rateMove ), "0.0" ) & " pp" )
+			        & " and the full-time share " & IF ( shareMove = 0, "was unchanged", IF ( shareMove > 0, "rose ", "fell " ) & FORMAT ( ABS ( shareMove ), "0.0" ) & " pp" ) & "." )
+		displayFolder: Family analysis\Outcomes
+		lineageTag: dd29bbe4-1e43-5671-ba22-b0c16df162fa
 
 	column GEO
 		dataType: string

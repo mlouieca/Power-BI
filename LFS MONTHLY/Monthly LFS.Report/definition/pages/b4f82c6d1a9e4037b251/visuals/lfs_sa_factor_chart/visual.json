@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
   "name": "lfs_sa_factor_chart",
   "position": {
-    "x": 776,
-    "y": 174,
-    "z": 5000,
-    "height": 145,
-    "width": 480,
-    "tabOrder": 6
+    "x": 766,
+    "y": 276,
+    "z": 11000,
+    "height": 252,
+    "width": 490,
+    "tabOrder": 11
   },
   "visual": {
     "visualType": "columnChart",
@@ -49,7 +49,8 @@
                 }
               },
               "queryRef": "LFS Seasonal Month.Selected Seasonal Factor (pp)",
-              "nativeQueryRef": "Selected Seasonal Factor (pp)"
+              "nativeQueryRef": "Selected Seasonal Factor (pp)",
+              "displayName": "Estimated effect (pp)"
             }
           ]
         }
@@ -83,13 +84,6 @@
                   "Value": "false"
                 }
               }
-            },
-            "gridlineShow": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
             }
           }
         }
@@ -116,7 +110,52 @@
                   "Value": "false"
                 }
               }
+            },
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#152F48'"
+                    }
+                  }
+                }
+              }
             }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#AD5B16'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "LFS Seasonal Month.Selected Seasonal Factor (pp)"
           }
         }
       ]
@@ -128,7 +167,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Seasonal factors by month'"
+                  "Value": "'Seasonal effects over the latest 10 years (pp)'"
                 }
               }
             },

@@ -10,4 +10,7 @@ table 'Quarterly location'
 	partition 'Quarterly location' = calculated
 		mode: import
 		source =
-			DISTINCT ( SELECTCOLUMNS ( VALUES ( 'JVWS'[GEO] ), "Region", 'JVWS'[GEO] ) )
+			UNION (
+				SELECTCOLUMNS ( VALUES ( 'JVWS'[GEO] ), "Region", 'JVWS'[GEO] ),
+				ROW ( "Region", "Canada excluding Quebec" )
+			)

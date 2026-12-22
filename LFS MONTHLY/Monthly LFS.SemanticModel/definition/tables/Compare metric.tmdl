@@ -1,42 +1,85 @@
 table 'Compare metric'
 	lineageTag: e99bce3b-0277-4a2d-8e7a-811f1ee84b0f
 
+	measure 'LFS count selected' =
+			SELECTEDVALUE ( 'Compare metric'[Indicator] ) IN {
+			    "Population", "Labour force", "Employment", "Full-time employment",
+			    "Part-time employment", "Unemployment", "Not in labour force"
+			}
+		isHidden
+		displayFolder: Analysis\Monthly
+		lineageTag: 70b19256-2298-5b32-90bd-f8f534e984b0
+
+	measure 'LFS level format' =
+			IF ( [LFS count selected], "#,0", "0.0""%""" )
+		isHidden
+		displayFolder: Analysis\Monthly
+		lineageTag: e6fdb51f-3c7c-5b63-bcca-0d65c27bf9af
+
+	measure 'LFS change format' =
+			IF ( [LFS count selected], "+#,0;-#,0;0", "+0.0"" pp"";-0.0"" pp"";0.0"" pp""" )
+		isHidden
+		displayFolder: Analysis\Monthly
+		lineageTag: 8de1605e-e215-5a8a-8c82-c096a390e604
+
+	measure 'Comparison first month' =
+			VAR lastMonth = SELECTEDVALUE ( 'Compare end'[Point] )
+			RETURN
+			    IF ( SELECTEDVALUE ( 'Compare start'[Period] ) = "Same mo. 2019" && NOT ISBLANK ( lastMonth ),
+			        DATE ( 2019, MONTH ( lastMonth ), 1 ),
+			        SELECTEDVALUE ( 'Compare start'[Point] )
+			    )
+		isHidden
+		displayFolder: Analysis\Monthly
+		lineageTag: 92a999d1-cfd7-5659-b9d8-9ed53e350beb
+
 	measure 'Comparison window' =
-			VAR FirstPoint = SELECTEDVALUE ( 'Compare start'[Point] )
+			VAR FirstPoint = [Comparison first month]
 			VAR LastPoint = SELECTEDVALUE ( 'Compare end'[Point] )
 			RETURN
 			    SWITCH ( TRUE (),
 			        ISBLANK ( FirstPoint ) || ISBLANK ( LastPoint ), "Refresh data or select both periods",
 			        LastPoint <= FirstPoint, "Choose a later end period",
-			        SELECTEDVALUE ( 'Compare start'[Period] ) & "  to  " & FORMAT ( LastPoint, "yyyy-MM" ) )
+			        FORMAT ( FirstPoint, "MMM yyyy" ) & " to " & FORMAT ( LastPoint, "MMM yyyy" ) &
+			            IF ( MONTH ( FirstPoint ) <> MONTH ( LastPoint ), "  /  Different months" )
+			    )
 		lineageTag: c158d827-542f-4851-a7a6-cbb410d42b0c
 
 	measure 'Comparison value' =
-			VAR MetricName = SELECTEDVALUE ( 'Compare metric'[Indicator] )
-			RETURN
-			    IF ( HASONEVALUE ( 'LFS_FamilyStructure_14100397'[Gender] ) && HASONEVALUE ( 'LFS_FamilyStructure_14100397'[Age] ) && HASONEVALUE ( 'LFS_FamilyStructure_14100397'[Family age composition] ),
-			        CALCULATE ( SELECTEDVALUE ( 'LFS_FamilyStructure_14100397'[VALUE] ), 'LFS_FamilyStructure_14100397'[Labour force characteristics] = MetricName, 'LFS_FamilyStructure_14100397'[Family type] = "Total, all reference persons and their spouses" )
+			VAR metricName = SELECTEDVALUE ( 'Compare metric'[Indicator] )
+			VAR estimate =
+			    IF ( NOT ISBLANK ( metricName ),
+			        CALCULATE (
+			            [Family regional estimate],
+			            LFS_FamilyStructure_14100397[Labour force characteristics] = metricName,
+			            LFS_FamilyStructure_14100397[Family type] = "Total, all reference persons and their spouses"
+			        )
 			    )
+			RETURN
+			    IF ( NOT ISBLANK ( estimate ),
+			        IF ( [LFS count selected], ROUND ( estimate * 1000, 0 ), ROUND ( estimate, 1 ) )
+			    )
+		formatString: #,0.#
 		lineageTag: 6363b3f4-8383-4ebe-b807-7b09248e071e
 
 	measure 'Period start value' =
-			VAR FirstPoint = SELECTEDVALUE ( 'Compare start'[Point] )
+			VAR FirstPoint = [Comparison first month]
 			VAR LastPoint = SELECTEDVALUE ( 'Compare end'[Point] )
 			RETURN
 			    IF ( NOT ISBLANK ( FirstPoint ) && LastPoint > FirstPoint,
 			        CALCULATE ( [Comparison value], 'LFS_FamilyStructure_14100397'[REF_DATE] = FirstPoint )
 			    )
-		formatString: 0.0
+		formatString: #,0.#
 		lineageTag: c42a4d0d-0b1b-4889-b76e-5be969e806c4
 
 	measure 'Period end value' =
-			VAR FirstPoint = SELECTEDVALUE ( 'Compare start'[Point] )
+			VAR FirstPoint = [Comparison first month]
 			VAR LastPoint = SELECTEDVALUE ( 'Compare end'[Point] )
 			RETURN
 			    IF ( NOT ISBLANK ( FirstPoint ) && LastPoint > FirstPoint,
 			        CALCULATE ( [Comparison value], 'LFS_FamilyStructure_14100397'[REF_DATE] = LastPoint )
 			    )
-		formatString: 0.0
+		formatString: #,0.#
 		lineageTag: da7ad915-a8e6-4e08-b51c-7f63a7fab4bf
 
 	measure 'Endpoint change' =
@@ -44,7 +87,7 @@ table 'Compare metric'
 			VAR FinalValue = [Period end value]
 			RETURN
 			    IF ( NOT ISBLANK ( Initial ) && NOT ISBLANK ( FinalValue ), FinalValue - Initial )
-		formatString: +0.0;-0.0;0.0
+		formatString: +#,0.#;-#,0.#;0
 		lineageTag: 04c3fa40-2eac-40f7-a695-3e259300fe91
 
 	column Indicator
@@ -56,4 +99,17 @@ table 'Compare metric'
 	partition 'Compare metric' = calculated
 		mode: import
 		source =
-				DATATABLE ( "Indicator", STRING, { { "Participation rate" }, { "Employment rate" }, { "Unemployment rate" } } )
+				DATATABLE ( "Indicator", STRING,
+				    {
+				        { "Participation rate" },
+				        { "Employment rate" },
+				        { "Unemployment rate" },
+				        { "Labour force" },
+				        { "Employment" },
+				        { "Full-time employment" },
+				        { "Part-time employment" },
+				        { "Unemployment" },
+				        { "Not in labour force" },
+				        { "Population" }
+				    }
+				)

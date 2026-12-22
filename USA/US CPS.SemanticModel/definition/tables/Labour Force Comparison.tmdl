@@ -88,7 +88,10 @@ table 'Labour Force Comparison'
 	/// Annual average year-over-year percentage point change for the selected labour force indicator and demographic, limited to the common Canada-U.S. comparison range.
 	measure 'Comparison YoY Change - Common Range Annual Avg (pp)' =
 			AVERAGEX (
-			    VALUES ( 'Date'[Date] ),
+			    INTERSECT (
+			        VALUES ( 'Date'[Date] ),
+			        VALUES ( 'Labour Force Comparison'[ReferenceMonth] )
+			    ),
 			    [Comparison YoY Change - Common Range (pp)]
 			)
 		formatString: 0.0

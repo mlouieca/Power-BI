@@ -10,3 +10,11 @@ relationship 189f8c2f-11be-4126-aa77-0c84b97ae009
 	fromColumn: 'LFS Labour Force Occupation'.Date
 	toColumn: DateTable.Date
 
+relationship 65cc07ef-1458-5ba3-b3d0-06ed4f6655e0
+	fromColumn: 'Quarterly outside Quebec'.Point
+	toColumn: 'Quarterly observations'.Point
+
+relationship 02ca5c5a-4b74-5a30-84ab-93dcc799c93e
+	isActive: false
+	fromColumn: 'JVWS'.Date
+	toColumn: 'Quarterly observations'.Point

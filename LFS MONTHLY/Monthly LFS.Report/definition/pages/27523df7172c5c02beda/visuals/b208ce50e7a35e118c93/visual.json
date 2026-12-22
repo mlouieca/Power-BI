@@ -345,7 +345,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Trend   /   Units follow Chart view'"
+                  "Value": "'Trend   /   People or %   /   Rate changes in percentage points'"
                 }
               }
             },

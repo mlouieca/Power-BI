@@ -66,21 +66,36 @@ table 'Refresh log'
 		lineageTag: 7185b62d-33b7-5ae1-8746-68a4eee4a3d0
 
 	measure 'Quarterly coverage hint' =
-			"Use the slicers to carry your selection into Briefing."
+			IF ( [Quarterly place] = "Canada excluding Quebec" || [Quarterly reference] = "Canada excluding Quebec",
+			    "Vacancies only. Both source counts must be graded A to D.",
+			    "Select regions in the slicers to carry them into Briefing." )
 		displayFolder: Analysis\Quarterly
 		lineageTag: 2055b295-155d-54e1-8e24-1ec02a9a611a
 
 	measure 'Quarterly label' =
-			"Benchmark     /     " & [Quarterly reference]
+			IF ( [Quarterly reference] = "Canada excluding Quebec" && [Quarterly indicator] = "Offered hourly wage ($)",
+			    "Choose a published wage benchmark", "Benchmark     /     " & [Quarterly reference] )
 		displayFolder: Analysis\Quarterly
 		lineageTag: 168f781c-92a6-52a0-bf7e-b6beb8bd8f42
 
 	measure 'Quarterly focus' =
-			VAR obs = SELECTEDVALUE ( 'Quarterly observations'[Point] )
-			VAR currentItem = [Quarterly indicator]
-			VAR whereName = [Quarterly place]
-			VAR peerName = [Quarterly reference]
-			RETURN IF ( NOT ISBLANK ( obs ) && NOT ISBLANK ( whereName ), CALCULATE ( [Comparison value], 'JVWS'[GEO] = whereName, 'JVWS'[Date] = obs ) )
+			VAR area = [Quarterly place]
+			VAR chosenOccupation = SELECTEDVALUE ( 'JVWS'[National Occupational Classification] )
+			RETURN
+			    IF ( NOT ISBLANK ( SELECTEDVALUE ( 'Quarterly observations'[Point] ) )
+			            && NOT ISBLANK ( area ) && NOT ISBLANK ( chosenOccupation ),
+			        IF ( area = "Canada excluding Quebec",
+			            IF ( [Quarterly indicator] = "Job vacancies",
+			                CALCULATE ( SELECTEDVALUE ( 'Quarterly outside Quebec'[Estimate] ), 'Quarterly outside Quebec'[Occupation] = chosenOccupation ) ),
+			            CALCULATE (
+			                SWITCH ( [Quarterly indicator],
+			                    "Job vacancies", [Job Vacancies],
+			                    "Offered hourly wage ($)", [Avg Offered Hourly Wage] ),
+			                'JVWS'[GEO] = area,
+			                USERELATIONSHIP ( 'JVWS'[Date], 'Quarterly observations'[Point] )
+			            )
+			        )
+			    )
 		formatString: #,0.00
 		displayFolder: Analysis\Quarterly
 		lineageTag: 1d517af1-cf17-5794-b38e-dbbabb70a0c4
@@ -95,9 +110,10 @@ table 'Refresh log'
 	measure 'Quarterly focus end' =
 			VAR d = [Quarterly last]
 			RETURN IF ( [Quarterly valid], CALCULATE ( [Quarterly focus], REMOVEFILTERS ( 'Quarterly observations' ), 'Quarterly observations'[Point] = d ) )
-		formatString: #,0.00
 		displayFolder: Analysis\Quarterly
 		lineageTag: a1e7dd6a-8de6-5880-b819-61e7956ddc39
+
+		formatStringDefinition = IF ( SELECTEDVALUE ( 'Compare metric'[Indicator] ) = "Job vacancies", "#,0", "$#,0.00" )
 
 	measure 'Quarterly focus prior' =
 			VAR d = EDATE ( [Quarterly last], -3 )
@@ -146,12 +162,12 @@ table 'Refresh log'
 			    RETURN SWITCH ( plotMode,
 			        "YoY (%)", [Quarterly focus annual movement],
 			        "Level", a,
-			        "Rebased to 100", DIVIDE ( 100 * a, b ),
+			        "Rebased to 100", IF ( NOT ISBLANK ( a ), DIVIDE ( 100 * a, b ) ),
 			        IF ( NOT ISBLANK ( a ) && NOT ISBLANK ( b ), DIVIDE ( a - b, b ) ) ) )
 		displayFolder: Analysis\Quarterly
 		lineageTag: 4ef0d341-6dda-56f0-8652-91f0c455bfb1
 
-		formatStringDefinition = SWITCH ( SELECTEDVALUE ( 'Quarterly chart'[View] ), "Level", "#,0.00", "Rebased to 100", "0.0", "0.0%;-0.0%;0.0%" )
+		formatStringDefinition = SWITCH ( SELECTEDVALUE ( 'Quarterly chart'[View] ), "Level", IF ( [Quarterly indicator] = "Job vacancies", "#,0", "$#,0.00" ), "Rebased to 100", "0.0", "0.0%;-0.0%;0.0%" )
 
 	measure 'Quarterly focus annual movement' =
 			VAR obs = SELECTEDVALUE ( 'Quarterly observations'[Point] )
@@ -164,11 +180,11 @@ table 'Refresh log'
 		lineageTag: 96421238-3004-520e-891d-f76cb084a81b
 
 	measure 'Quarterly comparison' =
-			VAR obs = SELECTEDVALUE ( 'Quarterly observations'[Point] )
-			VAR currentItem = [Quarterly indicator]
-			VAR whereName = [Quarterly place]
-			VAR peerName = [Quarterly reference]
-			RETURN IF ( NOT ISBLANK ( obs ) && NOT ISBLANK ( peerName ), CALCULATE ( [Comparison value], 'JVWS'[GEO] = peerName, 'JVWS'[Date] = obs ) )
+			VAR benchmark = [Quarterly reference]
+			RETURN
+			    IF ( NOT ISBLANK ( benchmark ),
+			        CALCULATE ( [Quarterly focus], 'Quarterly coverage'[Place] = benchmark )
+			    )
 		formatString: #,0.00
 		displayFolder: Analysis\Quarterly
 		lineageTag: 7ed14eaa-e3c9-5328-8c80-7df76537323c
@@ -234,12 +250,12 @@ table 'Refresh log'
 			    RETURN SWITCH ( plotMode,
 			        "YoY (%)", [Quarterly comparison annual movement],
 			        "Level", a,
-			        "Rebased to 100", DIVIDE ( 100 * a, b ),
+			        "Rebased to 100", IF ( NOT ISBLANK ( a ), DIVIDE ( 100 * a, b ) ),
 			        IF ( NOT ISBLANK ( a ) && NOT ISBLANK ( b ), DIVIDE ( a - b, b ) ) ) )
 		displayFolder: Analysis\Quarterly
 		lineageTag: 6df1332b-0ec0-540d-a06e-0cd61e3aa27d
 
-		formatStringDefinition = SWITCH ( SELECTEDVALUE ( 'Quarterly chart'[View] ), "Level", "#,0.00", "Rebased to 100", "0.0", "0.0%;-0.0%;0.0%" )
+		formatStringDefinition = SWITCH ( SELECTEDVALUE ( 'Quarterly chart'[View] ), "Level", IF ( [Quarterly indicator] = "Job vacancies", "#,0", "$#,0.00" ), "Rebased to 100", "0.0", "0.0%;-0.0%;0.0%" )
 
 	measure 'Quarterly comparison annual movement' =
 			VAR obs = SELECTEDVALUE ( 'Quarterly observations'[Point] )
@@ -261,15 +277,17 @@ table 'Refresh log'
 
 	measure 'Quarterly review start' =
 			SWITCH ( SELECTEDVALUE ( 'Review rows'[Series] ), "1   Selected", [Quarterly focus start], "2   Benchmark", [Quarterly comparison start] )
-		formatString: #,0.00
 		displayFolder: Analysis\Quarterly
 		lineageTag: 1be07770-6045-5f20-b3a1-491fe5ae88e2
 
+		formatStringDefinition = IF ( SELECTEDVALUE ( 'Compare metric'[Indicator] ) = "Job vacancies", "#,0", "$#,0.00" )
+
 	measure 'Quarterly review end' =
 			SWITCH ( SELECTEDVALUE ( 'Review rows'[Series] ), "1   Selected", [Quarterly focus end], "2   Benchmark", [Quarterly comparison end] )
-		formatString: #,0.00
 		displayFolder: Analysis\Quarterly
 		lineageTag: a4f15e99-dd5d-5822-a025-f6dbd3397186
+
+		formatStringDefinition = IF ( SELECTEDVALUE ( 'Compare metric'[Indicator] ) = "Job vacancies", "#,0", "$#,0.00" )
 
 	measure 'Quarterly review change' =
 			SWITCH ( SELECTEDVALUE ( 'Review rows'[Series] ), "1   Selected", [Quarterly focus change], "2   Benchmark", [Quarterly comparison change] )
@@ -299,6 +317,7 @@ table 'Refresh log'
 			RETURN SWITCH ( TRUE (),
 			    ISBLANK ( [Quarterly last] ), "Refresh the model to load observations, then select an end period.",
 			    NOT [Quarterly valid], "Select a start period before the end period.",
+			    [Quarterly place] = "Canada excluding Quebec" && [Quarterly indicator] = "Offered hourly wage ($)", "Choose Job vacancies for Canada excluding Quebec. No offered wage is published for this geography.",
 			    ISBLANK ( a ), "No reportable end value for this selection. Try another period or geography.",
 			    ISBLANK ( b ), "The start value is missing or suppressed. Choose another start period.",
 			    "From " & FORMAT ( [Quarterly first], "yyyy" ) & " Q" & QUARTER ( [Quarterly first] ) & " to " & FORMAT ( [Quarterly last], "yyyy" ) & " Q" & QUARTER ( [Quarterly last] ) & ", " & indicatorText & " " &
@@ -343,7 +362,10 @@ table 'Refresh log'
 			VAR peerValue = [Quarterly comparison end]
 			VAR ch = [Quarterly comparison change]
 			VAR gapValue = [Quarterly gap]
-			RETURN IF ( ISBLANK ( peerValue ), "The benchmark is unavailable for the end period.",
+			RETURN IF ( ISBLANK ( peerValue ),
+			    IF ( [Quarterly reference] = "Canada excluding Quebec" && [Quarterly indicator] = "Offered hourly wage ($)",
+			        "Offered wages are unavailable for Canada excluding Quebec. Select another benchmark.",
+			        "The benchmark is unavailable for the end period." ),
 			    "The benchmark (" & [Quarterly reference] & ") ended at " & FORMAT ( peerValue, IF ( CONTAINSSTRING ( [Quarterly indicator], "$" ), "$#,0.00", IF ( CONTAINSSTRING ( [Quarterly indicator], "thousands" ), "#,0.0", "#,0" ) ) ) & IF ( NOT ISBLANK ( ch ), " and " & IF ( ROUND ( ch, 8 ) = 0, "was unchanged", IF ( ch < 0, "fell ", "rose " ) & FORMAT ( ABS ( ch ), "0.00%" ) ) & " over the full period", "" ) & "." &
 			    IF ( NOT ISBLANK ( gapValue ), " The cumulative growth rate was " & IF ( ROUND ( gapValue, 2 ) = 0, "the same for both.", FORMAT ( ABS ( gapValue ), "0.00" ) & " percentage points " & IF ( gapValue < 0, "below", "above" ) & " the benchmark." ) ) )
 		displayFolder: Analysis\Quarterly
@@ -354,7 +376,9 @@ table 'Refresh log'
 			RETURN [Quarterly context] & br & [Quarterly summary] &
 			IF ( [Quarterly valid] && NOT ISBLANK ( [Quarterly focus end] ) && NOT ISBLANK ( [Quarterly focus start] ),
 			    IF ( NOT ISBLANK ( [Quarterly cagr] ) && DATEDIFF ( [Quarterly first], [Quarterly last], MONTH ) > 12, " Annualized growth was " & FORMAT ( [Quarterly cagr], "0.00%" ) & "." ) & br & [Quarterly benchmark text] & br & [Quarterly distribution] & " " & [Quarterly largest move] ) &
-			br & "Source: Statistics Canada   /   14-10-0444-01   •   Job vacancies and offered wages   •   Missing quarters are excluded."
+			br & "Statistics Canada, table 14-10-0444-01. Quarterly estimates are unadjusted for seasonality. Missing quarters are excluded." &
+			IF ( [Quarterly indicator] = "Job vacancies" && ( [Quarterly place] = "Canada excluding Quebec" || [Quarterly reference] = "Canada excluding Quebec" ),
+			    " Canada excluding Quebec is an estimate calculated from the rounded Canada and Quebec counts. Both must be graded A to D." )
 		displayFolder: Analysis\Quarterly
 		lineageTag: 7ffae6f3-cb31-5e07-81e4-3dd3fe8a7ea5
 

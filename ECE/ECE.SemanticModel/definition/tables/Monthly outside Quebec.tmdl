@@ -1,0 +1,46 @@
+table 'Monthly outside Quebec'
+	isHidden
+	lineageTag: 30628c9d-091c-5875-be08-48049ae02cbc
+
+	column Point
+		lineageTag: 57276a1c-a5eb-5947-9b8b-8431e4a957b2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Point]
+
+	column Occupation
+		lineageTag: ed09df3e-5807-52df-9e32-973682e922d9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Occupation]
+
+	column Estimate
+		lineageTag: d8505e85-1f7e-508d-bae5-0e392c2e450e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Estimate]
+
+	partition 'Monthly outside Quebec' = calculated
+		mode: import
+		source =
+			VAR pairs =
+			    CALCULATETABLE (
+			        ADDCOLUMNS (
+			            SUMMARIZE ( 'ECE Monthly', 'ECE Monthly'[Date], 'ECE Monthly'[Occupation] ),
+			            "@Canada", CALCULATE ( SELECTEDVALUE ( 'ECE Monthly'[Estimate] ), 'ECE Monthly'[Province] = "Total" ),
+			            "@Quebec", CALCULATE ( SELECTEDVALUE ( 'ECE Monthly'[Estimate] ), 'ECE Monthly'[Province] = "Quebec" )
+			        ),
+			        'ECE Monthly'[Province] IN { "Total", "Quebec" },
+			        'ECE Monthly'[Variable] = "Employment",
+			        'ECE Monthly'[Is Suppressed] <> TRUE (),
+			        'ECE Monthly'[Estimate] > 0
+			    )
+			RETURN
+			    SELECTCOLUMNS (
+			        FILTER ( pairs,
+			            NOT ISBLANK ( [@Canada] ) && NOT ISBLANK ( [@Quebec] ) && [@Quebec] > 0
+			                && [@Canada] >= [@Quebec] ),
+			        "Point", 'ECE Monthly'[Date],
+			        "Occupation", 'ECE Monthly'[Occupation],
+			        "Estimate", [@Canada] - [@Quebec]
+			    )

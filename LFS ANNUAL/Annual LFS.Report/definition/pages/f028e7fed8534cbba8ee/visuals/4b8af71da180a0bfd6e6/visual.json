@@ -5,8 +5,8 @@
     "x": 24,
     "y": 174,
     "z": 0,
-    "height": 320,
-    "width": 640,
+    "height": 515,
+    "width": 1232,
     "tabOrder": 2
   },
   "visual": {
@@ -42,39 +42,32 @@
                       "Entity": "LFS_FamilyStructure_14100396_Annual"
                     }
                   },
-                  "Property": "Annual PR - Mothers (Canada)"
+                  "Property": "Participation by group"
                 }
               },
-              "queryRef": "LFS_FamilyStructure_14100396_Annual.Annual PR - Mothers (Canada)",
-              "nativeQueryRef": "Annual PR - Mothers (Canada)"
-            },
+              "queryRef": "LFS_FamilyStructure_14100396_Annual.Participation by group",
+              "nativeQueryRef": "Participation by group",
+              "displayName": "Participation rate"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
             {
               "field": {
-                "Measure": {
+                "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "LFS_FamilyStructure_14100396_Annual"
+                      "Entity": "Participation lines"
                     }
                   },
-                  "Property": "Annual PR - Mothers (Quebec)"
+                  "Property": "Series"
                 }
               },
-              "queryRef": "LFS_FamilyStructure_14100396_Annual.Annual PR - Mothers (Quebec)",
-              "nativeQueryRef": "Annual PR - Mothers (Quebec)"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "LFS_FamilyStructure_14100396_Annual"
-                    }
-                  },
-                  "Property": "Annual PR - NoKids<18 (Canada)"
-                }
-              },
-              "queryRef": "LFS_FamilyStructure_14100396_Annual.Annual PR - No Kids <18 (Canada)",
-              "nativeQueryRef": "Annual PR - No Kids <18 (Canada)"
+              "queryRef": "Participation lines.Series",
+              "nativeQueryRef": "Series",
+              "displayName": "Group",
+              "active": true
             }
           ]
         }
@@ -170,10 +163,17 @@
       "legend": [
         {
           "properties": {
-            "fontFamily": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "'Arial'"
+                  "Value": "true"
+                }
+              }
+            },
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             },
@@ -184,53 +184,24 @@
                 }
               }
             },
-            "show": {
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#152F48'"
+                    }
+                  }
+                }
+              }
+            },
+            "position": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "'Top'"
                 }
               }
             }
-          }
-        }
-      ],
-      "dataPoint": [
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 2,
-                      "Percent": 0.6
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "LFS_FamilyStructure_14100396_Annual.Annual PR - Mothers (Quebec)"
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 0,
-                      "Percent": -0.3
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "LFS_FamilyStructure_14100396_Annual.Annual PR - No Kids <18 (Canada)"
           }
         }
       ]
@@ -239,17 +210,35 @@
       "title": [
         {
           "properties": {
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Labour force participation rates for core-aged mothers of young children'"
-                }
-              }
-            },
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Participation rate (%)   /   Ages 25–54, youngest child aged 0–5 for mothers'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#152F48'"
+                    }
+                  }
                 }
               }
             }

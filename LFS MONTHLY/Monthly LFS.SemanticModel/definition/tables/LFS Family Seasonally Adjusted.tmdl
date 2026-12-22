@@ -2,68 +2,141 @@ table 'LFS Family Seasonally Adjusted'
 	lineageTag: e5dc53a7-8afb-44c4-b988-aa30a58cff45
 
 	measure 'Original Rate' = ```
-			VAR _ContextDate = MAX ( 'LFS Family Seasonally Adjusted'[Date] )
+			VAR ContextDate = MAX ( 'LFS Family Seasonally Adjusted'[Date] )
 			RETURN
-			    CALCULATE (
-			        MAX ( 'LFS Family Seasonally Adjusted'[Original Value] ),
-			        'LFS Family Seasonally Adjusted'[Date] = _ContextDate
+			    IF (
+			        [One seasonal series] && NOT ISBLANK ( ContextDate ),
+			        CALCULATE (
+			            SELECTEDVALUE ( 'LFS Family Seasonally Adjusted'[Original Value] ),
+			            'LFS Family Seasonally Adjusted'[Date] = ContextDate
+			        )
 			    )
 			```
-		formatString: 0.0
+		formatString: 0.0"%"
 		lineageTag: 9095120f-dedf-419f-991e-47502b51728c
 
 	measure 'Seasonally Adjusted Rate' = ```
-			VAR _ContextDate = MAX ( 'LFS Family Seasonally Adjusted'[Date] )
+			VAR ContextDate = MAX ( 'LFS Family Seasonally Adjusted'[Date] )
 			RETURN
-			    CALCULATE (
-			        MAX ( 'LFS Family Seasonally Adjusted'[Seasonally Adjusted Value] ),
-			        'LFS Family Seasonally Adjusted'[Date] = _ContextDate
+			    IF (
+			        [One seasonal series] && NOT ISBLANK ( ContextDate ),
+			        CALCULATE (
+			            SELECTEDVALUE ( 'LFS Family Seasonally Adjusted'[Seasonally Adjusted Value] ),
+			            'LFS Family Seasonally Adjusted'[Date] = ContextDate
+			        )
 			    )
 			```
-		formatString: 0.0
+		formatString: 0.0"%"
 		lineageTag: 1d7af8fc-adc4-405e-810a-5d764df18775
 
 	measure 'Seasonal Trend Rate' = ```
-			VAR _ContextDate = MAX ( 'LFS Family Seasonally Adjusted'[Date] )
+			VAR ContextDate = MAX ( 'LFS Family Seasonally Adjusted'[Date] )
 			RETURN
-			    CALCULATE (
-			        MAX ( 'LFS Family Seasonally Adjusted'[Trend] ),
-			        'LFS Family Seasonally Adjusted'[Date] = _ContextDate
+			    IF (
+			        [One seasonal series] && NOT ISBLANK ( ContextDate ),
+			        CALCULATE (
+			            SELECTEDVALUE ( 'LFS Family Seasonally Adjusted'[Trend] ),
+			            'LFS Family Seasonally Adjusted'[Date] = ContextDate
+			        )
 			    )
 			```
-		formatString: 0.0
+		formatString: 0.0"%"
 		lineageTag: 66088bb4-f724-4815-9833-96626a647369
 
 	measure 'Seasonal Factor (pp)' = ```
-			VAR _ContextDate = MAX ( 'LFS Family Seasonally Adjusted'[Date] )
+			VAR ContextDate = MAX ( 'LFS Family Seasonally Adjusted'[Date] )
 			RETURN
-			    CALCULATE (
-			        MAX ( 'LFS Family Seasonally Adjusted'[Seasonal Factor Value] ),
-			        'LFS Family Seasonally Adjusted'[Date] = _ContextDate
+			    IF (
+			        [One seasonal series] && NOT ISBLANK ( ContextDate ),
+			        CALCULATE (
+			            SELECTEDVALUE ( 'LFS Family Seasonally Adjusted'[Seasonal Factor Value] ),
+			            'LFS Family Seasonally Adjusted'[Date] = ContextDate
+			        )
 			    )
 			```
-		formatString: 0.00;-0.00;0.00
+		formatString: +0.0" pp";-0.0" pp";0.0" pp"
 		lineageTag: 9c4ae90b-b118-4da7-b213-dc41b4c03987
 
 	measure 'Irregular Component (pp)' = ```
-			VAR _ContextDate = MAX ( 'LFS Family Seasonally Adjusted'[Date] )
+			VAR ContextDate = MAX ( 'LFS Family Seasonally Adjusted'[Date] )
 			RETURN
-			    CALCULATE (
-			        MAX ( 'LFS Family Seasonally Adjusted'[Irregular Component] ),
-			        'LFS Family Seasonally Adjusted'[Date] = _ContextDate
+			    IF (
+			        [One seasonal series] && NOT ISBLANK ( ContextDate ),
+			        CALCULATE (
+			            SELECTEDVALUE ( 'LFS Family Seasonally Adjusted'[Irregular Component] ),
+			            'LFS Family Seasonally Adjusted'[Date] = ContextDate
+			        )
 			    )
 			```
-		formatString: 0.00;-0.00;0.00
+		formatString: 0.0;-0.0;0.0
 		lineageTag: c13b40a7-878c-4f92-b4fa-a4c9311fd1a1
 
 	measure 'Selected Adjustment Status' =
-		SELECTEDVALUE ( 'LFS Family Seasonally Adjusted'[Adjustment Status] )
+			SELECTEDVALUE ( 'LFS Family Seasonally Adjusted'[Adjustment Status] )
 		lineageTag: ba22a591-d62a-45d0-8c41-645964149f0a
 
 	measure 'Series Observations' =
-		MIN ( 'LFS Family Seasonally Adjusted'[Group Observations] )
+			MIN ( 'LFS Family Seasonally Adjusted'[Group Observations] )
 		formatString: 0
 		lineageTag: 16ee0ef0-bb39-4223-a30a-3b3766027fc9
+
+	measure 'One seasonal series' = ```
+			HASONEVALUE ( 'LFS Family Seasonally Adjusted'[GEO] )
+			    && HASONEVALUE ( 'LFS Family Seasonally Adjusted'[Family age composition] )
+			    && HASONEVALUE ( 'LFS Family Seasonally Adjusted'[Labour force characteristics] )
+			```
+		lineageTag: b2767005-c115-5b38-a3b4-cf11825def92
+
+	measure 'Seasonal period' = ```
+			VAR ContextDate = MAX ( 'LFS Family Seasonally Adjusted'[Date] )
+			RETURN
+			    IF ( [One seasonal series] && NOT ISBLANK ( ContextDate ), FORMAT ( ContextDate, "MMM yyyy" ) )
+			```
+		lineageTag: 3bb2b300-82a2-5485-8212-224ec7fbf51f
+
+	measure 'Observed rate change (pp)' = ```
+			VAR ContextDate = MAX ( 'LFS Family Seasonally Adjusted'[Date] )
+			VAR CurrentRate = [Original Rate]
+			VAR PriorRate =
+			    IF (
+			        NOT ISBLANK ( ContextDate ),
+			        CALCULATE (
+			            [Original Rate],
+			            REMOVEFILTERS ( DateTable ),
+			            'LFS Family Seasonally Adjusted'[Date] = EDATE ( ContextDate, -12 )
+			        )
+			    )
+			RETURN
+			    IF ( NOT ISBLANK ( CurrentRate ) && NOT ISBLANK ( PriorRate ), CurrentRate - PriorRate )
+			```
+		formatString: +0.0" pp";-0.0" pp";0.0" pp"
+		lineageTag: 7949ff9e-4c94-5c05-9247-51dd0ac979ed
+
+	measure 'Seasonal interpretation' = ```
+			VAR SeriesStatus = [Selected Adjustment Status]
+			VAR MonthEffects =
+			    ADDCOLUMNS (
+			        ALL ( 'LFS Seasonal Month' ),
+			        "@Effect", [Selected Seasonal Factor (pp)]
+			    )
+			VAR Highest = TOPN ( 1, MonthEffects, [@Effect], DESC, 'LFS Seasonal Month'[Month Number], ASC )
+			VAR Lowest = TOPN ( 1, MonthEffects, [@Effect], ASC, 'LFS Seasonal Month'[Month Number], ASC )
+			VAR HighPoint = MAXX ( Highest, [@Effect] )
+			VAR LowPoint = MINX ( Lowest, [@Effect] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        NOT ( [One seasonal series] ), "Choose one indicator, family group and region with observations.",
+			        SeriesStatus = "Outside rate range", "The adjustment would put at least one rate outside 0% to 100%. Use the observed rates and compare the same month across years.",
+			        SeriesStatus <> "Adjusted", "The ten-year series is incomplete. Only available unadjusted rates are shown. Compare the same month across years.",
+			        ROUND ( HighPoint - LowPoint, 1 ) = 0, "Estimated seasonal effects vary by less than 0.1 percentage points. Compare observed rates with the same month a year earlier.",
+			        "Compare observed rates year over year. Estimated effects range from " & FORMAT ( LowPoint, "+0.0;-0.0;0.0" ) & " pp in "
+			            & MAXX ( Lowest, 'LFS Seasonal Month'[Month] ) & " to "
+			            & FORMAT ( HighPoint, "+0.0;-0.0;0.0" ) & " pp in " & MAXX ( Highest, 'LFS Seasonal Month'[Month] )
+			            & ". Subtract the effect to get the experimental rate. The centred 12-month average omits six months at each end."
+			    )
+			```
+		lineageTag: 6802e777-e8e9-57b5-ad4d-862c5949ae8b
 
 	column GEO
 		dataType: string
@@ -208,7 +281,6 @@ table 'LFS Family Seasonally Adjusted'
 				                    {"Participation rate", "Employment rate", "Unemployment rate"},
 				                    [Labour force characteristics]
 				                )
-				                and [VALUE] <> null
 				                and [REF_DATE] <> null
 				        ),
 				    MaxSourceDate = List.Max(#"Scoped Rate Series"[REF_DATE]),
@@ -251,16 +323,9 @@ table 'LFS Family Seasonally Adjusted'
 				                            Values = List.Buffer(Indexed[Original Value]),
 				                            Dates = List.Buffer(Indexed[Date]),
 				                            CountRows = List.Count(Values),
-				                            FirstDate = if CountRows = 0 then null else List.First(Dates),
-				                            LastDate = if CountRows = 0 then null else List.Last(Dates),
-				                            ExpectedRows =
-				                                if FirstDate = null or LastDate = null then
-				                                    0
-				                                else
-				                                    (Date.Year(LastDate) - Date.Year(FirstDate)) * 12
-				                                        + Date.Month(LastDate) - Date.Month(FirstDate) + 1,
-				                            IsComplete = CountRows = ExpectedRows,
-				                            IsEligible = CountRows >= 60 and IsComplete,
+				                            Observations = List.NonNullCount(Values),
+				                            IsComplete = CountRows = 120 and List.Count(List.Distinct(Dates)) = 120,
+				                            IsEligible = IsComplete and Observations = 120,
 				                            WithTrend =
 				                                Table.AddColumn(
 				                                    Indexed,
@@ -296,19 +361,19 @@ table 'LFS Family Seasonally Adjusted'
 				                                Table.SelectRows(
 				                                    WithResidual,
 				                                    each [Seasonal Residual] <> null
-				                                        and not (
-				                                            [Date] >= CovidExclusionStart
-				                                                and [Date] <= CovidExclusionEnd
+				                                        and (
+				                                            Date.AddMonths([Date], 6) < CovidExclusionStart
+				                                                or Date.AddMonths([Date], -6) > CovidExclusionEnd
 				                                        )
 				                                ),
 				                            MonthlyFactorsRaw =
 				                                Table.Group(
 				                                    ResidualRows,
 				                                    {"Month"},
-				                                    {{"Raw Seasonal Factor", each List.Average([Seasonal Residual]), type number}}
+				                                    {{"Raw Seasonal Factor", each if Table.RowCount(_) >= 5 then List.Average([Seasonal Residual]) else null, type nullable number}}
 				                                ),
 				                            RawFactors = MonthlyFactorsRaw[Raw Seasonal Factor],
-				                            FactorMean = if List.Count(RawFactors) = 12 then List.Average(RawFactors) else null,
+				                            FactorMean = if List.NonNullCount(RawFactors) = 12 then List.Average(RawFactors) else null,
 				                            MonthlyFactors =
 				                                Table.AddColumn(
 				                                    MonthlyFactorsRaw,
@@ -339,33 +404,45 @@ table 'LFS Family Seasonally Adjusted'
 				                                    each if [Seasonal Factor] = null then null else [Original Value] - [Seasonal Factor],
 				                                    type number
 				                                ),
+				                            AdjustedRates = List.Buffer(List.RemoveNulls(WithAdjusted[Seasonally Adjusted Value])),
+				                            Status =
+				                                if not IsComplete or Observations < 120 then
+				                                    "Incomplete history"
+				                                else if FactorMean = null then
+				                                    "Incomplete seasonal factors"
+				                                else if List.Min(AdjustedRates) < 0 or List.Max(AdjustedRates) > 100 then
+				                                    "Outside rate range"
+				                                else
+				                                    "Adjusted",
+				                            Checked =
+				                                if Status = "Adjusted" then WithAdjusted
+				                                else
+				                                    Table.TransformColumns(
+				                                        WithAdjusted,
+				                                        {
+				                                            {"Trend", each null, type nullable number},
+				                                            {"Seasonal Factor", each null, type nullable number},
+				                                            {"Seasonally Adjusted Value", each null, type nullable number}
+				                                        }
+				                                    ),
 				                            WithIrregular =
 				                                Table.AddColumn(
-				                                    WithAdjusted,
+				                                    Checked,
 				                                    "Irregular Component",
 				                                    each
 				                                        if [Seasonally Adjusted Value] = null or [Trend] = null then
 				                                            null
 				                                        else
 				                                            [Seasonally Adjusted Value] - [Trend],
-				                                    type number
+				                                    type nullable number
 				                                ),
-				                            Status =
-				                                if CountRows < 60 then
-				                                    "Insufficient history"
-				                                else if not IsComplete then
-				                                    "Missing months"
-				                                else if List.Count(RawFactors) <> 12 then
-				                                    "Incomplete seasonal factors"
-				                                else
-				                                    "Adjusted",
 				                            WithStatus = Table.AddColumn(WithIrregular, "Adjustment Status", each Status, type text),
-				                            WithObservationCount = Table.AddColumn(WithStatus, "Group Observations", each CountRows, Int64.Type),
+				                            WithObservationCount = Table.AddColumn(WithStatus, "Group Observations", each Observations, Int64.Type),
 				                            WithWindow =
 				                                Table.AddColumn(
 				                                    WithObservationCount,
 				                                    "Analysis Window",
-				                                    each "Rolling 120 months; seasonal factors exclude March 2020 through June 2021",
+				                                    each "Rolling 120 months. Factors omit trend windows overlapping March 2020 to June 2021.",
 				                                    type text
 				                                ),
 				                            Clean = Table.RemoveColumns(WithWindow, {"Series Index", "Seasonal Residual"})

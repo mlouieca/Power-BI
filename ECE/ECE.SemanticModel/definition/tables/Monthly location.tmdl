@@ -10,4 +10,9 @@ table 'Monthly location'
 	partition 'Monthly location' = calculated
 		mode: import
 		source =
-			DISTINCT ( SELECTCOLUMNS ( VALUES ( 'ECE Monthly'[Province] ), "Region", 'ECE Monthly'[Province] ) )
+			DISTINCT (
+			    UNION (
+			        SELECTCOLUMNS ( FILTER ( VALUES ( 'ECE Monthly'[Province] ), NOT ISBLANK ( 'ECE Monthly'[Province] ) ), "Region", IF ( 'ECE Monthly'[Province] = "Total", "Canada", 'ECE Monthly'[Province] ) ),
+			        ROW ( "Region", "Canada excluding Quebec" )
+			    )
+			)

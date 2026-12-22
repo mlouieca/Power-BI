@@ -10,4 +10,9 @@ table 'Annual location'
 	partition 'Annual location' = calculated
 		mode: import
 		source =
-			DISTINCT ( SELECTCOLUMNS ( VALUES ( 'DimGeography'[Geography] ), "Region", 'DimGeography'[Geography] ) )
+			DISTINCT (
+			    UNION (
+			        SELECTCOLUMNS ( FILTER ( VALUES ( 'DimGeography'[Geography] ), NOT ISBLANK ( 'DimGeography'[Geography] ) ), "Region", 'DimGeography'[Geography] ),
+			        ROW ( "Region", "Canada excluding Quebec" )
+			    )
+			)

@@ -2,9 +2,9 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
   "name": "68a83752070f5184ac24",
   "position": {
-    "x": 1290,
+    "x": 1306,
     "y": 75,
-    "width": 146,
+    "width": 147,
     "height": 78,
     "z": 10000,
     "tabOrder": 10
@@ -58,7 +58,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'2019-01'"
+                                "Value": "'Same mo. 2019'"
                               }
                             }
                           ]

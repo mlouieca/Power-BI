@@ -308,14 +308,25 @@ table 'Refresh log'
 	measure 'Monthly distribution' =
 			VAR d1 = [Monthly first]
 			VAR d2 = [Monthly last]
-			VAR seriesData = ADDCOLUMNS ( FILTER ( ALL ( 'Monthly observations' ), 'Monthly observations'[Point] >= d1 && 'Monthly observations'[Point] <= d2 ), "Reading", [Monthly focus] )
-			VAR obsCount = COUNTX ( seriesData, [Reading] )
-			VAR lowValue = MINX ( seriesData, [Reading] )
-			VAR highValue = MAXX ( seriesData, [Reading] )
-			VAR lowDate = MINX ( FILTER ( seriesData, NOT ISBLANK ( [Reading] ) && [Reading] = lowValue ), 'Monthly observations'[Point] )
-			VAR highDate = MINX ( FILTER ( seriesData, [Reading] = highValue ), 'Monthly observations'[Point] )
+			VAR placeName = [Monthly place]
+			VAR selectedPeriods =
+			    SELECTCOLUMNS (
+			        FILTER ( ALL ( 'Monthly observations' ), 'Monthly observations'[Point] >= d1 && 'Monthly observations'[Point] <= d2 ),
+			        "@period", 'Monthly observations'[Point]
+			    )
+			VAR seriesData =
+			    CALCULATETABLE (
+			        ADDCOLUMNS ( VALUES ( 'Date'[Date] ), "@reading", [Comparison value] ),
+			        'Geography'[GEO] = placeName,
+			        TREATAS ( selectedPeriods, 'Date'[Date] )
+			    )
+			VAR obsCount = COUNTX ( seriesData, [@reading] )
+			VAR lowValue = MINX ( seriesData, [@reading] )
+			VAR highValue = MAXX ( seriesData, [@reading] )
+			VAR lowDate = MINX ( FILTER ( seriesData, NOT ISBLANK ( [@reading] ) && [@reading] = lowValue ), 'Date'[Date] )
+			VAR highDate = MINX ( FILTER ( seriesData, [@reading] = highValue ), 'Date'[Date] )
 			VAR expectedN = 1 + DIVIDE ( DATEDIFF ( d1, d2, MONTH ), 1 )
-			RETURN IF ( [Monthly valid] && obsCount > 1,
+			RETURN IF ( [Monthly valid] && NOT ISBLANK ( placeName ) && obsCount > 1,
 			    IF ( lowValue = highValue, "All reported observations were equal.",
 			        "The highest reported value was " & FORMAT ( highValue, IF ( CONTAINSSTRING ( [Monthly indicator], "$" ), "$#,0.00", IF ( CONTAINSSTRING ( [Monthly indicator], "thousands" ), "#,0.0", "#,0" ) ) ) & " (" & FORMAT ( highDate, "yyyy-MM" ) & ") and the lowest was " & FORMAT ( lowValue, IF ( CONTAINSSTRING ( [Monthly indicator], "$" ), "$#,0.00", IF ( CONTAINSSTRING ( [Monthly indicator], "thousands" ), "#,0.0", "#,0" ) ) ) & " (" & FORMAT ( lowDate, "yyyy-MM" ) & ")." ) &
 			    IF ( obsCount < expectedN, " Only " & obsCount & " of " & expectedN & " periods have observations. Missing values are excluded." ) )
@@ -325,15 +336,30 @@ table 'Refresh log'
 	measure 'Monthly largest move' =
 			VAR d1 = [Monthly first]
 			VAR d2 = [Monthly last]
-			VAR moves = ADDCOLUMNS ( FILTER ( ALL ( 'Monthly observations' ), 'Monthly observations'[Point] > d1 && 'Monthly observations'[Point] <= d2 ), "StepChange",
-			    VAR a = [Monthly focus]
-			    VAR prevDate = EDATE ( 'Monthly observations'[Point], -1 )
-			    VAR b = CALCULATE ( [Monthly focus], REMOVEFILTERS ( 'Monthly observations' ), 'Monthly observations'[Point] = prevDate )
-			    RETURN IF ( NOT ISBLANK ( a ) && NOT ISBLANK ( b ), DIVIDE ( a - b, b ) ) )
+			VAR placeName = [Monthly place]
+			VAR selectedPeriods =
+			    SELECTCOLUMNS (
+			        FILTER ( ALL ( 'Monthly observations' ), 'Monthly observations'[Point] >= d1 && 'Monthly observations'[Point] <= d2 ),
+			        "@period", 'Monthly observations'[Point]
+			    )
+			VAR seriesData =
+			    CALCULATETABLE (
+			        ADDCOLUMNS ( VALUES ( 'Date'[Date] ), "@reading", [Comparison value] ),
+			        'Geography'[GEO] = placeName,
+			        TREATAS ( selectedPeriods, 'Date'[Date] )
+			    )
+			VAR moves =
+			    ADDCOLUMNS (
+			        FILTER ( seriesData, 'Date'[Date] > d1 ), "StepChange",
+			        VAR a = [@reading]
+			        VAR prevDate = EDATE ( 'Date'[Date], -1 )
+			        VAR b = MAXX ( FILTER ( seriesData, 'Date'[Date] = prevDate ), [@reading] )
+			        RETURN IF ( NOT ISBLANK ( a ) && NOT ISBLANK ( b ), DIVIDE ( a - b, b ) )
+			    )
 			VAR extreme = MAXX ( moves, ABS ( [StepChange] ) )
-			VAR firstHit = MINX ( FILTER ( moves, ABS ( [StepChange] ) = extreme ), 'Monthly observations'[Point] )
-			VAR v = MAXX ( FILTER ( moves, 'Monthly observations'[Point] = firstHit ), [StepChange] )
-			RETURN IF ( [Monthly valid] && extreme > 0 && COUNTX ( moves, [StepChange] ) > 1, "The largest monthly move occurred in " & FORMAT ( firstHit, "yyyy-MM" ) & ", when the series " & IF ( ROUND ( v, 8 ) = 0, "was unchanged", IF ( v < 0, "fell ", "rose " ) & FORMAT ( ABS ( v ), "0.00%" ) ) & "." )
+			VAR firstHit = MINX ( FILTER ( moves, ABS ( [StepChange] ) = extreme ), 'Date'[Date] )
+			VAR v = MAXX ( FILTER ( moves, 'Date'[Date] = firstHit ), [StepChange] )
+			RETURN IF ( [Monthly valid] && NOT ISBLANK ( placeName ) && extreme > 0 && COUNTX ( moves, [StepChange] ) > 1, "The largest monthly move occurred in " & FORMAT ( firstHit, "yyyy-MM" ) & ", when the series " & IF ( ROUND ( v, 8 ) = 0, "was unchanged", IF ( v < 0, "fell ", "rose " ) & FORMAT ( ABS ( v ), "0.00%" ) ) & "." )
 		displayFolder: Analysis\Monthly
 		lineageTag: 880b814a-6c52-570c-9cc0-d824058a4c75
 
