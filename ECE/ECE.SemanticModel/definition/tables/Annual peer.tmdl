@@ -10,4 +10,4 @@ table 'Annual peer'
 	partition 'Annual peer' = calculated
 		mode: import
 		source =
-			DISTINCT ( SELECTCOLUMNS ( VALUES ( 'DimGeography'[Geography] ), "Reference", 'DimGeography'[Geography] ) )
+			SELECTCOLUMNS ( 'Annual location', "Reference", 'Annual location'[Region] )

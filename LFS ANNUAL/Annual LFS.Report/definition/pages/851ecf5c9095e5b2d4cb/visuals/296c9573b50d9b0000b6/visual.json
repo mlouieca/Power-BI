@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "LFS_FamilyStructure_14100396_Annual"
+                      "Entity": "Annual location"
                     }
                   },
-                  "Property": "GEO"
+                  "Property": "Region"
                 }
               },
-              "queryRef": "LFS_FamilyStructure_14100396_Annual.GEO",
-              "nativeQueryRef": "GEO",
+              "queryRef": "Annual location.Region",
+              "nativeQueryRef": "Region",
               "active": true
             }
           ]
@@ -42,11 +42,12 @@
                       "Entity": "LFS_FamilyStructure_14100396_Annual"
                     }
                   },
-                  "Property": "Annual PR Mothers (Latest Year, by Province)"
+                  "Property": "Regional mothers participation"
                 }
               },
-              "queryRef": "LFS_FamilyStructure_14100396_Annual.Annual PR Mothers (Latest Year, by Province)",
-              "nativeQueryRef": "Annual PR Mothers (Latest Year, by Province)"
+              "queryRef": "LFS_FamilyStructure_14100396_Annual.Regional mothers participation",
+              "nativeQueryRef": "Regional mothers participation",
+              "displayName": "Participation rate"
             }
           ]
         }
@@ -61,7 +62,7 @@
                     "Entity": "LFS_FamilyStructure_14100396_Annual"
                   }
                 },
-                "Property": "Annual PR Mothers (Latest Year, by Province)"
+                "Property": "Regional mothers participation"
               }
             },
             "direction": "Descending"
@@ -180,10 +181,10 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "LFS_FamilyStructure_14100396_Annual"
+                            "Entity": "Annual location"
                           }
                         },
-                        "Property": "GEO"
+                        "Property": "Region"
                       }
                     },
                     "Right": {

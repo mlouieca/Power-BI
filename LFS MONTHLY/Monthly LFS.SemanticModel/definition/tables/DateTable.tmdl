@@ -27,17 +27,10 @@ table DateTable
 		mode: import
 		source = ```
 				
-				VAR Dates =
-				    UNION(
-				        SELECTCOLUMNS('LFS_FamilyStructure_14100397', "Date", 'LFS_FamilyStructure_14100397'[REF_DATE]),
-				        SELECTCOLUMNS(LFS_Headline_14100287, "Date", LFS_Headline_14100287[REF_DATE])
-				    )
-				RETURN
-				CALENDAR(
-				    MINX(Dates, [Date]),
-				    MAXX(Dates, [Date])
-				)
-				
+				// Both LFS series are monthly and use the first day as the reference date.
+				VAR firstMonth = MIN ( MIN ( LFS_FamilyStructure_14100397[REF_DATE] ), MIN ( LFS_Headline_14100287[REF_DATE] ) )
+				VAR lastMonth = MAX ( MAX ( LFS_FamilyStructure_14100397[REF_DATE] ), MAX ( LFS_Headline_14100287[REF_DATE] ) )
+				RETURN FILTER ( CALENDAR ( firstMonth, lastMonth ), DAY ( [Date] ) = 1 )
 				```
 
 	annotation PBI_Id = 3458b94523094e60ac6851728feb6f0f

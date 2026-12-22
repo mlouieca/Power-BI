@@ -1,0 +1,22 @@
+table 'Outcome period'
+	lineageTag: 685cd609-ab8f-5b4b-8c23-c670587380ff
+
+	column 'Point'
+		lineageTag: 635af986-62ac-595d-9a3f-7a8932553ae3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Point]
+
+	column 'Period'
+		lineageTag: 8968e7c7-baa0-50a8-b518-5a039531e822
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Period]
+
+	partition 'Outcome period' = calculated
+		mode: import
+		source =
+			VAR periods = FILTER ( 'Monthly observations', YEAR ( 'Monthly observations'[Point] ) > 2019 )
+			RETURN UNION (
+			    SELECTCOLUMNS ( periods, "Point", 'Monthly observations'[Point], "Period", 'Monthly observations'[Period] ),
+			    ROW ( "Point", MAXX ( periods, 'Monthly observations'[Point] ), "Period", "Latest" ) )

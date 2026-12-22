@@ -14,8 +14,13 @@ table 'Annual observations'
 		isNameInferred
 		sourceColumn: [Period]
 
+	column Year = YEAR ( 'Annual observations'[Point] )
+		isHidden
+		lineageTag: 2ff73aee-cc8f-521f-93c0-eac860472d5e
+		summarizeBy: none
+
 	partition 'Annual observations' = calculated
 		mode: import
 		source =
-			VAR timePoints = ( DISTINCT ( SELECTCOLUMNS ( FILTER ( VALUES ( 'Annual ECE'[Year] ), NOT ISBLANK ( 'Annual ECE'[Year] ) ), "Point", DATE ( 'Annual ECE'[Year], 1, 1 ) ) ) )
+			VAR timePoints = ( DISTINCT ( SELECTCOLUMNS ( FILTER ( DISTINCT ( 'Annual ECE'[Year] ), NOT ISBLANK ( 'Annual ECE'[Year] ) ), "Point", DATE ( 'Annual ECE'[Year], 1, 1 ) ) ) )
 			RETURN ADDCOLUMNS ( timePoints, "Period", FORMAT ( [Point], "yyyy" ) )

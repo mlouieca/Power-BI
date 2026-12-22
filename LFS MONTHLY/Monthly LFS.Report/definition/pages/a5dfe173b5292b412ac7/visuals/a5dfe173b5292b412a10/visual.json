@@ -27,7 +27,7 @@
                     }
                   },
                   {
-                    "value": "All reference persons and their spouses. These rates are unadjusted. Compare the same month across years to reduce seasonal effects.",
+                    "value": "Reference persons and spouses. People, % or percentage points. Unadjusted estimates. Compare the same month across years.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10pt",

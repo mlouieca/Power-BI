@@ -16,4 +16,4 @@ table 'Monthly from'
 	partition 'Monthly from' = calculated
 		mode: import
 		source =
-			UNION ( SELECTCOLUMNS ( 'Monthly observations', "Point", 'Monthly observations'[Point], "Period", 'Monthly observations'[Period] ), ROW ( "Point", BLANK (), "Period", "Last 1 yr" ), ROW ( "Point", BLANK (), "Period", "Last 3 yrs" ), ROW ( "Point", BLANK (), "Period", "Last 5 yrs" ), ROW ( "Point", BLANK (), "Period", "Last 10 yrs" ) )
+			UNION ( SELECTCOLUMNS ( 'Monthly observations', "Point", 'Monthly observations'[Point], "Period", 'Monthly observations'[Period] ), ROW ( "Point", BLANK (), "Period", "Same mo. 2019" ), ROW ( "Point", BLANK (), "Period", "Last 1 yr" ), ROW ( "Point", BLANK (), "Period", "Last 3 yrs" ), ROW ( "Point", BLANK (), "Period", "Last 5 yrs" ), ROW ( "Point", BLANK (), "Period", "Last 10 yrs" ) )

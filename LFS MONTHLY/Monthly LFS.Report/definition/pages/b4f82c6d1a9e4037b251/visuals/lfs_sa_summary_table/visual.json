@@ -3,134 +3,39 @@
   "name": "lfs_sa_summary_table",
   "position": {
     "x": 24,
-    "y": 488,
-    "z": 7000,
-    "height": 210,
-    "width": 1232,
-    "tabOrder": 8
+    "y": 540,
+    "z": 12000,
+    "height": 158,
+    "width": 730,
+    "tabOrder": 12
   },
   "visual": {
-    "visualType": "pivotTable",
-    "query": {
-      "queryState": {
-        "Rows": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "LFS Family Seasonally Adjusted"
-                    }
-                  },
-                  "Property": "Labour force characteristics"
-                }
-              },
-              "queryRef": "LFS Family Seasonally Adjusted.Labour force characteristics",
-              "nativeQueryRef": "Labour force characteristics",
-              "active": true
-            }
-          ]
-        },
-        "Values": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "LFS Family Seasonally Adjusted"
-                    }
-                  },
-                  "Property": "Original Rate"
-                }
-              },
-              "queryRef": "LFS Family Seasonally Adjusted.Original Rate",
-              "nativeQueryRef": "Original Rate"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "LFS Family Seasonally Adjusted"
-                    }
-                  },
-                  "Property": "Seasonally Adjusted Rate"
-                }
-              },
-              "queryRef": "LFS Family Seasonally Adjusted.Seasonally Adjusted Rate",
-              "nativeQueryRef": "Seasonally Adjusted Rate"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "LFS Family Seasonally Adjusted"
-                    }
-                  },
-                  "Property": "Seasonal Factor (pp)"
-                }
-              },
-              "queryRef": "LFS Family Seasonally Adjusted.Seasonal Factor (pp)",
-              "nativeQueryRef": "Seasonal Factor (pp)"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "LFS Family Seasonally Adjusted"
-                    }
-                  },
-                  "Property": "Irregular Component (pp)"
-                }
-              },
-              "queryRef": "LFS Family Seasonally Adjusted.Irregular Component (pp)",
-              "nativeQueryRef": "Irregular Component (pp)"
-            }
-          ]
-        }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "LFS Family Seasonally Adjusted"
-                  }
-                },
-                "Property": "Labour force characteristics"
-              }
-            },
-            "direction": "Ascending"
-          }
-        ],
-        "isDefaultSort": true
-      }
-    },
-    "visualContainerObjects": {
-      "title": [
+    "visualType": "card",
+    "objects": {
+      "categoryLabels": [
         {
           "properties": {
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Latest selected-period values'"
-                }
-              }
-            },
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
                 }
               }
             },
-            "fontColor": {
+            "color": {
               "solid": {
                 "color": {
                   "expr": {
@@ -141,23 +46,38 @@
                 }
               }
             },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
             "fontFamily": {
               "expr": {
                 "Literal": {
                   "Value": "'Segoe UI Semibold'"
                 }
               }
-            },
-            "fontSize": {
+            }
+          }
+        }
+      ],
+      "wordWrap": [
+        {
+          "properties": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "true"
                 }
               }
             }
           }
         }
-      ],
+      ]
+    },
+    "visualContainerObjects": {
       "border": [
         {
           "properties": {
@@ -204,7 +124,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#F7FAFC'"
                     }
                   }
                 }
@@ -219,21 +139,62 @@
             }
           }
         }
-      ]
-    },
-    "drillFilterOtherVisuals": true,
-    "objects": {
-      "columnHeaders": [
+      ],
+      "padding": [
         {
           "properties": {
-            "backColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#E8F0F7'"
-                    }
-                  }
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'HOW TO READ THE ESTIMATES'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
                 }
               }
             },
@@ -242,114 +203,46 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#47647D'"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      ],
-      "values": [
-        {
-          "properties": {
-            "fontColorPrimary": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
                       "Value": "'#152F48'"
                     }
                   }
                 }
               }
             },
-            "fontColorSecondary": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#152F48'"
-                    }
-                  }
-                }
-              }
-            },
-            "backColorSecondary": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#F3F8FB'"
-                    }
-                  }
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
                 }
               }
             }
           }
         }
       ]
-    }
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "c17f0fa47fe947c99394",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "LFS Family Seasonally Adjusted"
-              }
-            },
-            "Property": "Original Rate"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "9f5909c8072e41e2a0a8",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "LFS Family Seasonally Adjusted"
-              }
-            },
-            "Property": "Seasonally Adjusted Rate"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "c859da7dc2d94299bac4",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "LFS Family Seasonally Adjusted"
-              }
-            },
-            "Property": "Seasonal Factor (pp)"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "611c374671a04d7d8132",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "LFS Family Seasonally Adjusted"
-              }
-            },
-            "Property": "Irregular Component (pp)"
-          }
-        },
-        "type": "Advanced"
+    },
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "LFS Family Seasonally Adjusted"
+                    }
+                  },
+                  "Property": "Seasonal interpretation"
+                }
+              },
+              "queryRef": "LFS Family Seasonally Adjusted.Seasonal interpretation",
+              "nativeQueryRef": "Seasonal interpretation",
+              "displayName": "HOW TO READ THE ESTIMATES"
+            }
+          ]
+        }
       }
-    ]
+    }
   }
 }

@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "The chart follows your filters. The table shows the Canadian benchmark for mothers with young children.",
+                    "value": "Canada excluding Quebec uses differences in counts to derive rates. The table remains national.",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "11pt",

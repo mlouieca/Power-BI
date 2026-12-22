@@ -10,4 +10,4 @@ table 'Monthly chart'
 	partition 'Monthly chart' = calculated
 		mode: import
 		source =
-			DATATABLE ( "View", STRING, { { "Rate (%)" }, { "Change (pp)" }, { "YoY (pp)" } } )
+			DATATABLE ( "View", STRING, { { "Level" }, { "Change from start" }, { "Year-over-year change" } } )

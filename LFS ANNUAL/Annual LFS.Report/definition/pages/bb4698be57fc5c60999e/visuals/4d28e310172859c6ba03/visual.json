@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Right-click the note and choose Copy → Copy value to reuse the full text.",
+                    "value": "Right-click the note and choose Copy > Copy value to reuse the full text.",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "12pt",

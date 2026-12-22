@@ -10,4 +10,4 @@ table 'Quarterly peer'
 	partition 'Quarterly peer' = calculated
 		mode: import
 		source =
-			DISTINCT ( SELECTCOLUMNS ( VALUES ( 'JVWS'[GEO] ), "Reference", 'JVWS'[GEO] ) )
+			SELECTCOLUMNS ( 'Quarterly location', "Reference", 'Quarterly location'[Region] )

@@ -2,9 +2,9 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
   "name": "f5b90024d4dc57d59751",
   "position": {
-    "x": 806,
+    "x": 648,
     "y": 167,
-    "width": 381,
+    "width": 304,
     "height": 88,
     "z": 14000,
     "tabOrder": 14
@@ -49,7 +49,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "1D"
                 }
               }
             },
@@ -180,7 +180,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'ONE-YEAR CHANGE'"
+                  "Value": "'CHANGE OVER PERIOD'"
                 }
               }
             },
@@ -233,12 +233,12 @@
                       "Entity": "Refresh log"
                     }
                   },
-                  "Property": "Monthly focus yoy"
+                  "Property": "Monthly focus change label"
                 }
               },
-              "queryRef": "Refresh log.Monthly focus yoy",
-              "nativeQueryRef": "Monthly focus yoy",
-              "displayName": "Monthly focus yoy"
+              "queryRef": "Refresh log.Monthly focus change label",
+              "nativeQueryRef": "Monthly focus change label",
+              "displayName": "Monthly focus change label"
             }
           ]
         }

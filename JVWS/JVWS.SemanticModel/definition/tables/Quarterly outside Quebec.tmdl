@@ -1,0 +1,45 @@
+table 'Quarterly outside Quebec'
+	isHidden
+	lineageTag: e5434528-4d11-5d4b-a309-227ecb6405c3
+
+	column Point
+		lineageTag: 73c26bcd-70a6-58c5-a9d8-04ee304b41b3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Point]
+
+	column Occupation
+		lineageTag: 4cade8ff-60fc-5b8b-bcf4-042dc4fb3844
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Occupation]
+
+	column Estimate
+		lineageTag: 2b824bf8-c0fc-5b11-a925-f4d3401bf429
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Estimate]
+
+	partition 'Quarterly outside Quebec' = calculated
+		mode: import
+		source =
+			VAR pairs =
+			    CALCULATETABLE (
+			        ADDCOLUMNS (
+			            SUMMARIZE ( 'JVWS', 'JVWS'[Date], 'JVWS'[National Occupational Classification] ),
+			            "@Canada", CALCULATE ( SUM ( 'JVWS'[VALUE] ), 'JVWS'[GEO] = "Canada" ),
+			            "@Quebec", CALCULATE ( SUM ( 'JVWS'[VALUE] ), 'JVWS'[GEO] = "Quebec" )
+			        ),
+			        'JVWS'[GEO] IN { "Canada", "Quebec" },
+			        'JVWS'[Statistics] = "Job vacancies",
+			        'JVWS'[STATUS] IN { "A", "B", "C", "D" }
+			    )
+			RETURN
+			    SELECTCOLUMNS (
+			        FILTER ( pairs,
+			            NOT ISBLANK ( [@Canada] ) && NOT ISBLANK ( [@Quebec] )
+			                && [@Canada] >= [@Quebec] ),
+			        "Point", 'JVWS'[Date],
+			        "Occupation", 'JVWS'[National Occupational Classification],
+			        "Estimate", [@Canada] - [@Quebec]
+			    )

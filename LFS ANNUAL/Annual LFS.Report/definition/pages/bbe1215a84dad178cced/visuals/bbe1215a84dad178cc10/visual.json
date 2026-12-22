@@ -27,7 +27,7 @@
                     }
                   },
                   {
-                    "value": "All reference persons and their spouses. Rates are shown as percentages. Changes are in percentage points. Missing values are left blank.",
+                    "value": "Reference persons and spouses. Counts in people, rates in %, rate changes in percentage points. Blanks indicate missing estimates.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10pt",

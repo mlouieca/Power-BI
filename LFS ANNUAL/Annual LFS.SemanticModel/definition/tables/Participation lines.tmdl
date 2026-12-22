@@ -1,0 +1,33 @@
+table 'Participation lines'
+	lineageTag: 6cc7a7f1-08e4-5895-b15d-ed5c03105bce
+
+	column 'Series'
+		lineageTag: 632588ea-0ae7-5879-b92f-708cab286cea
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Series]
+
+	column 'Area'
+		lineageTag: 0d38cda3-4100-5008-b028-5ca1089d9a95
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Area]
+
+	column 'Family'
+		lineageTag: 2c673082-e4ac-55fe-b3be-eec149f643e1
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Family]
+
+	partition 'Participation lines' = calculated
+		mode: import
+		source =
+			DATATABLE (
+			    "Series", STRING, "Area", STRING, "Family", STRING,
+			    {
+			        { "Mothers · Canada", "Canada", "Youngest child 0 to 5 years" },
+			        { "Mothers · Quebec", "Quebec", "Youngest child 0 to 5 years" },
+			        { "Mothers · Canada excluding Quebec", "Canada excluding Quebec", "Youngest child 0 to 5 years" },
+			        { "Women without children under 18 · Canada", "Canada", "Without children less than 18 years" }
+			    }
+			)

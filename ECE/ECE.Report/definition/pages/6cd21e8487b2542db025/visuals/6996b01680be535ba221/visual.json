@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Annual LFS custom estimates   •   Employment in thousands   /   Hourly wages for employees   •   Suppressed values excluded",
+                    "value": "Annual LFS custom estimates   •   Employment in thousands   •   Canada excluding Quebec is available for counts only.",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "11pt",

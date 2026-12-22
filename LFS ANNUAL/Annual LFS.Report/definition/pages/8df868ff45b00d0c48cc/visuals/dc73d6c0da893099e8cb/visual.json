@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "LFS_FamilyStructure_14100396_Annual"
+                      "Entity": "Annual location"
                     }
                   },
-                  "Property": "GEO"
+                  "Property": "Region"
                 }
               },
-              "queryRef": "LFS_FamilyStructure_14100396_Annual.GEO",
-              "nativeQueryRef": "GEO",
+              "queryRef": "Annual location.Region",
+              "nativeQueryRef": "Region",
               "active": true,
               "displayName": "Region"
             }
@@ -58,7 +58,7 @@
                 "From": [
                   {
                     "Name": "l",
-                    "Entity": "LFS_FamilyStructure_14100396_Annual",
+                    "Entity": "Annual location",
                     "Type": 0
                   }
                 ],
@@ -74,7 +74,7 @@
                                   "Source": "l"
                                 }
                               },
-                              "Property": "GEO"
+                              "Property": "Region"
                             }
                           }
                         ],
@@ -128,6 +128,33 @@
               "expr": {
                 "Literal": {
                   "Value": "'Segoe UI Semibold'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "selection": [
+        {
+          "properties": {
+            "singleSelect": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "strictSingleSelect": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "selectAllCheckboxEnabled": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

@@ -17,106 +17,18 @@
           "projections": [
             {
               "field": {
-                "HierarchyLevel": {
+                "Column": {
                   "Expression": {
-                    "Hierarchy": {
-                      "Expression": {
-                        "PropertyVariationSource": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Entity": "DateTable"
-                            }
-                          },
-                          "Name": "Variation",
-                          "Property": "Date"
-                        }
-                      },
-                      "Hierarchy": "Date Hierarchy"
+                    "SourceRef": {
+                      "Entity": "DateTable"
                     }
                   },
-                  "Level": "Year"
+                  "Property": "Date"
                 }
               },
-              "queryRef": "DateTable.Date.Variation.Date Hierarchy.Year",
-              "nativeQueryRef": "Date Year",
-              "active": true
-            },
-            {
-              "field": {
-                "HierarchyLevel": {
-                  "Expression": {
-                    "Hierarchy": {
-                      "Expression": {
-                        "PropertyVariationSource": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Entity": "DateTable"
-                            }
-                          },
-                          "Name": "Variation",
-                          "Property": "Date"
-                        }
-                      },
-                      "Hierarchy": "Date Hierarchy"
-                    }
-                  },
-                  "Level": "Quarter"
-                }
-              },
-              "queryRef": "DateTable.Date.Variation.Date Hierarchy.Quarter",
-              "nativeQueryRef": "Date Quarter",
-              "active": true
-            },
-            {
-              "field": {
-                "HierarchyLevel": {
-                  "Expression": {
-                    "Hierarchy": {
-                      "Expression": {
-                        "PropertyVariationSource": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Entity": "DateTable"
-                            }
-                          },
-                          "Name": "Variation",
-                          "Property": "Date"
-                        }
-                      },
-                      "Hierarchy": "Date Hierarchy"
-                    }
-                  },
-                  "Level": "Month"
-                }
-              },
-              "queryRef": "DateTable.Date.Variation.Date Hierarchy.Month",
-              "nativeQueryRef": "Date Month",
-              "active": true
-            },
-            {
-              "field": {
-                "HierarchyLevel": {
-                  "Expression": {
-                    "Hierarchy": {
-                      "Expression": {
-                        "PropertyVariationSource": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Entity": "DateTable"
-                            }
-                          },
-                          "Name": "Variation",
-                          "Property": "Date"
-                        }
-                      },
-                      "Hierarchy": "Date Hierarchy"
-                    }
-                  },
-                  "Level": "Day"
-                }
-              },
-              "queryRef": "DateTable.Date.Variation.Date Hierarchy.Day",
-              "nativeQueryRef": "Date Day",
+              "queryRef": "DateTable.Date",
+              "nativeQueryRef": "Date",
+              "displayName": "Month",
               "active": true
             }
           ]
@@ -131,15 +43,32 @@
                       "Entity": "LFS_FamilyStructure_14100397"
                     }
                   },
-                  "Property": "Selected LFS Value YoY Change"
+                  "Property": "Regional estimate change"
                 }
               },
-              "queryRef": "LFS_FamilyStructure_14100397.Selected LFS Value YoY Change",
-              "nativeQueryRef": "Selected LFS Value YoY Change",
+              "queryRef": "LFS_FamilyStructure_14100397.Regional estimate change",
+              "nativeQueryRef": "Regional estimate change",
               "displayName": "One-year change"
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "DateTable"
+                  }
+                },
+                "Property": "Date"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
       }
     },
     "objects": {
@@ -256,7 +185,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Change from one year earlier'"
+                  "Value": "'Year-over-year change   /   Rates in percentage points and counts in thousands'"
                 }
               }
             },

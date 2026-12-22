@@ -17,106 +17,18 @@
           "projections": [
             {
               "field": {
-                "HierarchyLevel": {
+                "Column": {
                   "Expression": {
-                    "Hierarchy": {
-                      "Expression": {
-                        "PropertyVariationSource": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Entity": "DateTable"
-                            }
-                          },
-                          "Name": "Variation",
-                          "Property": "Date"
-                        }
-                      },
-                      "Hierarchy": "Date Hierarchy"
+                    "SourceRef": {
+                      "Entity": "LFS_FamilyStructure_14100397"
                     }
                   },
-                  "Level": "Year"
+                  "Property": "REF_DATE"
                 }
               },
-              "queryRef": "DateTable.Date.Variation.Date Hierarchy.Year",
-              "nativeQueryRef": "Date Year",
-              "active": true
-            },
-            {
-              "field": {
-                "HierarchyLevel": {
-                  "Expression": {
-                    "Hierarchy": {
-                      "Expression": {
-                        "PropertyVariationSource": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Entity": "DateTable"
-                            }
-                          },
-                          "Name": "Variation",
-                          "Property": "Date"
-                        }
-                      },
-                      "Hierarchy": "Date Hierarchy"
-                    }
-                  },
-                  "Level": "Quarter"
-                }
-              },
-              "queryRef": "DateTable.Date.Variation.Date Hierarchy.Quarter",
-              "nativeQueryRef": "Date Quarter",
-              "active": true
-            },
-            {
-              "field": {
-                "HierarchyLevel": {
-                  "Expression": {
-                    "Hierarchy": {
-                      "Expression": {
-                        "PropertyVariationSource": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Entity": "DateTable"
-                            }
-                          },
-                          "Name": "Variation",
-                          "Property": "Date"
-                        }
-                      },
-                      "Hierarchy": "Date Hierarchy"
-                    }
-                  },
-                  "Level": "Month"
-                }
-              },
-              "queryRef": "DateTable.Date.Variation.Date Hierarchy.Month",
-              "nativeQueryRef": "Date Month",
-              "active": true
-            },
-            {
-              "field": {
-                "HierarchyLevel": {
-                  "Expression": {
-                    "Hierarchy": {
-                      "Expression": {
-                        "PropertyVariationSource": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Entity": "DateTable"
-                            }
-                          },
-                          "Name": "Variation",
-                          "Property": "Date"
-                        }
-                      },
-                      "Hierarchy": "Date Hierarchy"
-                    }
-                  },
-                  "Level": "Day"
-                }
-              },
-              "queryRef": "DateTable.Date.Variation.Date Hierarchy.Day",
-              "nativeQueryRef": "Date Day",
+              "queryRef": "LFS_FamilyStructure_14100397.REF_DATE",
+              "nativeQueryRef": "REF_DATE",
+              "displayName": "Month",
               "active": true
             }
           ]
@@ -131,15 +43,32 @@
                       "Entity": "LFS_FamilyStructure_14100397"
                     }
                   },
-                  "Property": "Participation Rate YoY (p.p.)"
+                  "Property": "Regional participation change"
                 }
               },
-              "queryRef": "LFS_FamilyStructure_14100397.Participation Rate YoY (p.p.)",
-              "nativeQueryRef": "Participation Rate YoY (p.p.)",
+              "queryRef": "LFS_FamilyStructure_14100397.Regional participation change",
+              "nativeQueryRef": "Regional participation change",
               "displayName": "One-year change"
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "LFS_FamilyStructure_14100397"
+                  }
+                },
+                "Property": "REF_DATE"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
       }
     },
     "objects": {
@@ -256,7 +185,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Participation rate change from a year earlier (percentage points)'"
+                  "Value": "'Change in participation from the same month a year earlier (pp)'"
                 }
               }
             },

@@ -15,3 +15,6 @@ relationship 1d451da2-6994-4146-ae99-09ecea21522c
 	fromColumn: 'LFS Family Seasonally Adjusted'.Date
 	toColumn: DateTable.Date
 
+relationship 19b47d65-6b8f-5610-a657-17f605358efc
+	fromColumn: LFS_FamilyStructure_14100397.REF_DATE
+	toColumn: 'Monthly observations'.Point

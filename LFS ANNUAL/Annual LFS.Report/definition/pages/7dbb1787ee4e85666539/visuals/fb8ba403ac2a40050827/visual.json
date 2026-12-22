@@ -42,42 +42,32 @@
                       "Entity": "LFS_FamilyStructure_14100396_Annual"
                     }
                   },
-                  "Property": "Annual PR - Mothers (Canada)"
+                  "Property": "Participation by group"
                 }
               },
-              "queryRef": "LFS_FamilyStructure_14100396_Annual.Annual PR - Mothers (Canada)",
-              "nativeQueryRef": "Annual PR - Mothers (Canada)",
-              "displayName": "Mothers · Canada"
-            },
+              "queryRef": "LFS_FamilyStructure_14100396_Annual.Participation by group",
+              "nativeQueryRef": "Participation by group",
+              "displayName": "Participation rate"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
             {
               "field": {
-                "Measure": {
+                "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "LFS_FamilyStructure_14100396_Annual"
+                      "Entity": "Participation lines"
                     }
                   },
-                  "Property": "Annual PR - Mothers (Quebec)"
+                  "Property": "Series"
                 }
               },
-              "queryRef": "LFS_FamilyStructure_14100396_Annual.Annual PR - Mothers (Quebec)",
-              "nativeQueryRef": "Annual PR - Mothers (Quebec)",
-              "displayName": "Mothers · Quebec"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "LFS_FamilyStructure_14100396_Annual"
-                    }
-                  },
-                  "Property": "Annual PR - NoKids<18 (Canada)"
-                }
-              },
-              "queryRef": "LFS_FamilyStructure_14100396_Annual.Annual PR - No Kids <18 (Canada)",
-              "nativeQueryRef": "Annual PR - No Kids <18 (Canada)",
-              "displayName": "Women without children under 18 · Canada"
+              "queryRef": "Participation lines.Series",
+              "nativeQueryRef": "Series",
+              "displayName": "Group",
+              "active": true
             }
           ]
         }
@@ -127,62 +117,6 @@
           }
         }
       ],
-      "dataPoint": [
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#00776F'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "LFS_FamilyStructure_14100396_Annual.Annual PR - Mothers (Canada)"
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#AD5B16'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "LFS_FamilyStructure_14100396_Annual.Annual PR - Mothers (Quebec)"
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#385AC1'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "LFS_FamilyStructure_14100396_Annual.Annual PR - No Kids <18 (Canada)"
-          }
-        }
-      ],
       "legend": [
         {
           "properties": {
@@ -215,6 +149,13 @@
                       "Value": "'#152F48'"
                     }
                   }
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top'"
                 }
               }
             }

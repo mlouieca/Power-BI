@@ -38,28 +38,15 @@ table LFS_Headline_14100287
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Selected Headline Value 3MMA (Monthly)' = ```
-			
-			VAR CurrentDate =
-			    MAX ( DateTable[Date] )
-			VAR ThreeMonthDates =
-			    DATESBETWEEN ( DateTable[Date], EDATE ( CurrentDate, -2 ), CurrentDate )
-			VAR ThreeMonthCount =
-			    COUNTROWS (
-			        FILTER (
-			            ThreeMonthDates,
-			            NOT ISBLANK ( CALCULATE ( [Selected Headline Value (Monthly)] ) )
-			        )
+	measure 'Selected Headline Value 3MMA (Monthly)' =
+			VAR currentMonth = MAX ( DateTable[Date] )
+			VAR readings =
+			    ADDCOLUMNS (
+			        DATESBETWEEN ( DateTable[Date], EDATE ( currentMonth, -2 ), currentMonth ),
+			        "@Reading", [Selected Headline Value (Monthly)]
 			    )
 			RETURN
-			IF (
-			    ISBLANK ( [Selected Headline Value (Monthly)] )
-			        || ThreeMonthCount < 3,
-			    BLANK (),
-			    AVERAGEX ( ThreeMonthDates, CALCULATE ( [Selected Headline Value (Monthly)] ) )
-			)
-			
-			```
+			    IF ( COUNTX ( readings, [@Reading] ) = 3, AVERAGEX ( readings, [@Reading] ) )
 		formatString: 0.0
 		lineageTag: 6b6a0c3b-22d2-4af2-9a8e-10c6a22388b0
 
@@ -72,7 +59,7 @@ table LFS_Headline_14100287
 			VAR PreviousYearValue =
 			    CALCULATE (
 			        [Selected Headline Value (Monthly)],
-			        DATEADD ( DateTable[Date], -1, YEAR )
+			        TREATAS ( SELECTCOLUMNS ( VALUES ( DateTable[Date] ), "Prior", EDATE ( DateTable[Date], -12 ) ), DateTable[Date] )
 			    )
 			RETURN
 			IF (

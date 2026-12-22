@@ -17,5 +17,5 @@ table 'Monthly observations'
 	partition 'Monthly observations' = calculated
 		mode: import
 		source =
-			VAR timePoints = ( DISTINCT ( SELECTCOLUMNS ( FILTER ( VALUES ( 'ECE Monthly'[Date] ), NOT ISBLANK ( 'ECE Monthly'[Date] ) ), "Point", 'ECE Monthly'[Date] ) ) )
+			VAR timePoints = ( DISTINCT ( SELECTCOLUMNS ( FILTER ( DISTINCT ( 'ECE Monthly'[Date] ), NOT ISBLANK ( 'ECE Monthly'[Date] ) ), "Point", 'ECE Monthly'[Date] ) ) )
 			RETURN ADDCOLUMNS ( timePoints, "Period", FORMAT ( [Point], "yyyy-MM" ) )

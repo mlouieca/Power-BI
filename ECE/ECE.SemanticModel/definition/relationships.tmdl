@@ -62,3 +62,20 @@ relationship 9f68342b-a53b-4750-a3a8-650eb6e8471f
 	fromColumn: 'ECE Job Vacancies'.Geography
 	toColumn: DimGeography.Geography
 
+relationship 9705acbd-977e-5808-a2e1-18b2eb74cc90
+	fromColumn: 'Monthly outside Quebec'.Point
+	toColumn: 'Monthly observations'.Point
+
+relationship 21600c2b-62a9-524e-8f09-54429fb81db3
+	isActive: false
+	fromColumn: 'ECE Monthly'.Date
+	toColumn: 'Monthly observations'.Point
+
+relationship 41b65a23-0388-594e-87f6-619a40ad81d3
+	fromColumn: 'Annual outside Quebec'.Point
+	toColumn: 'Annual observations'.Point
+
+relationship c804c904-456f-51b3-ba07-591a67f417a8
+	isActive: false
+	fromColumn: 'Annual ECE'.Year
+	toColumn: 'Annual observations'.Year

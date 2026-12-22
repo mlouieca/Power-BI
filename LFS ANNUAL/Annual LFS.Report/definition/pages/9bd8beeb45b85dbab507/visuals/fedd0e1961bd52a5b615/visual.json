@@ -2,9 +2,9 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
   "name": "fedd0e1961bd52a5b615",
   "position": {
-    "x": 1199,
+    "x": 962,
     "y": 167,
-    "width": 381,
+    "width": 304,
     "height": 88,
     "z": 15000,
     "tabOrder": 15
@@ -49,7 +49,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "1D"
                 }
               }
             },

@@ -39,14 +39,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "LFS_FamilyStructure_14100396_Annual"
+                      "Entity": "Annual location"
                     }
                   },
-                  "Property": "GEO"
+                  "Property": "Region"
                 }
               },
-              "queryRef": "LFS_FamilyStructure_14100396_Annual.GEO",
-              "nativeQueryRef": "GEO",
+              "queryRef": "Annual location.Region",
+              "nativeQueryRef": "Region",
               "displayName": "Region"
             }
           ]
@@ -61,11 +61,11 @@
                       "Entity": "LFS_FamilyStructure_14100396_Annual"
                     }
                   },
-                  "Property": "Base Value (Annual)"
+                  "Property": "Family regional estimate"
                 }
               },
-              "queryRef": "LFS_FamilyStructure_14100396_Annual.Base Value (Annual)",
-              "nativeQueryRef": "Base Value (Annual)",
+              "queryRef": "LFS_FamilyStructure_14100396_Annual.Family regional estimate",
+              "nativeQueryRef": "Family regional estimate",
               "displayName": "Selected estimate"
             }
           ]
@@ -81,7 +81,7 @@
                     "Entity": "LFS_FamilyStructure_14100396_Annual"
                   }
                 },
-                "Property": "Base Value (Annual)"
+                "Property": "Family regional estimate"
               }
             },
             "direction": "Descending"
@@ -108,7 +108,7 @@
             }
           },
           "selector": {
-            "metadata": "LFS_FamilyStructure_14100396_Annual.Base Value (Annual)"
+            "metadata": "LFS_FamilyStructure_14100396_Annual.Family regional estimate"
           }
         }
       ],
@@ -146,7 +146,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Selected indicator by region'"
+                  "Value": "'Selected estimate   /   Rates in percent and counts in thousands'"
                 }
               }
             },
